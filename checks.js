@@ -148,7 +148,7 @@ const CHECKS={
 ["Which wire do you connect first?","The ground","The hot","The neutral","Ground, neutral, hot."]],
 "n-240":[
 ["On a dryer receptacle, what does hot to hot read?","240 volts","120 volts","0 volts","Each hot to neutral reads 120."],
-["What breaker does a 30 amp dryer need?","A 30 amp two-pole","A 30 amp single-pole","A 20 amp two-pole","Two-pole breakers open both hots at once."],
+["What breaker does a 30 amp dryer need?","A 30 amp two-pole","A 30 amp single-pole","A 20 amp two-pole","It opens both hots at once. New dryer circuits need GFCI protection too."],
 ["What goes on the terminal marked W?","The neutral","A hot","The ground","X and Y are hot. G is ground."],
 ["What does the R in 14-30R stand for?","Receptacle","Range","Red","The plug that fits it is a 14-30P."]],
 "n-low":[
@@ -161,8 +161,8 @@ const CHECKS={
 ["What comes right after layout?","Setting boxes","Putting in devices","Testing","Layout, boxes, cable, make-up, inspection, devices, test."],
 ["Who hands out the jobs on a crew?","The foreman","Whoever works fastest","The inspector","The foreman makes sure everyone has something to do."]],
 "n-service":[
-["The main breaker is off. What's still live?","The wires coming in from the meter","Every branch circuit","Nothing","Only the power company can shut those off."],
-["Who shuts off the wires ahead of the main breaker?","The power company","The homeowner","The newest helper","Call them before any work on the service."],
+["The main breaker is off. What's still live?","The wires coming in from the meter","Every branch circuit","Nothing","The main can't shut off what feeds it."],
+["Who shuts off the wires from the street to the meter?","The power company","The homeowner","The newest helper","Call them before any work on the service."],
 ["Coming from the street, what does power reach first?","The transformer","The meter","The main breaker","Transformer, meter, main breaker, branch breakers, loads."],
 ["What does the meter do?","Measures how much energy is used","Trips when there's a short","Lowers the voltage","The transformer lowers the voltage. The breaker trips."]],
 "n-panel":[
@@ -220,7 +220,7 @@ const CHECKS={
 ["How close to a box is the first strap on EMT?","Within 3 feet","Within 6 feet","Within 10 feet","After that, at least every 10 feet."],
 ["What comes before the first bend?","A sketch","Pulling the wire","Strapping the pipe","Add up the degrees on paper first."]],
 "n-pvc":[
-["Who do you call before you dig?","811","911","The hardware store","It's free, and they mark the buried lines."],
+["Who do you call before you dig?","811","911","The hardware store","It's free, and they mark the buried lines. In New Jersey, call at least 3 business days ahead."],
 ["How deep does UF cable usually go?","24 inches","6 inches","3 inches","PVC is 18 and rigid steel is 6."],
 ["Besides the circuit wires, what always goes in plastic pipe?","A ground wire","A second neutral","A pull string","Plastic can't carry fault current."],
 ["How do you join PVC pipe?","Cement both pieces, push and twist","Screw it together","Melt it with a torch","Hold it a few seconds so it doesn't push back out."]],
@@ -248,7 +248,7 @@ const CHECKS={
 ["Where do you start when you look something up?","The index","Page one","The last chapter","Think of the word the book would use."],
 ["What does \"shall\" mean in the code?","You have to","You might want to","It's up to you","It's a rule, not a tip."],
 ["Which article covers grounding?","250","314","210","314 is boxes. 210 is branch circuits."],
-["Who has the final say on a job?","The inspector","The supply house","Whoever has worked longest","The code calls it the authority having jurisdiction."]],
+["Who has the final say on a job?","The inspector","The supply house","Whoever has worked longest","In New Jersey, that's the electrical subcode official."]],
 "n-sched":[
 ["In most panels, where are the even-numbered circuits?","Down the right side","Down the left side","Across the top","Odds left, evens right."],
 ["How do you kill a whole subpanel?","Lock out the breaker that feeds it","Turn off its biggest breaker","Unplug everything","Then test it."],
@@ -290,9 +290,9 @@ const CHECKS={
 ["Which is a good question to ask them?","What would my first month look like?","How soon can I take time off?","Do you check up on people?","It shows you're thinking about doing the job."],
 ["What do you do after the interview?","Send a short thank-you the same day","Wait a month","Call every hour","Two sentences is plenty."]],
 "n-paths":[
-["What is an apprentice?","Someone who's paid while they learn the trade","Someone who works for free","Someone who already has a license","It's work and classes together."],
-["About how long does it take to become a journeyman?","Four or five years","Six months","Fifteen years","Often about 8,000 hours, depending on your state."],
-["Who sets the licensing rules?","Your state or city","Your boss","The supply house","Look yours up. They aren't the same everywhere."],
+["What is an apprentice?","Someone who's paid while they learn the trade","Someone who works for free","The person who runs the crew","It's work and classes together."],
+["About how long does it take to become a journeyman?","Four or five years","Six months","Fifteen years","New Jersey asks for 8,000 hours of work and 576 hours of class."],
+["What do you need before you do electrical work for pay in New Jersey?","A state license","A truck","Five years of experience","Beginners get an apprentice license or a wireman license."],
 ["Why keep a record of your hours?","They count toward your license","They lower your taxes","Nobody needs them","Keep your pay stubs too."]],
 "n-test":[
 ["Solve for x: 3x + 4 = 19","5","7","15","Take away 4, then divide by 3."],

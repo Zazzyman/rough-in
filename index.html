@@ -672,7 +672,7 @@ function vLesson(l){
     ${sec("If someone's stuck",l.help?`<p>${esc(l.help)}</p>`:"")}
     ${sec("Done early",l.early?`<p>${esc(l.early)}</p>`:"")}
     ${sec("For older or returning students",l.up?`<p>${esc(l.up)}</p>`:"")}
-    ${sec("Code",l.code?`<p>${esc(l.code)}</p><p class="small soft">Check these against the edition your state uses.</p>`:"")}
+    ${sec("Code",l.code?`<p>${esc(l.code)}</p><p class="small soft">These follow the 2023 NEC, the edition New Jersey uses. Check them in your own code book.</p>`:"")}
     ${sec("Your notes",ns.length?ns.map(d=>`<p class="small"><b>${fmt(d.date)}</b> ${esc([d.good,d.change&&"Next time: "+d.change].filter(Boolean).join(" "))}</p>`).join(""):"")}
   </div></div>${pv||nx?`<div class="pager">${pv?`<button class="btn" data-a="openles" data-id="${pv.id}">Before: ${esc(pv.title)}</button>`:"<span></span>"}${nx?`<button class="btn" data-a="openles" data-id="${nx.id}">Next: ${esc(nx.title)}</button>`:""}</div>`:""}`}
 

@@ -24,7 +24,7 @@ Classes, students and notes are saved only in the browser you use. They are not 
 
 On an iPhone or iPad, add the page to your home screen before you set up a class, and open it from there.
 
-Follow your school's rules on student records. Check lessons and videos against your local code before you teach them.
+Follow your school's rules on student records. The lessons, worksheets, answer keys and videos were checked in December 2026 against the 2023 National Electrical Code as New Jersey uses it (N.J.A.C. 5:23-3.16). No electrician or inspector has reviewed them. Check anything you teach against your own code book, and look for newer state rules each year. Outside New Jersey, check them against your own state's code.
 
 ## Files
 

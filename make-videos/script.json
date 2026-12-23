@@ -280,7 +280,8 @@
    "It feeds two metal bars. Each branch breaker clips onto one or both of them.",
    "From there, circuits run out to lights and receptacles, and back.",
    "Turn the main off, and the branch circuits go dead. The wires coming in do not.",
-   "They stay live until the power company shuts them off. Never reach into a panel."
+   "They stay live until the power is shut off ahead of them. Never reach into a panel.",
+   "New houses also have an emergency disconnect outside. What feeds it is still live."
   ]
  },
  "breaker": {
@@ -542,7 +543,7 @@
   "title": "PVC and going underground",
   "poster": 4,
   "lines": [
-   "Going to dig? Call 811 a few days before. They mark what's buried, and it's free.",
+   "Going to dig? Call 811 at least three business days before. They mark what's buried, and it's free.",
    "Cut the pipe square, and clean off the burrs inside and out.",
    "Put cement on both pieces. Push, give it a quarter turn, and hold.",
    "Plastic can't be the ground, so a ground wire always goes in the pipe.",
