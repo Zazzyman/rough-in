@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rough-In class planner</title>
-<meta name="claude:search" content="A class planner for a high school electrical shop teacher. It plans the school year with dates, even from midway, runs each class with a timed plan, holds ready-to-teach electrical lessons, tracks safety clearance and skill sign-offs on a board drawn like a breaker panel, keeps notes on students, and gives scripts for tough classroom moments. Also: CTE lesson plans, shop class tracker, competency checklist, vocational teacher helper.">
+<meta name="claude:search" content="Electrical lessons for a high school shop class, from knowing nothing to a first job as a helper. Ten steps of ready-to-teach lessons with short animated videos for students, a school year planner with dates that works from midway, a timed plan for each class, a projector view, safety clearance and skill sign-offs on a board drawn like a breaker panel, and notes on students. Also: CTE electrical curriculum, vocational lesson plans, shop class tracker, competency checklist.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -174,10 +174,33 @@ table.grid{border-collapse:collapse;font-size:16px}
 .detail .stack section{display:grid;gap:7px}
 .cta{background:var(--door);border-radius:7px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .cta>div{flex:1 1 320px;display:grid;gap:4px}
-details.play{border-bottom:1px solid var(--seam)}
-details.play summary{cursor:pointer;padding:14px 8px;font:600 21px/1.25 var(--display);list-style-position:outside;margin-left:20px}
-details.play summary:hover{background:var(--well)}
-.play-body{padding:2px 8px 20px 28px;display:grid;gap:12px}
+details.step{border-bottom:1px solid var(--seam)}
+details.step>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:15px 8px}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary:hover{background:var(--well)}
+.stepno{font:700 34px/1 var(--display);font-variant-numeric:tabular-nums;text-align:center;border:3px solid var(--ink);border-radius:5px;padding:5px 0 6px;align-self:start}
+.stepno.on{background:var(--jacket);border-color:var(--jacket);color:#14191b}
+.stepno.full{background:var(--live);border-color:var(--live);color:var(--door)}
+details.step .list{border-top:1px solid var(--seam);margin:0 0 18px 60px}
+details.step .list>li:last-child{border-bottom:0}
+details.step .count{font-size:15px;color:var(--soft);text-align:right}
+details.step .count::after{content:"Show";display:block;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+details.step[open] .count::after{content:"Hide"}
+details.mini{border-bottom:1px solid var(--seam)}
+details.mini>summary{cursor:pointer;padding:12px 6px;font:600 20px/1.2 var(--display)}
+details.mini>summary:hover{background:var(--well)}
+details.mini>summary span{font:400 15px/1.2 var(--body);color:var(--soft);float:right;padding-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.tag{font-size:14px;font-weight:700;padding:3px 8px;border-radius:4px;background:var(--well);color:var(--ink);white-space:nowrap}
+.bar{height:12px;background:var(--well);border:1px solid var(--seam);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--live)}
+.vid{margin:0;display:grid;gap:8px}
+.vid video{width:100%;aspect-ratio:16/9;background:#f3f1ea;border-radius:6px;display:block;border:1px solid var(--seam)}
+.vid figcaption{font-size:15px;color:var(--soft)}
+.vid figcaption b{display:block;font:600 21px/1.2 var(--display);color:var(--ink)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px 22px}
+.know{background:var(--door);border-radius:7px;padding:16px 20px}
+.pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:2px solid var(--seam);padding-top:18px;margin-top:34px}
 .say{border-left:6px solid var(--jacket);padding:4px 0 4px 14px;font-size:19px}
 .check{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:9px 0;align-items:start;cursor:pointer}
 .check input{width:21px;height:21px;margin:3px 0 0;accent-color:var(--live)}
@@ -226,6 +249,7 @@ dialog.wide{width:min(760px,calc(100vw - 28px))}
 #board .bb{align-self:center;font-size:clamp(23px,3.3vw,50px);line-height:1.3;display:grid;gap:.6em;max-width:30em}
 #board .bb p{max-width:none}
 #board .bb ul{font-size:.72em;color:#c9d1d3}
+#board .vid video{width:min(100%,calc((100dvh - 290px)*16/9));margin:auto;border:0}
 #board .btn{background:transparent;color:#f3f6f6;border-color:#5d696d}
 #board .btn.go{background:#fbcf2b;color:#14191b;border-color:#fbcf2b}
 
@@ -246,6 +270,10 @@ dialog.wide{width:min(760px,calc(100vw - 28px))}
   .run::before{left:42px}
   .run>li{grid-template-columns:32px 26px minmax(0,1fr);gap:0 11px}
   .item .r .meter{width:70px}
+  details.step>summary{grid-template-columns:40px minmax(0,1fr) auto;padding:13px 0;gap:2px 11px}
+  .stepno{font-size:28px}
+  details.step .list{margin-left:0}
+  .tags{flex-direction:column;align-items:flex-end}
   .sched li{grid-template-columns:84px minmax(0,1fr) auto;gap:4px 10px}
   nav.tabs a{font-size:16px}
 }
@@ -256,7 +284,7 @@ dialog.wide{width:min(760px,calc(100vw - 28px))}
 <header class="top"><div class="wrap">
   <span class="plate">Rough-In</span>
   <nav class="tabs" aria-label="Sections">
-    <a href="#today">Today</a><a href="#year">Year</a><a href="#lessons">Lessons</a><a href="#sign-offs">Sign-offs</a><a href="#students">Students</a><a href="#playbook">Playbook</a>
+    <a href="#lessons">Lessons</a><a href="#today">Today</a><a href="#year">Year</a><a href="#sign-offs">Sign-offs</a><a href="#students">Students</a>
   </nav>
   <div class="row"><button class="btn" data-a="settings" id="btn-settings">Setup</button><claude-share></claude-share></div>
 </div></header>
@@ -265,379 +293,10 @@ dialog.wide{width:min(760px,calc(100vw - 28px))}
 <section id="board" hidden aria-label="Projector view"></section>
 <div id="toast" role="status" hidden></div>
 
+<script src="lessons.js"></script>
 <script>
 "use strict";
-/* ================= CONTENT ================= */
-const SAFETY=[
-  {id:"s1",name:"Passed the safety test",short:"Safety test"},
-  {id:"s2",name:"Safety agreement signed and returned",short:"Agreement"},
-  {id:"s3",name:"Showed lockout and dead test",short:"Lockout"}];
-const SKILLS=[
-  {id:"meter",name:"Uses a meter"},{id:"ohm",name:"Works out amps and watts"},
-  {id:"boxes",name:"Lays out and sets boxes"},{id:"nm",name:"Runs and staples cable"},
-  {id:"makeup",name:"Makes up a box"},{id:"fill",name:"Works out box fill"},
-  {id:"recep",name:"Wires a receptacle"},{id:"switch",name:"Wires a switch and light"},
-  {id:"threeway",name:"Wires three-way switches"},{id:"gfci",name:"Wires a GFCI"},
-  {id:"stub",name:"Bends a 90° stub-up"},{id:"offset",name:"Bends an offset"},
-  {id:"fault",name:"Finds a fault"},{id:"walk",name:"Explains the job"}];
 const ALLSK=[...SAFETY,...SKILLS];
-const UNITS=["Your lessons","Starting mid-year","Safety first","Basics","Rough-in","Devices","Conduit","Job ready","Projects","Any day"];
-
-const LESSONS=[
-{id:"l-walk",unit:"Safety first",skill:"s1",title:"Shop walk and ground rules",goal:"Name the hazards in our shop and what we do about each one.",
- bring:["A sheet of paper and a clipboard per pair","Your shop's safety agreement to send home"],
- story:"Tell them about a close call you saw on a job, and what should have happened.",
- bell:{q:"Look around from your seat. Write down three things in this room that could hurt someone.",a:"No wrong answers. They keep the list and use it on the walk."},
- safety:"Nobody touches a tool today. Eyes and ears only.",
- demo:["Walk the shop together. Stop at the panel, ladders, benders, tool crib, eyewash and exits.","At each stop, have a student name the hazard before you do.","Show where the shop disconnect is and who may touch it.","Act out what to do when someone is being shocked: don't touch them, kill the power, call 911, then the office.","Teach one stop signal. Practice until the whole room freezes within three seconds."],
- task:"In pairs, draw a map of the shop. Mark the disconnect, exits, fire extinguisher, eyewash and first aid kit. Then write one shop rule and the injury it prevents.",
- watch:["Joking during the shock drill. Run it again, calmly, until it's right.","Quiet students who never found the disconnect. Ask them to show you."],
- done:["Points to the disconnect, extinguisher and exits without help","Explains what to do if someone is being shocked","Can say why each rule exists"],
- exit:{q:"Your partner is frozen to a live cord. What do you do first, and what don't you do?",a:"Cut the power. Don't touch them until it's off. Then call 911."},
- early:"Write the safety test question you think most people would get wrong.",code:"",
- need:35,words:[{w:"Hazard",d:"anything that could hurt someone"},{w:"Disconnect",d:"the switch that cuts power to the whole shop or one machine"},{w:"PPE",d:"the gear you wear to stay safe, like glasses, gloves and boots"}],
- help:"Give them a map with the walls already drawn, so they only have to mark the safety spots.",
- up:"Have returning students lead the walk and quiz the new ones at each stop."},
-{id:"l-dead",unit:"Safety first",skill:"s3",title:"Prove it's dead",goal:"Lock out a circuit and prove it's dead before touching it.",
- bring:["One lock and one tag per pair","Meters rated for the job","A live source that only you control","A practice panel"],
- story:"Tell them about a time the label on a panel was wrong.",
- bell:{q:"A breaker is labeled KITCHEN. You turn it off. Is the kitchen dead? How do you know?",a:"You don't know yet. Labels are wrong all the time. You know after you test."},
- safety:"I run the live source. You test only where I've told you to, glasses on, one pair at a time.",
- demo:["Tell everyone affected that the power is going off.","Open the breaker, then put on your own lock and tag. The key goes in your pocket.","Check the meter on a source you know is live.","Test the circuit: hot to neutral, hot to ground, neutral to ground.","Check the meter on the live source again. Live, dead, live.","Say it out loud: tested, dead, safe to touch."],
- task:"In pairs at the practice panel: one person does the full lockout and test while the other reads the steps from a card and calls out anything skipped. Swap. Then do it again without the card.",
- watch:["Skipping the second check on the live source. A meter can die between tests.","Trusting a non-contact tester alone.","Two people sharing one lock. One person, one lock, one key."],
- done:["Puts on their own lock and tag","Does live, dead, live in order without a prompt","Tests all three pairs of conductors"],
- exit:{q:"Why test the meter again after the circuit reads dead?",a:"To prove the meter was still working when it read zero."},
- early:"Write the lockout steps for a piece of equipment that's fed from two places.",code:"OSHA 1910.333(b)(2), NFPA 70E Article 120",
- need:45,words:[{w:"Lockout",d:"putting your own lock on a breaker so nobody can turn it back on"},{w:"Tag",d:"the label on the lock that says who locked it, when and why"},{w:"De-energized",d:"no voltage, proven with a meter"}],
- help:"Let them keep the step card for the second run too. Getting the order right matters more than memory.",
- up:"Put two people on one circuit, each with their own lock. Have them work out when it can be turned back on. (Only after both locks are off.)"},
-{id:"l-meter",unit:"Basics",skill:"meter",title:"Meter basics",goal:"Set a meter correctly and read voltage, resistance and continuity.",
- bring:["Multimeters","9 V and AA batteries","A few resistors","Short wires, one with a hidden break","An unplugged lamp"],
- story:"Tell them about a reading that fooled you, and what it turned out to be.",
- bell:{q:"You want to know if a battery is good. What setting do you pick, and where do the leads go?",a:"DC volts. Black in COM, red in V. Touch the two ends."},
- safety:"Batteries and unplugged parts only today. Never measure ohms on anything with power on it.",
- demo:["Name the jacks. Red stays in V for everything today.","Read a 9 V battery on DC volts. Swap the leads and work out the minus sign together.","Touch the leads together on continuity so they hear the beep.","Measure the lamp's resistance while it's unplugged.","Show OL and ask what they think it means."],
- task:"Rotate through six stations, a few minutes each: two batteries, two resistances, one good wire, one wire with a hidden break. Write down the setting, the reading and the unit at each one.",
- watch:["Red lead in the amps jack. On a live circuit that's a short.","Numbers written with no unit.","Reading OL as zero."],
- done:["Picks the right setting before touching the leads down","Writes readings with units","Finds the broken wire"],
- exit:{q:"Your meter reads OL across a switch. Is the switch open or closed?",a:"Open. There's no path for current."},
- early:"Predict what two resistors end to end will read. Then check it.",code:"",
- need:35,words:[{w:"Voltage",d:"the push that moves current, measured in volts"},{w:"Resistance",d:"how hard it is for current to get through, measured in ohms"},{w:"Continuity",d:"an unbroken path from one end to the other"}],
- help:"Tape a photo of the right dial setting at the first two stations.",
- up:"Hand them a switch and have them prove whether it's good, using only a meter."},
-{id:"l-ohm",unit:"Basics",skill:"ohm",title:"Amps, watts and real loads",goal:"Work out amps and watts for things you use every day.",
- bring:["Photos of nameplates from eight appliances","Calculators"],
- story:"Tell them about a nuisance trip you were called out for, and what was plugged in.",
- bell:{q:"A 1,500 watt space heater plugs into a 120 volt outlet. How many amps does it draw?",a:"12.5 amps."},
- safety:"Paper and calculators today. Nothing gets plugged in.",
- demo:["Write watts = volts × amps and solve the heater together.","Put that heater and a 1,000 watt microwave on one 15 amp circuit. Add it up: about 20.8 amps.","Ask what the breaker does, and why that's a good thing.","Run the same watts at 240 volts and show the amps drop by half."],
- task:"In pairs, find the amps for each of the eight appliances. Then plan which ones can share a 20 amp circuit. Keep anything that runs three hours or more to 16 amps.",
- watch:["Grabbing a formula before writing down what they know and its units.","Thinking 240 volts always means more amps. For the same watts it's half.","Forgetting the lights already on the circuit."],
- done:["Finds amps from watts and volts","Spots an overloaded circuit","Shows the math with units"],
- exit:{q:"A dryer element is 4,800 watts at 240 volts. How many amps?",a:"20 amps."},
- early:"Work out the resistance of that dryer element. (12 ohms)",code:"NEC 210.19 and 210.20 for continuous loads",
- need:35,words:[{w:"Amps",d:"how much current is flowing"},{w:"Watts",d:"how much power something uses"},{w:"Load",d:"anything that uses electricity, like a light or a heater"}],
- help:"Do the first three appliances with them on a calculator. Each one is a single division: watts ÷ volts.",
- up:"Give them a list of kitchen appliances and have them split the loads across circuits so nothing trips."},
-{id:"l-boxes",unit:"Rough-in",skill:"boxes",title:"Layout and boxes",goal:"Read a simple floor plan and set boxes at the right height and depth.",
- bring:["Framed wall sections","Nail-on boxes","Tape measures and hammers","Scraps of 1/2 inch drywall","A printed floor plan"],
- story:"Tell them about boxes that had to come back out, and what it cost.",
- bell:{q:"This wall will get 1/2 inch drywall. How far should the box stick out past the stud?",a:"1/2 inch, so the front sits flush with the finished wall."},
- safety:"Glasses on. Look at who's on the other side of the wall before you swing.",
- demo:["Read the plan together. Find each receptacle and switch symbol.","Mark heights on the stud. Pick a shop standard and stick to it.","Hold a drywall scrap on the stud to set the depth.","Nail the box, then check that it's straight.","Explain spacing: along a wall, no spot is more than 6 feet from a receptacle."],
- task:"In crews of two, lay out one wall from the plan: two receptacles and one switch. When you're done, another crew measures your work and signs your sheet.",
- watch:["Measuring to the top of one box and the bottom of the next.","A switch box on the hinge side of the door.","Nailing before checking the depth."],
- done:["Heights match within 1/4 inch","Boxes sit flush with the drywall scrap","Layout matches the plan"],
- exit:{q:"A wall is 14 feet long with a door at each end. What's the fewest receptacles it needs?",a:"Two. One receptacle covers 12 feet of wall, 6 feet each way."},
- early:"Draw your own bedroom and mark where every receptacle has to go.",code:"NEC 210.52(A), 314.20",
- need:50,words:[{w:"Rough-in",d:"the wiring stage before the walls are covered"},{w:"Flush",d:"level with the surface"},{w:"Plumb",d:"straight up and down"}],
- help:"Make them a story stick: a scrap of wood marked with the box height. They hold it up and skip the measuring.",
- up:"Give them a blank wall and the spacing rule, with no plan. They draw the layout first."},
-{id:"l-nm",unit:"Rough-in",skill:"nm",title:"Run and staple cable",goal:"Drill, pull and secure NM cable so it would pass inspection.",
- bring:["14-2 and 12-2 NM cable","Drills and 3/4 inch auger bits","Staples and nail plates","Cable rippers"],
- story:"Tell them about a drywall screw that found a cable.",
- bell:{q:"White jacket, yellow jacket, orange jacket. What gauge is each one?",a:"14, 12 and 10. Older cable can be any color, so always read the jacket."},
- safety:"Glasses on, hair tied back, no gloves near a spinning bit. Brace the drill, because it will grab.",
- demo:["Drill the center of the stud. Keep the hole 1-1/4 inch from the edge or add a nail plate.","Pull the cable flat, with no twists or kinks.","Staple within 8 inches of a single-gang plastic box, then at least every 4-1/2 feet.","Staples go snug, never crushed. Two-wire cable never gets stapled on edge.","Leave at least 1/4 inch of jacket inside the box."],
- task:"In your crew, run cable to both receptacles and up to the switch on the wall you laid out. Leave enough wire in each box to work with.",
- watch:["Staples driven so hard they dent the jacket.","Short tails in the box. Six inches of free wire is the minimum.","Holes too close to the face of the stud."],
- done:["Holes centered or protected with a plate","Staple spacing passes","At least 6 inches of free wire in every box"],
- exit:{q:"Your hole ended up 1 inch from the face of the stud. What does it need?",a:"A nail plate, because it's closer than 1-1/4 inch."},
- early:"Estimate the cable for the whole wall. Then measure what you really used.",code:"NEC 300.4, 300.14, 314.17, 334.30",
- need:70,words:[{w:"NM cable",d:"the plastic-jacketed cable used inside house walls"},{w:"Home run",d:"the cable that goes back to the panel"},{w:"Nail plate",d:"a steel plate that protects cable from screws and nails"}],
- help:"Drill the studs ahead of time so they can focus on pulling and stapling. Do the same for anyone your school doesn't allow on power tools.",
- up:"Add a corner or a door to the wall. They plan the route on paper before they drill."},
-{id:"l-makeup",unit:"Rough-in",skill:"makeup",title:"Make up a box",goal:"Strip, splice and fold wires so a device goes in easily.",
- bring:["Boxes with two cables already in","Strippers","Wire connectors in two sizes","Short pieces of black, white and bare wire"],
- story:"Tell them about the worst box you ever opened.",
- bell:{q:"What can go wrong when a wire nut is the wrong size?",a:"The splice loosens, heats up and can burn. The chart is on the bag."},
- safety:"Cut away from your body and your other hand. Boxes stay unplugged from everything.",
- demo:["Open the jacket without nicking the insulation.","Strip to the length printed on the connector.","Grounds first. Splice them and leave a pigtail.","Then neutrals, then hots. Tug every wire.","Fold in order: grounds to the back, neutrals next, hots last."],
- task:"Make up a two-cable box with three pigtails: one ground, one neutral, one hot. Then trade boxes and tug-test each other's work.",
- watch:["Copper showing below the wire nut.","Nicked copper. Cut it off and start that end again.","Stuffing wires in with no order."],
- done:["Every splice survives a tug","No bare copper below a connector","Wires fold flat with room for a device"],
- exit:{q:"Why pigtail a receptacle instead of running the circuit through it?",a:"If that receptacle fails or comes out, everything after it still works."},
- early:"Make up the same box with lever connectors. Which would you rather open in ten years?",code:"NEC 110.14(B), 300.13(B), 300.14",
- need:40,words:[{w:"Splice",d:"two or more wires joined together"},{w:"Pigtail",d:"a short wire that runs from a splice to a device"},{w:"Conductor",d:"the metal wire that carries current"}],
- help:"Start with two wires and a connector out on the bench, until the tug test passes three times in a row.",
- up:"Give them a three-cable box and a drawing, and have them make it up to match."},
-{id:"l-fill",unit:"Rough-in",skill:"fill",title:"Box fill math",goal:"Decide whether a box is big enough before you wire it.",
- bring:["Six boxes with the wire count written on tape","Calculators"],
- story:"Tell them about fighting a device into a box that was too small.",
- bell:{q:"Take a guess: how many 12 gauge wires fit in an 18 cubic inch box with nothing else in it?",a:"Eight, at 2.25 cubic inches each."},
- safety:"Math day. Watch for sharp edges on the metal boxes.",
- demo:["Each hot and neutral coming into the box counts as one. Pigtails that stay inside don't count.","Up to four grounds together count as one.","Each device counts as two.","Internal clamps count as one, if the box has them.","14 gauge is 2.00 cubic inches. 12 gauge is 2.25.","Work one together: two 12-2 cables and one receptacle is 4 + 1 + 2 = 7. Then 7 × 2.25 = 15.75."],
- task:"In pairs, go through the six boxes. Decide pass or fail for each one and show your math.",
- watch:["Counting pigtails.","Counting every ground.","Using the 14 gauge number for 12 gauge wire."],
- done:["Counts wires, grounds, devices and clamps correctly","Picks the right volume for the gauge","Gets five of six boxes right"],
- exit:{q:"Three 14-2 cables and one switch in a plastic box with no clamps. How many cubic inches?",a:"18. Six wires, one for the grounds and two for the switch is 9, times 2.00."},
- early:"Find an overfilled box in the shop and say what you'd swap it for.",code:"NEC 314.16",
- need:30,words:[{w:"Box fill",d:"how much room the wires and devices take up in a box"},{w:"Gauge",d:"the size of a wire. A smaller number means a thicker wire"},{w:"Volume",d:"the space inside a box, in cubic inches"}],
- help:"Give them a table to fill in, with one row each for wires, grounds, clamps and devices.",
- up:"Mix 14 and 12 gauge in one box. The device counts at the size of the largest wire connected to it."},
-{id:"l-recep",unit:"Devices",skill:"recep",title:"Wire a receptacle",goal:"Install a receptacle that's safe, straight and tests right the first time.",
- bring:["15 amp receptacles","A torque screwdriver","A plug-in tester and a meter","The made-up boxes from last time"],
- story:"Tell them about a melted receptacle you replaced, and what was loose.",
- bell:{q:"Which screw gets the white wire: brass, silver or green?",a:"Silver."},
- safety:"Everything stays dead. I turn it on, after I've checked your work and every hand is off the wall.",
- demo:["Loop the wire clockwise so the screw pulls it in.","Hot to brass, neutral to silver, ground to green.","Tighten to the torque the maker gives.","Fold, mount, and check that it's straight.","Meter it dead for shorts. Then you energize it and read hot to neutral, hot to ground, neutral to ground: 120, 120, 0."],
- task:"Install one receptacle on your wall. Your partner checks it against the list before you call me over.",
- watch:["Loops going the wrong way round.","Insulation caught under the screw.","Using the push-in holes. Decide your shop rule and hold to it."],
- done:["Right wire on every screw","Loops clockwise, no insulation pinched, tightened to spec","Straight, and tests correctly"],
- exit:{q:"Your plug-in tester shows hot and neutral reversed. Where do you look first?",a:"The screws. White is probably on brass. If that's right, work back upstream."},
- early:"Work out which tab to break so the top half could be switched. Draw it before you touch it.",code:"NEC 110.14(D), 200.11, 406.12",
- need:40,words:[{w:"Receptacle",d:"the trade name for what you plug into"},{w:"Polarity",d:"having the hot and the neutral on the right screws"},{w:"Torque",d:"how tightly a screw is turned"}],
- help:"Have them practice the loop on a loose screw at the bench before they go to the box.",
- up:"Give them a box with two cables in it. They decide whether to pigtail, then defend it."},
-{id:"l-switch",unit:"Devices",skill:"switch",title:"Switch a light",goal:"Draw and wire a switch that controls one light.",
- bring:["Single-pole switches","Lampholders and bulbs","Colored pencils"],
- story:"Tell them about finding a switched neutral in someone's house.",
- bell:{q:"Does a switch go in the hot or the neutral? Why?",a:"The hot, so the light is dead when the switch is off."},
- safety:"Everything stays dead until I've checked it. No drawing, no wire.",
- demo:["Draw it first: source, switch, light, back to neutral.","Color it: black for always hot, red for switched hot. Leave the neutral white.","Feed into the switch box. Hot to the switch, neutrals spliced through.","Switched hot and neutral go on to the light.","Show an old switch loop, and why that white wire has to be marked."],
- task:"Draw the circuit and get my initials on it. Then wire one switch and one light.",
- watch:["Switching the neutral. The light works, so they think it's right.","Wiring before drawing.","No ground on the switch."],
- done:["Drawing is right before any wire is cut","Switch is in the hot","Can trace the path of current with a finger"],
- exit:{q:"The switch is off and the light is out, but there's still a hot wire at the light. What happened?",a:"The neutral got switched instead of the hot."},
- early:"Add a second light. Will both be full brightness? Draw it both ways and explain.",code:"NEC 200.7(C), 404.2",
- need:60,words:[{w:"Circuit",d:"the full loop from the source, through the load, and back"},{w:"Switched hot",d:"the wire that's live only when the switch is on"},{w:"Switch loop",d:"a cable that runs from the light down to the switch and back"}],
- help:"Give them a drawing with the boxes already in place and only the wires missing.",
- up:"Have them draw it a second way, with the power coming into the light first."},
-{id:"l-threeway",unit:"Devices",skill:"threeway",title:"Three-way switches",goal:"Control one light from two places.",
- bring:["Two three-way switches per pair","14-3 cable","Lampholders and bulbs"],
- story:"Tell them how you finally learned three-ways.",
- bell:{q:"Where in your house can you turn one light on from two places?",a:"Stairs, hallways, big rooms. Each one is a pair of three-way switches."},
- safety:"Same rule as last time: dead until I've checked it and I turn it on.",
- demo:["Find the common screw by its darker color. Its position changes from brand to brand.","Draw the travelers first, then the feed, then the light.","Trace all four switch positions on the drawing with a finger.","Wire it: feed to one common, light to the other, travelers in between.","Prove it from both ends."],
- task:"In pairs, draw it and trace all four switch positions. Then wire it with 14-3 between the two boxes.",
- watch:["A traveler on the common screw. The light then works in only some positions.","Moving wires at random. Send them back to the drawing.","One partner doing all the wiring."],
- done:["Names the common and the travelers","Light works from both switches in every position","Both partners can explain it"],
- exit:{q:"The light only works when one of the switches is up. What's the likely mistake?",a:"A traveler and the common are swapped on one of the switches."},
- early:"Add a four-way switch in the middle, on paper.",code:"NEC 404.2(A) and (C)",
- need:75,words:[{w:"Three-way switch",d:"a switch with three terminals plus a ground, used in pairs"},{w:"Common",d:"the odd-colored screw, where the feed or the light connects"},{w:"Traveler",d:"one of the two wires that run between the switches"}],
- help:"Mark the travelers with colored tape at both ends before any wire goes on a screw.",
- up:"Move the power so it comes in at the light. They redraw it before they rewire it."},
-{id:"l-gfci",unit:"Devices",skill:"gfci",title:"GFCI protection",goal:"Wire a GFCI and explain what it protects you from.",
- bring:["GFCI receptacles","Standard receptacles","A meter and a plug-in tester"],
- story:"Tell them about a call where a GFCI kept tripping, and what you found.",
- bell:{q:"A breaker trips at 15 amps. How much current through a person can kill?",a:"About a tenth of an amp. A GFCI trips at around 5 thousandths."},
- safety:"I turn it on. The TEST button is yours once I say so.",
- demo:["Explain the balance: what goes out on the hot has to come back on the neutral.","Find LINE and LOAD. LINE is the feed.","Wire a GFCI with one standard receptacle after it, on LOAD.","Press TEST. Check that both are dead. Press RESET.","List the places at home that need one: kitchen, bath, garage, outside, laundry, basement."],
- task:"Wire LINE only and call me to test it. Then add a second receptacle on LOAD and prove that it's protected too.",
- watch:["LINE and LOAD swapped. A newer GFCI won't reset that way.","A neutral from the LOAD side tied in with the others. It trips for no clear reason.","Testing the GFCI and forgetting the receptacle after it."],
- done:["LINE and LOAD are right","TEST kills both receptacles","Explains the balance in their own words"],
- exit:{q:"A GFCI trips with nothing plugged in. Name two things to check.",a:"Any two: LINE and LOAD the right way round, a neutral touching ground, neutrals mixed downstream, water in a box."},
- early:"Walk through your house on paper. List every spot that should have one.",code:"NEC 210.8",
- need:50,words:[{w:"GFCI",d:"ground-fault circuit interrupter. It shuts off when current leaks"},{w:"Ground fault",d:"current getting to ground by a path it shouldn't take"},{w:"Line and load",d:"line is the side that gets fed, load is the side that feeds the next thing"}],
- help:"Put tape over the LOAD screws until LINE is wired and tested.",
- up:"Give them a kitchen plan and have them protect every counter receptacle with the fewest GFCIs."},
-{id:"l-stub",unit:"Conduit",skill:"stub",title:"Bend a 90° stub-up",goal:"Bend a 90° stub to the height you want, within 1/4 inch.",
- bring:["1/2 inch EMT, two or three sticks per crew","Hand benders","Tape, marker, level","Reamers"],
- story:"Tell them how many sticks you scrapped when you were learning.",
- bell:{q:"You need a 10 inch stub in 1/2 inch EMT. The bender takes up 5 inches. Where does the mark go?",a:"5 inches from the end."},
- safety:"Glasses on. Look behind you before you pull. Your foot does the work.",
- demo:["Read the take-up off your own bender. It's usually 5 inches for 1/2 inch EMT and 6 for 3/4.","Subtract it from the height you want and mark the pipe.","Arrow on the mark, hook facing the end you measured from.","Steady foot pressure until it reaches 90.","Check it with a level, then measure.","Ream every cut end."],
- task:"Bend a 10 inch stub and a 12 inch stub. Square and within 1/4 inch passes. Write how far off you were on the pipe, then try again.",
- watch:["The hook facing the wrong way.","Kinks from pulling the handle with no weight on the foot.","The pipe lifting off the floor."],
- done:["Square on the level","Height within 1/4 inch","Ends reamed"],
- exit:{q:"You wanted 10 inches and got 11. Which way do you move the mark?",a:"One inch closer to the end of the pipe."},
- early:"Bend two 90s in one stick to fit between two marks on the wall.",code:"NEC 358.24, 358.28",
- need:45,words:[{w:"EMT",d:"thin-wall steel pipe that wires run through"},{w:"Take-up",d:"the length the bend uses, which you subtract before you mark"},{w:"Ream",d:"to smooth the cut edge so it won't cut the wire"}],
- help:"Mark the first pipe together, so they can put all their attention on the foot and the lean.",
- up:"Do it in 3/4 inch EMT. They work out the new mark before they pick up the bender."},
-{id:"l-offset",unit:"Conduit",skill:"offset",title:"Bend an offset",goal:"Bend an offset that clears an obstacle and lies flat.",
- bring:["1/2 inch EMT","Benders with degree marks","A straightedge","Straps and a box on the wall"],
- story:"Tell them about the run of pipe you're most proud of.",
- bell:{q:"A pipe has to jog over by 4 inches. With 30° bends, how far apart are your marks?",a:"8 inches. At 30° you multiply by 2."},
- safety:"Glasses on. Keep the long end of the pipe out of the walkway.",
- demo:["Measure the offset and pick an angle. 30° is the easy one: multiply by 2.","The pipe gets shorter by 1/4 inch for every inch of offset at 30°. Add that to the first mark.","Make the first bend. Slide to the second mark, flip the pipe over, bend again.","Sight down it to check that it lies flat."],
- task:"Bend a 4 inch offset at 30°. Then fit a 3 inch offset into the box on the wall, with a strap within 3 feet of the box.",
- watch:["Dogleg: the pipe rolled between bends. Draw a line down it to follow.","Both bends going the same way.","Two different angles, so the ends aren't parallel."],
- done:["Marks spaced right","Lies flat with no dogleg","Fits the box without being forced"],
- exit:{q:"A 3 inch offset with 30° bends. How far apart are the marks, and how much does the pipe shrink?",a:"6 inches apart, and 3/4 inch of shrink."},
- early:"Bend the same offset at 22.5° with the 2.6 multiplier. Which would be easier to pull wire through?",code:"NEC 358.26 (no more than 360° between pull points), 358.30",
- need:60,words:[{w:"Offset",d:"two bends that move the pipe over to one side"},{w:"Shrink",d:"the length the run loses because of the offset"},{w:"Dogleg",d:"two bends that don't line up, so the pipe won't lie flat"}],
- help:"Bend one out of solid copper wire first, so they can see how the two bends work together.",
- up:"Hand them the bending chart and have them work out a three-bend saddle over a pipe."},
-{id:"l-fault",unit:"Job ready",skill:"fault",title:"Find the fault",goal:"Track down a problem by testing in order, with no guessing.",
- bring:["Four or five practice boards, each with one hidden fault: an open neutral, a loose splice, a bad switch, swapped travelers, a ground touching a neutral","Meters","A log sheet per crew"],
- story:"Tell them about the service call that took you all day and turned out to be simple.",
- bell:{q:"The lights in one room are out, but the breaker is on. What are your first three checks?",a:"Is it the whole room? Is there power at the switch? Is there power at the light? Start simple, then split the circuit in half."},
- safety:"You'll find these faults dead, with continuity. If we need a live test, I hold the leads.",
- demo:["Ask what it's doing, and what changed.","Look before you test. Many faults are visible.","Split the circuit in half and test the middle.","Write down every reading.","Fix it, then prove that it's fixed."],
- task:"In crews, rotate through the boards. At each one write the symptom, the tests you did, and the fault. No fixing until you've shown me your notes.",
- watch:["Swapping parts until something works.","The same student holding the meter every time. Swap at every board.","Blank log sheets."],
- done:["Tests in a sensible order","Notes match what they found","Proves the repair"],
- exit:{q:"Why test the middle of a circuit first?",a:"One test rules out half of it."},
- early:"Build a fault for another crew and seal the answer in an envelope.",code:"",
- need:60,words:[{w:"Open",d:"a break in the path, so nothing flows"},{w:"Short",d:"current taking a path it shouldn't, with almost nothing to slow it down"},{w:"Symptom",d:"what you can see, hear or smell going wrong"}],
- help:"Tell them which half of the circuit the fault is in, and let them find it from there.",
- up:"Put two faults on one board."},
-{id:"l-customer",unit:"Job ready",skill:"walk",title:"Walk the customer through it",goal:"Explain finished work in plain words and price a small job.",
- bring:["A blank quote sheet","A supply house price list"],
- story:"Tell them about a customer who called you back because of how you treated them.",
- bell:{q:"A customer asks why it costs $180 to \"just change an outlet.\" What do you say?",a:"Drive time, testing before and after, parts, insurance, and doing it so it won't burn. Listen for respect more than a perfect answer."},
- safety:"No tools today. Phones away, eyes on whoever is talking.",
- demo:["Play the electrician, with a student as the customer. Do it badly first: mumble, use jargon, look at your phone.","Have the class list what went wrong.","Do it again well: your name, what I found, what I did, what to watch for, any questions.","Price a small job together: hours, parts, and something left over."],
- task:"In threes: electrician, customer, inspector. Explain the work on your own wall, then rotate. After that, write a one-page quote to add an outdoor receptacle.",
- watch:["Jargon. Ask the customer to repeat back what they heard.","Quotes with no labor in them.","Shy students. Let them go second, or practice with just you."],
- done:["Explains the work with no jargon","Asks if the customer has questions","Quote covers hours, parts and a total"],
- exit:{q:"Explain what a GFCI does to someone's grandmother, in two sentences.",a:"Something like: it watches for electricity going where it shouldn't. If it finds any, it shuts off fast enough to save your life."},
- early:"Write the text you'd send that customer the next day.",code:"",
- need:50,words:[{w:"Quote",d:"the price you give before the work starts"},{w:"Labor",d:"the cost of the time you spend working"},{w:"Markup",d:"what you add to the cost of parts"}],
- help:"Give them a card with sentence starters: my name is, I found, I did, watch for, any questions.",
- up:"Play a customer who's angry about the price, and score how they handle it."},
-{id:"l-sub",unit:"Any day",skill:"",title:"Sub day, no tools",goal:"Keep learning on a day when the shop is closed.",
- bring:["Printed floor plans, one per pair","Colored pencils","A code book or online access"],
- story:"Leave the sub a short note about the class: who can help, and what the stop signal is.",
- bell:{q:"List every electrical thing you used today before you got to school.",a:"Phone charger, lights, shower heater, fridge, bus signals. Longest list reads theirs out."},
- safety:"Classroom only. No tools, no shop floor, and nobody opens the panel or the crib.",
- demo:["Sub: read the goal out loud and hand out the floor plans.","Go over the symbols together: receptacle, switch, light, GFCI.","Do the first room as a class on the board."],
- task:"In pairs, mark every receptacle, switch and light on the plan. Count the boxes and write a materials list. Then circle every receptacle that needs GFCI protection and say why.",
- watch:["Pairs who finish early. Have them check another pair's count.","Anyone asking to go get something from the shop. The answer is no."],
- done:["Every room is marked","Materials list matches the count","GFCI spots are circled with a reason"],
- exit:{q:"Which room took the most boxes, and why?",a:"Usually the kitchen. Counter spacing and dedicated circuits add up."},
- early:"Price your materials list from a store website.",code:"NEC 210.8, 210.52",
- need:45,words:[{w:"Floor plan",d:"a drawing of a room seen from above"},{w:"Symbol",d:"a small picture that stands for a device on a plan"},{w:"Dedicated circuit",d:"a circuit that feeds only one thing"}],
- help:"Do the second room together as well.",
- up:"Have them group the boxes into circuits and list a breaker size for each one."},
-{id:"l-back",unit:"Starting mid-year",skill:"",title:"First day back",goal:"Get back into shop habits after a break.",
- bring:["The three or four shop rules you care about most, on one page","Safety agreements for anyone still missing one","The sign-off board, up to date"],
- story:"Tell them about going back to a job after time off, and the mistakes people make that first day.",
- bell:{q:"Without looking around: where's the shop disconnect, and where's the nearest fire extinguisher?",a:"Have them point, then check. Walk anyone who missed over to it."},
- safety:"We've been off for a while, so we're starting like it's day one. Nobody picks up a tool until we've been through this.",
- demo:["Say what's staying the same and what's changing. Keep it to two or three changes.","Practice the stop signal until the whole room freezes within three seconds.","Do lockout and live, dead, live in front of them. They call out each step.","Walk through cleanup, with a name on every job.","Tell them what they'll be building between now and summer."],
- task:"In pairs, walk the shop with the rules page. Find one example of each rule being followed, and one thing that needs fixing. Put away or clean up what you can. Tell me about anything electrical or broken.",
- watch:["Anyone who joined over the break or never finished their safety items. Check the sign-off board first.","A long speech. Ten minutes of rules is plenty, then get them moving."],
- done:["Can point to the disconnect and the extinguisher","Freezes at the stop signal","Knows which safety items are still missing"],
- exit:{q:"What's one thing you want to be able to wire or build by the end of this year?",a:"No wrong answers. Write them on the student pages and use them to plan."},
- early:"Check the tool crib against its list. Write down what's missing or broken.",code:"",
- need:22,fix:true,words:[{w:"Disconnect",d:"the switch that cuts power to the whole shop or one machine"},{w:"Lockout",d:"putting your own lock on a breaker so nobody can turn it back on"}],
- help:"Pair new students with someone who knows the shop.",up:"Have returning students run the stop signal drill."},
-{id:"l-check",unit:"Starting mid-year",skill:"",title:"What do they remember?",goal:"Show what you remember, so we know what to practice.",
- bring:["Five or six stations, each with a card that says what to do. Only use skills you've already taught","Ideas: read a battery, make up a splice, check a box fill, draw a switch circuit, name the receptacle screws","A sheet for each student with a line per station"],
- story:"Tell them about something you were sure you knew until you had to do it.",
- bell:{q:"Write down everything you remember how to do in this shop. Two minutes, no talking.",a:"Collect these. What nobody lists is what to teach again."},
- safety:"Every station is dead. Glasses on wherever there's wire to cut.",
- demo:["Tell them it isn't for a grade. You're finding out what to teach again.","Read each station's card out loud.","Show how to mark the sheet: got it, sort of, not yet.","Run a timer so everyone moves at once."],
- task:"Rotate through the stations with a partner, a few minutes each. Do the job on the card, then mark your sheet honestly: got it, sort of, or not yet.",
- watch:["One partner doing all the work. Swap who goes first at every station.","Confident answers that are wrong. Look at the work as well as the sheet."],
- done:["Every station tried","Sheet marked honestly","Can say which skill needs the most practice"],
- exit:{q:"Which station would you least like to do in front of a customer?",a:"Count the answers. Mark the top one or two as “Needs review” on your Year page."},
- early:"Make a new station card for something we've learned this year.",code:"",
- need:35,fix:true,words:[],help:"Let them use their notes, and mark that on the sheet.",up:"Have returning students run a station and coach without touching the work."},
-{id:"p-room",unit:"Projects",skill:"",title:"Wire a small room",goal:"Wire a room from bare studs to working lights, the way you would on a job.",
- bring:["A framed corner or mock room for each crew","Boxes, cable, staples, connectors and devices","A floor plan and a materials list for each crew"],
- story:"Tell them about the first room you wired on your own.",
- bell:{q:"Put these in order: devices, boxes, cable, inspection, layout.",a:"Layout, boxes, cable, inspection, devices."},
- safety:"Everything stays dead until I've inspected your crew's work and I turn it on.",
- demo:["Show the goal: two receptacles, a GFCI, a switch and a light.","Walk through the stages: layout, boxes, cable, make-up, rough-in inspection, devices, test.","Give each crew a foreman. Change the foreman every class.","Explain the inspection: no devices go in until you've signed off the rough-in."],
- task:"In your crew, wire the room from the plan. Call me for a rough-in inspection before any devices go in. Keep track of the hours and materials you use.",
- watch:["Crews jumping ahead to devices before the inspection.","One student wiring while the others watch. The foreman hands out the jobs.","Material walking off. Have the foreman sign for it."],
- done:["Passes the rough-in inspection","Everything tests right when it's turned on","Each person can explain a part they wired"],
- exit:{q:"What would you do first if you had to wire this room again?",a:"Listen for planning: layout, counting materials, labeling cables."},
- early:"Write the invoice for the job, using your real hours and materials.",code:"NEC 210.8, 210.52, 300.14, 314.16, 334.30",
- need:420,words:[{w:"Foreman",d:"the person who runs the crew"},{w:"Rough-in inspection",d:"the check that happens before the walls are covered"},{w:"Trim-out",d:"the stage when devices and covers go on"}],
- help:"Give that crew one wall at a time. Hand over the next part of the plan when the first is done.",up:"Add a three-way switch. They change the plan before they start."},
-{id:"p-pipe",unit:"Projects",skill:"",title:"Run pipe between two boxes",goal:"Plan, bend and hang a conduit run that looks good and pulls easily.",
- bring:["1/2 inch EMT, connectors, couplings and straps","Benders, reamers and levels","Two boxes on a wall with something in the way between them","Fish tape and wire"],
- story:"Tell them about a wire pull that went badly, and why.",
- bell:{q:"A run has two 90s and two offsets made with 30° bends. How many degrees is that, and is it allowed?",a:"300. Each offset is two bends, so 60° each. It's under 360, so it passes."},
- safety:"Glasses on. One person on the ladder, one person holding it. Both boxes are empty and dead.",
- demo:["Sketch the run first and add up the degrees.","Bend the hardest piece first, and leave extra length to trim.","Strap within 3 feet of each box, then at least every 10 feet.","Check each piece with a level before you strap it.","Pull the wire. A hard pull tells you about your bends."],
- task:"In your crew, sketch a run between the two boxes that gets past the obstacle. Get my initials on the sketch. Then bend it, hang it, and pull three wires through.",
- watch:["Bending before sketching.","Ends that aren't reamed. They'll cut the insulation on the pull.","More than 360° between the boxes."],
- done:["The run matches the sketch","Level, straight and strapped","Wire pulls through with no damage"],
- exit:{q:"Which bend made the pull hardest, and how would you change it?",a:"Look for fewer bends, gentler angles, or a pull point in the middle."},
- early:"Price the run: pipe, fittings, straps and your time.",code:"NEC 358.26, 358.28, 358.30",
- need:240,words:[{w:"Fish tape",d:"a long flat wire you push through pipe to pull conductors back"},{w:"Coupling",d:"the fitting that joins two pieces of pipe"},{w:"Strap",d:"the clip that holds pipe to the wall"}],
- help:"Have them build a run with one offset and no 90s first.",up:"Add a second run next to the first, with bends that match."},
-{id:"l-final",unit:"Projects",skill:"",title:"End-of-year skills test",goal:"Show what you can do on your own, start to finish.",
- bring:["A wall space for each student, or a schedule for taking turns","The sign-off board","A written safety quiz for whoever is waiting"],
- story:"Tell them about a test you had to take in the trade, and how you felt going in.",
- bell:{q:"Which skill are you proudest of this year?",a:"Have two or three share. It settles the nerves."},
- safety:"Same rule as every day: it stays dead until I've checked it.",
- demo:["Hand out the job: one receptacle, and a switch that controls one light.","Go over how you'll score it: safe, correct, neat.","Say what help is allowed. Notes are fine, friends aren't.","Show where to wait and what to work on when it isn't your turn."],
- task:"On your own, wire one receptacle and a switch that controls one light. Test it dead, then call me. While you're waiting, take the safety quiz.",
- watch:["Nerves. Let a student step away for a minute and start again.","Helpers. Keep whoever is waiting on the other side of the room.","Open sign-offs. This is the time to close them."],
- done:["Safe from start to finish","Works the first time it's turned on","Neat enough to show a customer"],
- exit:{q:"What should I change for next year's class?",a:"Write the good ones into “How did it go?” so you see them next year."},
- early:"Write a short letter to next year's students: what do you wish you'd known on the first day?",code:"",
- need:120,words:[{w:"Workmanship",d:"doing the job neatly and right, even where nobody will look"}],
- help:"Give them the wiring drawing and score the work itself.",up:"Swap the single switch for a pair of three-ways, or add an offset bend."}
-];
-
-const JOBS=["Count tools back into the crib","Sweep the floor","Scrap wire to the copper bin","Clear and wipe the benches","Stack benders, ladders and material","Walk the room and report to the teacher"];
-
-const QUICK=[
-["What gauge copper goes on a 20 amp breaker in a house?","12 gauge or bigger."],
-["Which is thicker, 12 gauge or 14 gauge?","12. The number goes down as the wire gets bigger."],
-["120 volts, 10 amps. How many watts?","1,200."],
-["There are three wires in 14-2 cable. Why isn't it called 14-3?","The ground isn't counted."],
-["How many degrees of bend can you have between pull points?","360."],
-["What does an AFCI protect against?","Arcing faults that can start a fire."],
-["What does a GFCI protect against?","Shock."],
-["How much free wire do you need in a box?","At least 6 inches."],
-["What's the multiplier for a 30° offset?","2."],
-["Which screw on a receptacle is for the hot?","Brass."],
-["A 60 watt bulb on 120 volts. How many amps?","Half an amp."],
-["What do you do before touching any wire, every time?","Test it, with a meter you just checked."],
-["What does OL mean when the meter is set to ohms?","No path. The circuit is open."],
-["Why not put the switch in the neutral?","The light goes off but stays hot."],
-["Same watts: which draws fewer amps, 120 volts or 240?","240. Half as many."],
-["Name three things an inspector checks before the drywall goes up.","Any three: staples, nail plates, box fill, free wire, grounds made up, box depth."],
-["How close to a single-gang plastic box does the first staple go?","Within 8 inches."],
-["Two lights in series. How bright are they?","Dim. They share the voltage."]];
-
-const PLAY=[
-["Someone is horsing around with a tool",["Use your stop signal. Take the tool. Keep it short and quiet.","That student is done with tools for the day, every time, no matter who it is."],"“Tools down. You're at the desk for the rest of today. We'll talk before you pick one up again.”",["Talk the same day, away from their friends. Ask what could have happened, and let them answer.","Have them redo that part of the safety test before they're back on tools.","Write down the date and what happened. Tell an administrator if anyone was hurt or nearly was."]],
-["A student gets hurt",["Kill the power and stop the class. Send one student for the nurse or office.","Any shock gets checked by the nurse or a doctor, even if they say they're fine.","Stay with them. Have another adult take the room if you can."],"“Everyone stop. Hands off everything. You, get the nurse. You, stand by the door.”",["Fill in the school's incident form that day, while you remember it.","Call home yourself, before the student gets there if possible.","Leave the scene and the tool alone until someone from the school has seen it."]],
-["You can't get them quiet",["Stop talking. Stand in the same spot every time and wait.","Use one signal, always the same: lights, a hand up, a bell. Practice it like a drill.","Never teach over noise. They learn that they can talk through you."],"“I'll wait. I need every set of eyes before I say this, because it's the part that keeps you safe.”",["If it keeps happening, practice the signal at the start of tomorrow's class, with no anger in it.","Praise the first table that gets quiet, by name."]],
-["Phones are out",["Have one place phones go during shop time, and use it from the first minute.","Walk over. Say it quietly to that one person."],"“Phone in the holder, please. You can have it back at cleanup.”",["On a job site it's a safety issue, so say that once and then just enforce it.","If your school has a phone policy, follow it exactly. Students notice when you don't."]],
-["Someone won't start, or says it's stupid",["Don't argue in front of the class. Often it means “I don't know how.”","Give one small first step and walk away for two minutes."],"“Just do this first part: strip these two wires. I'll come back and look.”",["When you come back, find something right before you fix anything.","Check whether they missed a day or need the steps written down."]],
-["Someone finishes in ten minutes",["Check the work against the list. Fast often means a step got skipped.","If it's good, use the “Done early” job in the lesson."],"“This is clean. Now find somebody who's stuck and help them, but keep your hands off their tools.”",["Don't hand out more of the same work. That teaches people to slow down.","Keep a real project going for strong students to return to."]],
-["Half of them get it and half are lost",["Stop and redo the demo for the lost half, at one bench. Let the others keep going.","Ask a student who's got it to do the demo while you narrate."],"“If you're stuck, come to this bench. No shame in it. I needed to see it four times.”",["Look at the exit answers. If more than a third missed it, start tomorrow with it.","Slow the demo down. You've done this thousands of times and skip steps without noticing."]],
-["The lesson ran out, or flopped",["Go to the quick questions on the Today page.","Or have them teach it back: pairs explain the last step to each other."],"“Good, we've got ten minutes. Everybody up. First table to answer three of these packs up first.”",["Write one line in “How did it go?” so next year is easier.","A flop is normal in the first year. Change one thing and run it again."]],
-["You don't know the answer",["Say so. It's the most useful thing they'll see you do.","Look it up in the code book together, out loud, so they see how you search."],"“I don't know. Let's find out. Where would you look first?”",["If you can't find it in class, bring the answer tomorrow. They'll remember that you did."]],
-["Your first call home",["Make the first call a good one, before there's a problem.","Keep it to two minutes. One specific thing you saw."],"“Hi, this is your student's electrical teacher. Nothing's wrong. I wanted to tell you what I saw today.”",["Log it on the student's page.","If it's a hard call: what happened, what you did, what happens next, and ask what works at home."]],
-["The room got away from you",["Pick two or three things to fix. Nobody can fix ten.","Use the first day back from a break. Students expect a reset then."],"“I let some things slide, and that's on me. Starting today, here's how we do it.”",["Practice the new routine every day for two weeks, even when it feels silly.","Don't bring up what anyone did before. Everyone starts clean.","Tell families what's changing in one short message."]],
-["You're worried about a student",["Listen. Don't investigate, and don't promise to keep a secret.","If they say they're being hurt, or might hurt themselves, stay with them and get your counselor or administrator now."],"“I'm glad you told me. I can't keep this one to myself, but I'll stay with you while we get help.”",["Teachers are required to report suspected abuse. Do it the same day, the way your school and state say to.","Keep these details out of this app. Use the school's own system."]]
-];
-const ASK=[
-["mentor","Which experienced teacher can I watch for one period this month?"],
-["iep","Which of my students have an IEP or 504 plan, and what does each one need from me in the shop?"],
-["hurt","Who do I call first when a student is hurt, and which form do I fill in the same day?"],
-["energize","What am I allowed to energize with students in the room?"],
-["tools","Which tools can my students use, and are there age limits or parent forms?"],
-["coop","What can students under 18 do on a job shadow or a co-op placement?"],
-["spring","Is there a certification or end-of-course test this spring, and what's on it?"],
-["sub","What can happen in the shop when there's a substitute?"],
-["tests","Where do signed safety tests and agreements get stored, and for how long?"],
-["comp","Which competency list does the state use for our program?"],
-["money","When are supply orders due, and how much is left in my budget?"],
-["cert","What do I still owe for my teaching license, and by when?"],
-["skills","Do we take part in SkillsUSA, and is there an advisory group of local contractors?"]];
 
 /* ================= HELPERS ================= */
 const $=(s,r=document)=>r.querySelector(s);
@@ -731,18 +390,17 @@ function endYear(){const d=new Date();return d.getMonth()>4?d.getFullYear()+1:d.
   const pace=[9,8,8,9,7,8,5,9,8,8,3,7],order=SKILLS.map(s=>s.id);
   names.forEach((n,i)=>{const sk={};
     SAFETY.forEach((s,j)=>{if(!((i===10&&j===1)||(i===6&&j===2)))sk[s.id]={s:2,d:ago(95-j*6)}});
-    if(i!==10&&i!==6)order.forEach((k,j)=>{if(j<pace[i]-1)sk[k]={s:2,d:ago(Math.max(2,66-j*9-i%3))};else if(j===pace[i]-1)sk[k]={s:1,d:ago(1)}});
+    if(i!==10&&i!==6)order.forEach((k,j)=>{if(j<pace[i]+5)sk[k]={s:2,d:ago(Math.max(2,70-j*5-i%3))};else if(j===pace[i]+5)sk[k]={s:1,d:ago(1)}});
     EX.set("ex_s"+i,{t:"stu",cls:c,name:n,goal:["Apprenticeship","Not sure yet","College","Straight to work","Military","Apprenticeship"][i%6],helps:i===1?"Seeing it done once more, up close, before starting.":"",skills:sk})});
   [[0,"win","Stayed after to help Kai rack the benders. Didn't ask for anything.",3],[1,"win","Got the three-way drawing right on the first try.",5],[2,"concern","Rushed the staples again. Try a partner check before the next one.",6],[3,"home","Called home to say how good the box layout was. It was the first good call the family had gotten.",8],[4,"win","Asked why the breaker trips, then answered it before I could.",4],[5,"win","Explained box fill to the whole table.",2],[7,"win","Cleanest box make-up in the room.",9],[8,"win","Caught a reversed receptacle before I did.",7],[11,"concern","Quiet all week. Check in.",10]]
    .forEach(([i,k,x,n],j)=>EX.set("ex_n"+j,{t:"note",stu:"ex_s"+i,kind:k,text:x,date:ago(n),at:Date.now()-n*864e5}));
   EX.set("day_"+c+"_"+ago(2),{t:"day",cls:c,date:ago(2),lesson:"l-switch",done:true,more:true,good:"Coloring the drawing first made it click.",change:"Check drawings at the door so nobody waits in line.",absent:["ex_s11"]});
-  const st={},at=Date.now()-40*864e5;["l-walk","l-dead","l-meter","l-ohm","l-boxes","l-nm","l-makeup","l-fill","l-recep"].forEach(k=>st[k]={s:k==="l-fill"?"shaky":"done",at});
-  ["l-back","l-check"].forEach(k=>st[k]={s:"done",at});
+  const st={},at=Date.now()-40*864e5;LESSONS.slice(0,LESSONS.findIndex(l=>l.id==="l-switch")).map(l=>l.id).forEach(k=>st[k]={s:k==="l-fill"?"shaky":"done",at});
   const y=endYear();EX.set("year_"+c,{t:"year",cls:c,mid:true,st,back:"",end:y+"-06-04",meets:[1,2,3,4,5],off:[{name:"Spring break",from:y+"-04-12",to:y+"-04-16"}],pace:1.5});
 })();
 
 /* ================= VIEW STATE ================= */
-const V=Object.assign({tab:"today",cls:"",stu:"",les:"",skill:"",grid:false,pick:"",q:-1,qa:false,open:{},crewSize:2},lsGet("roughin.view")||{});
+const V=Object.assign({tab:"lessons",cls:"",stu:"",les:"",skill:"",grid:false,pick:"",q:-1,qa:false,open:{},crewSize:2},lsGet("roughin.view")||{});
 V.stu="";V.les="";V.pick="";
 let R=lsGet("roughin.run");
 const saveView=()=>lsSet("roughin.view",{cls:V.cls,grid:V.grid,crewSize:V.crewSize});
@@ -752,7 +410,7 @@ const studs=c=>all("stu").filter(s=>s.cls===c).sort((a,b)=>a.name.localeCompare(
 const notes=s=>all("note").filter(n=>n.stu===s).sort((a,b)=>b.at-a.at);
 const lessons=()=>[...all("lesson").map(l=>({...l,unit:"Your lessons",mine:true})),...LESSONS];
 const lesson=id=>lessons().find(l=>l.id===id)||null;
-const prefs=()=>get("prefs")||{t:"prefs",teacher:"",ask:{}};
+const prefs=()=>get("prefs")||{t:"prefs",teacher:""};
 const dayId=c=>"day_"+c+"_"+today();
 const day=c=>get(dayId(c))||{t:"day",cls:c,date:today(),absent:[],lesson:""};
 const setDay=(c,o)=>put(dayId(c),{...day(c),...o});
@@ -762,7 +420,9 @@ const signed=s=>SKILLS.filter(k=>s.skills&&s.skills[k.id]&&s.skills[k.id].s===2)
 function fresh(){ // open on the class that's meeting now
   const n=new Date(),m=n.getHours()*60+n.getMinutes(),c=classes().find(x=>m>=hm(x.start)-10&&m<hm(x.end));if(c)V.cls=c.id}
 /* ---- the school year: what's been taught, what's left, and when ---- */
-const SEQ=LESSONS.filter(l=>l.unit!=="Starting mid-year"&&l.id!=="l-sub");
+const SEQ=LESSONS.filter(l=>l.unit!=="Starting mid-year"&&l.id!=="l-sub"),MUST=SEQ.filter(l=>l.core);
+const stepNo=u=>STEPS.findIndex(s=>s.name===u)+1,extra=l=>!!l&&!l.core&&!!stepNo(l.unit);
+const GAP=45*864e5; // a longer break than this is a summer, so a half-finished lesson starts over
 const YR={mid:false,st:{},skip:[],days:{},extra:[],off:[],meets:[1,2,3,4,5],alt:false,pace:1.5,back:"",end:"",order:null};
 const yr=c=>({...YR,...(get("year_"+c)||{})});
 const setYr=(c,o)=>put("year_"+c,{...yr(c),...o,t:"year",cls:c});
@@ -771,16 +431,16 @@ const mins=c=>c&&timed(c)?hm(c.end)-hm(c.start):60;
 function est(l,total){ // class periods a lesson's shop time takes, allowing it to run a little tight
   if(!l||l.id==="l-sub")return 1;
   const need=(l.need||45)*.87,a=plan(total,1)[3][2],b=plan(total,2)[3][2];return need<=a?1:Math.min(40,1+Math.ceil((need-a)/b))}
-function planned(c,id,review){const y=yr(c),l=lesson(id);if(y.days[id])return y.days[id];if(!l)return 1;
-  const n=est(l,mins(get(c)));return review?Math.max(1,Math.round(n/2)):l.fix||l.id==="l-sub"?n:Math.ceil(n*y.pace)}
+function planned(c,id,review,pace){const y=yr(c),l=lesson(id);if(y.days[id])return y.days[id];if(!l)return 1;
+  const n=est(l,mins(get(c)));return review?Math.max(1,Math.round(n/2)):l.fix||l.id==="l-sub"?n:Math.ceil(n*(pace||y.pace))}
 function hist(c){ // each class day in order: which lesson, which day of it, and whether it carries over
   if(HC[c])return HC[c];const y=yr(c),out=[];let prev=null;
   all("day").filter(d=>d.cls===c&&d.lesson&&d.lesson!=="l-sub"&&(d.date<today()||(d.date===today()&&d.done))).sort((a,b)=>a.date.localeCompare(b.date)).forEach(d=>{
-    const n=prev&&prev.id===d.lesson&&prev.more?prev.n+1:1,of=planned(c,d.lesson,(y.st[d.lesson]||{}).s==="shaky"),at=d.at||+pd(d.date)+432e5;
+    const n=prev&&prev.id===d.lesson&&prev.more&&pd(d.date)-pd(prev.d.date)<GAP?prev.n+1:1,of=planned(c,d.lesson,(y.st[d.lesson]||{}).s==="shaky"),at=d.at||+pd(d.date)+432e5;
     prev={d,id:d.lesson,n,of,at,more:!!lesson(d.lesson)&&(d.more===undefined?n<of:d.more)};out.push(prev)});
   return HC[c]=out}
 function state(c,id){const s=yr(c).st[id];let t=0;for(const h of hist(c))if(h.id===id&&!h.more)t=h.at;return t&&(!s||t>s.at)?"done":s?s.s:"no"}
-const goingOn=(c,h)=>{const x=h[h.length-1];return x&&x.more&&state(c,x.id)!=="done"&&!yr(c).skip.includes(x.id)?x:null};
+const goingOn=(c,h)=>{const x=h[h.length-1];return x&&x.more&&pd(today())-pd(x.d.date)<GAP&&state(c,x.id)!=="done"&&!yr(c).skip.includes(x.id)?x:null};
 function autoIds(c){const y=yr(c),is=(id,x)=>state(c,id)===x,f=(a,x)=>a.filter(l=>is(l.id,x)).map(l=>l.id);
   const safe=SEQ.filter(l=>l.unit==="Safety first"&&!is(l.id,"done")).map(l=>l.id),rest=SEQ.filter(l=>l.unit!=="Safety first"),mid=id=>y.mid&&!is(id,"done")?[id]:[];
   return[...mid("l-back"),...safe,...mid("l-check"),...f(rest,"shaky"),...f(y.extra,"shaky"),...f(rest,"no")]}
@@ -790,7 +450,7 @@ function planItems(c){
   if(y.order){ids=y.order.filter(ok);auto.forEach((id,i)=>{if(ids.includes(id))return;const nx=auto.slice(i+1).find(a=>ids.includes(a));nx?ids.splice(ids.indexOf(nx),0,id):ids.push(id)})}
   const going=goingOn(c,hist(c));if(going)ids=[going.id,...ids.filter(i=>i!==going.id)];
   return ids.map(id=>{const l=lesson(id),review=state(c,id)==="shaky",all=planned(c,id,review),g=!!going&&going.id===id;
-    return{id,lesson:!!l,title:l?l.title:y.extra.find(e=>e.id===id).title,review,unit:l?l.unit:"",n:g?Math.max(1,all-going.n):all,going:g}})}
+    return{id,lesson:!!l,title:l?l.title:y.extra.find(e=>e.id===id).title,review,unit:l?l.unit:"",core:!!l&&!!l.core,project:!!l&&!!l.project,n:g?Math.max(1,all-going.n):all,going:g}})}
 function guessBack(){ // over winter break, guess the first Monday after New Year's
   const d=new Date(),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=19)||(m===0&&n<=3)))return today();
   const b=new Date(m===11?d.getFullYear()+1:d.getFullYear(),0,2);while(b.getDay()!==1)b.setDate(b.getDate()+1);return dstr(b)}
@@ -801,6 +461,14 @@ function classDays(c){ // dates this class still meets
     if(y.alt&&k++%2)continue;if(x>=from)out.push(x)}
   return out}
 function planRows(c,days){let i=0;return planItems(c).map(it=>{const a=days[i],b=days[i+it.n-1];i+=it.n;return{...it,a,b}})}
+function trim(c){ // fit a plan to the days left: extras go first, then the pace picks up. Must-haves always stay
+  const y=yr(c),room=classDays(c).length,it=planItems(c),go=goingOn(c,hist(c));let r;
+  for(const p of[2,1.5,1].filter(p=>p<=y.pace)){
+    const cost=x=>{const a=planned(c,x.id,x.review,p);return x.going?Math.max(1,a-go.n):a},gone=[];let sum=it.reduce((a,x)=>a+cost(x),0);
+    for(const x of[...it].reverse()){if(sum<=room)break;if(x.lesson&&!x.going&&!x.review&&extra(lesson(x.id))){gone.push(x.id);sum-=cost(x)}}
+    r={pace:p,gone,over:Math.max(0,sum-room)};if(!r.over)break}
+  return r}
+const READY=SEQ.filter(l=>l.unit===STEPS[STEPS.length-1].name&&!l.project&&l.id!=="l-customer").map(l=>l.id);
 function todayInfo(c){
   const d=day(c),h=hist(c).filter(x=>x.d.date<today()),last=h[h.length-1],items=planItems(c),blocks=[];
   const going=last&&last.more&&d.lesson===last.id?last:goingOn(c,h);
@@ -813,30 +481,41 @@ function dayView(l,n,of){ // later days of a lesson open with recall and close w
   const w=l.words||[],x=n>1&&w.length?w[(n-2)%w.length]:null;
   return{bell:n===1?l.bell:x&&x.d?{q:`From memory: what does “${x.w}” mean?`,a:x.d+"."}:{q:"Write down three things you did last class, in order.",a:"Use what they miss to decide what to show again."},
     exit:n>=of?l.exit:{q:"What did you finish today, and what's your first job next class?",a:"Listen for anyone who's further behind than they look."}}}
+const mmss=n=>Math.floor(n/60)+":"+p2(Math.round(n%60));
+const vidOf=l=>l&&l.vid&&VIDEOS[l.vid]?l.vid:"";
+const vidHtml=(l,cap)=>vidOf(l)?`<figure class="vid"><video controls playsinline preload="none" poster="videos/${l.vid}.jpg" src="videos/${l.vid}.mp4" data-vid="${l.vid}" aria-label="Video: ${esc(l.title)}, with captions"></video>${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`:"";
 const wordsHtml=l=>l.words&&l.words.length?`<dl class="words">${l.words.map(x=>`<div><dt>${esc(x.w)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl>`:"";
 function plan(total,n=1){ // shop time takes whatever the fixed parts leave. Later days swap the demo for a short recap
   const p={bell:Math.max(4,Math.round(total*.08)),safety:Math.max(3,Math.round(total*.05)),demo:n>1?Math.max(3,Math.round(total*.06)):Math.max(5,Math.round(total*.17)),clean:Math.max(5,Math.round(total*.1)),exit:Math.max(4,Math.round(total*.06))};
   const shop=Math.max(5,total-p.bell-p.safety-p.demo-p.clean-p.exit);
-  return[["bell","Bell work",p.bell],["safety","Safety talk",p.safety],["demo",n>1?"Recap":"Demo",p.demo],["shop","Shop time",shop],["clean","Clean up",p.clean],["exit","Exit question",p.exit]]}
+  return[["bell","Bell work",p.bell],["safety","Safety talk",p.safety],["demo",n>1?"Recap":"Demo",p.demo],["shop","Work time",shop],["clean","Clean up",p.clean],["exit","Exit question",p.exit]]}
 function phaseEnd(run,i,now){ // seconds-accurate end for phase i, keeping cleanup on time
   const after=run.ph.slice(i+1).reduce((a,p)=>a+p[2]*6e4,0),k=run.ph[i][0];
   if(k==="shop"||k==="exit")return Math.max(now+6e4,run.endAt-after);
   return now+run.ph[i][2]*6e4}
 
 /* ================= RENDER ================= */
-const TABS=["today","year","lessons","sign-offs","students","playbook"];
+const TABS=["lessons","today","year","sign-offs","students"];
+let held=false; // a redraw that's waiting for a full screen video to end
+const fullVideo=()=>[...document.querySelectorAll("video")].some(v=>v===document.fullscreenElement||v===document.webkitFullscreenElement||v.webkitDisplayingFullscreen);
+function swap(root,html){ // redraw without stopping a video that's playing
+  const old=new Map([...root.querySelectorAll("video[data-vid]")].filter(v=>v.currentTime>0&&!v.ended).map(v=>[v.dataset.vid,[v,!v.paused]]));
+  root.innerHTML=html;
+  if(old.size)root.querySelectorAll("video[data-vid]").forEach(n=>{const o=old.get(n.dataset.vid);if(!o)return;n.replaceWith(o[0]);if(o[1])o[0].play().catch(()=>{})})}
+setInterval(()=>{if(held&&!fullVideo()){held=false;render()}},500);
 function render(){
+  if(fullVideo()){held=true;return}
   const m=$("#main"),k=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:"";
   document.querySelectorAll("nav.tabs a").forEach(a=>a.getAttribute("href")==="#"+V.tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   let h="";HC={};
   if(S.err)h+=`<div class="note-bar bad" role="alert"><p>${esc(S.err)}</p></div>`;
   const needs=["today","year","sign-offs","students"].includes(V.tab);
-  if(!S.ready&&needs){h+=`<div class="stack"><h1>${S.slow?"Still trying to reach your classes":"Opening your classes"}</h1><p>${S.slow?"The connection is slow. Lessons and the playbook work in the meantime.":"One moment."}</p></div>`}
+  if(!S.ready&&needs){h+=`<div class="stack"><h1>${S.slow?"Still trying to reach your classes":"Opening your classes"}</h1><p>${S.slow?"The connection is slow. Lessons and videos work in the meantime.":"One moment."}</p></div>`}
   else{
-    if(isEx()&&needs)h+=`<div class="note-bar"><p><b>This is a made-up class so you can look around.</b> Tap anything. Changes to it aren't saved.${standalone()&&iOS&&!navigator.standalone?" <b>On an iPhone or iPad, add this page to your home screen before you set up your class,</b> and open it from there. Safari can erase what you save here.":""}</p><button class="btn go" data-a="class" data-k="setup">Set up my class</button></div>`;
-    h+=V.tab==="today"?vToday():V.tab==="year"?vYear():V.tab==="lessons"?vLessons():V.tab==="sign-offs"?vPanel():V.tab==="students"?vStudents():vPlay();
+    if(isEx()&&!V.les)h+=`<div class="note-bar"><p>${needs?"<b>This is a made-up class so you can look around.</b> Tap anything. Changes to it aren't saved.":"<b>Set up your class</b> and the app keeps track of what you've taught, plans the year with dates and runs each class with a timer."}${standalone()&&iOS&&!navigator.standalone?" <b>On an iPhone or iPad, add this page to your home screen before you set up your class,</b> and open it from there. Safari can erase what you save here.":""}</p><button class="btn go" data-a="class" data-k="setup">Set up my class</button></div>`;
+    h+=V.tab==="today"?vToday():V.tab==="year"?vYear():V.tab==="lessons"?vLessons():V.tab==="sign-offs"?vPanel():vStudents();
   }
-  m.innerHTML=h;
+  swap(m,h);
   if(k){const e=m.querySelector(`[data-k="${CSS.escape(k)}"]`);if(e)e.focus({preventScroll:true})}
   drawBoard();tick();
 }
@@ -864,8 +543,8 @@ function vToday(){
   const body={
     bell:`<p>${esc(W.bell.q)}</p><p class="ans">Answer: ${esc(W.bell.a)}</p>`,
     safety:`<p>${esc(l.safety)}</p>${out.length?`<p class="lk">Not cleared for the shop, so give them a paper job: ${esc(out.map(s=>s.name).join(", "))}</p>`:""}`,
-    demo:n>1?`<p>Have two students walk the class through last time's steps. Step in only where they slip.</p>${missed.length?`<p><b>Missed last class:</b> ${esc(missed.join(", ").replace(/\.$/,""))}. Pair them with someone who was here.</p>`:""}${ol(l.demo)}`
-      :(T.review?`<p>You marked this as needing review. Try the exit question first, and only redo the parts they miss.</p>`:l.story?`<p>${esc(l.story)}</p>`:"")+ol(l.demo)+(l.words&&l.words.length?`<p><b>Words to know:</b> ${esc(l.words.map(x=>x.w).join(", "))}</p>`:""),
+    demo:n>1?`<p>Have two students walk the class through last time's steps. Step in only where they slip.</p>${missed.length?`<p><b>Missed last class:</b> ${esc(missed.join(", ").replace(/\.$/,""))}. ${vidOf(l)?"Have them watch the video, then pair":"Pair"} them with someone who was here.</p>`:""}${ol(l.demo)}${vidHtml(l)}`
+      :(T.review?`<p>You marked this as needing review. Try the exit question first, and only redo the parts they miss.</p>`:l.story?`<p>${esc(l.story)}</p>`:"")+(vidOf(l)?`<p><b>Show the video</b> (${mmss(VIDEOS[l.vid])}), then do it for real.</p>${vidHtml(l)}`:"")+ol(l.demo)+(l.words&&l.words.length?`<p><b>Words to know:</b> ${esc(l.words.map(x=>x.w).join(", "))}</p>`:""),
     shop:`<p>${esc(l.task)}</p>${l.watch.length?`<p><b>Watch for</b></p>${ul(l.watch)}`:""}${l.help?`<p><b>If someone's stuck:</b> ${esc(l.help)}</p>`:""}${l.early?`<p><b>Done early:</b> ${esc(l.early)}</p>`:""}`,
     clean:cleanHtml(d,ss),
     exit:`<p>${esc(W.exit.q)}</p><p class="ans">Answer: ${esc(W.exit.a)}</p>`};
@@ -892,27 +571,44 @@ function vToday(){
     <section><h2>Five minutes left?</h2>${q?`<p style="font-size:19px">${esc(q[0])}</p>${V.qa?`<p class="ans" role="status">${esc(q[1])}</p>`:""}`:`<p class="small">Quick questions to fill the gap before the bell.</p>`}<div class="row">${q&&!V.qa?`<button class="btn" data-a="qa" data-k="q">Show answer</button>`:""}<button class="btn" data-a="q" data-k="qn">${q?"Another one":"Ask a question"}</button></div></section>
   </div></div>`}
 
+const fold=(key,cur)=>V.open[key]===undefined?cur:V.open[key];
+const online=()=>standalone()&&/^https?:$/.test(location.protocol);
 function vLessons(){
+  if(V.les==="videos")return vVideos();
   if(V.les&&lesson(V.les))return vLesson(lesson(V.les));
-  const c=S.ready?cls():null,tag=l=>{if(!c||l.id==="l-sub")return"";const x=state(c.id,l.id);if(x==="no")return"";const h=hist(c.id).filter(e=>e.id===l.id&&!e.more).pop();return`<span class="pill ${x}">${x==="done"?"Taught"+(h?" "+fmt(h.d.date):""):"Needs review"}</span>`};
-  return`<div class="stack"><h1>Lessons</h1><p>Written for high school students who are new to electrical work, in teaching order. Each one has help for students who are stuck and a harder version for older or returning students. If your class is short, a lesson carries over to the next day.</p>
-  <div class="cta"><div><h2>Teach a job you've done</h2><p>Ten years of service calls is a curriculum. Pick a real job and turn it into a lesson.</p></div><button class="btn go" data-a="newles">Build a lesson</button></div></div>
-  ${UNITS.map(u=>{const a=lessons().filter(l=>l.unit===u);return a.length?`<section class="unit"><h2>${esc(u)}</h2><ul class="list">${a.map(l=>`<li><button class="item" data-a="openles" data-id="${esc(l.id)}" data-k="l${esc(l.id)}"><span class="stack tight"><b>${esc(l.title)}</b><span>${esc(l.goal)}</span></span><span class="r">${tag(l)}</span></button></li>`).join("")}</ul></section>`:""}).join("")}`}
+  const c=S.ready&&!isEx()?cls():null,nx=c?todayInfo(c.id).l:null,st=l=>c?state(c.id,l.id):"no",cur=nx?nx.unit:STEPS[0].name;
+  const tag=l=>{const x=st(l);if(!c||l.id==="l-sub"||x==="no")return"";const h=hist(c.id).filter(e=>e.id===l.id&&!e.more).pop();return`<span class="pill ${x}">${x==="done"?"Taught"+(h?" "+fmt(h.d.date):""):"Needs review"}</span>`};
+  const row=l=>`<li><button class="item" data-a="openles" data-id="${esc(l.id)}" data-k="l${esc(l.id)}"><span class="stack tight"><b>${esc(l.title)}</b><span>${esc(l.goal)}</span></span><span class="r tags">${extra(l)?`<span class="tag">Extra</span>`:""}${vidOf(l)?`<span class="tag">Video ${mmss(VIDEOS[l.vid])}</span>`:""}${tag(l)}</span></button></li>`;
+  const sect=u=>{const a=lessons().filter(l=>l.unit===u),i=stepNo(u);if(!a.length)return"";const n=a.filter(l=>st(l)==="done").length;
+    return`<details class="step"${fold("u"+u,u===cur||u==="Your lessons")?" open":""}><summary data-a="fold" data-id="${esc("u"+u)}"><span class="stepno${c&&i&&n===a.length?" full":c&&i&&n?" on":""}"${i?"":` style="visibility:hidden"`}>${i||""}</span><span class="stack tight"><h2>${esc(u)}</h2><span>${i?"After this they can: "+esc(STEPS[i-1].can.charAt(0).toLowerCase()+STEPS[i-1].can.slice(1)):u==="Your lessons"?"Lessons you built or changed.":u==="Any day"?"For a sub, or a day the shop is closed.":"For picking up partway through the year."}</span></span><span class="count">${c&&i?n+" of "+a.length+" taught":plural(a.length,"lesson")}</span></summary><ul class="list">${a.map(row).join("")}</ul></details>`};
+  const got=MUST.filter(l=>st(l)==="done").length;
+  return`<div class="stack" style="margin-bottom:26px"><h1>From zero to a first job</h1><p style="font-size:19px">Ten steps and ${SEQ.length} lessons. Students start knowing nothing and finish ready to work as an electrician's helper or apply for an apprenticeship.</p>
+  <p>Teach them in order. Lessons marked Extra can wait if time runs short. The other ${MUST.length} cover what a first job expects.</p>
+  <div class="row"><button class="btn" data-a="videos">All the videos</button><button class="btn" data-a="copyguide">Copy the lesson list</button></div></div>
+  ${nx?`<div class="cta" style="margin-bottom:26px"><div><span class="soft small">Next for ${esc(c.name)}</span><h2>${esc(nx.title)}</h2><p>${esc(nx.goal)}</p>
+    <div class="bar" role="img" aria-label="${got} of ${MUST.length} first-job lessons taught" style="margin-top:8px"><i style="width:${Math.round(got/MUST.length*100)}%"></i></div><p class="small soft">${got} of ${MUST.length} first-job lessons taught</p></div><div class="row"><button class="btn go" data-a="teach" data-id="${esc(nx.id)}">Teach this today</button><button class="btn" data-a="openles" data-id="${esc(nx.id)}">Look it over</button></div></div>`:""}
+  <div style="border-top:2px solid var(--seam)">${UNITS.map(sect).join("")}</div>
+  <div class="cta" style="margin-top:30px"><div><h2>Teach a job you've done</h2><p>Pick a real job from your years in the trade and turn it into a lesson.</p></div><button class="btn" data-a="newles">Build a lesson</button></div>`}
+function vVideos(){
+  return`<div class="stack" style="margin-bottom:8px"><div><button class="btn bare" data-a="back" style="padding-left:0">All lessons</button></div><h1>Videos</h1><p>Less than a minute each, with captions. Play one before a demo, or have students who missed class watch it first.</p>${online()?`<div><button class="btn go" data-a="copylink" data-id="">Copy the link for students</button></div><p class="small soft">Students see the videos and key points. They don't see your classes, notes or answers.</p>`:""}</div>
+  ${STEPS.map((s,i)=>{const a=SEQ.filter(l=>l.unit===s.name&&vidOf(l));return a.length?`<section class="unit"><h2>${i+1}. ${esc(s.name)}</h2><div class="vids">${a.map(l=>vidHtml(l,`<b>${esc(l.title)}</b>${mmss(VIDEOS[l.vid])} <button class="btn bare small" data-a="openles" data-id="${esc(l.id)}" style="min-height:0;padding:2px 6px">Open the lesson</button>`)).join("")}</div></section>`:""}).join("")}`}
 function vLesson(l){
   const sk=ALLSK.find(s=>s.id===l.skill),ns=all("day").filter(d=>d.lesson===l.id&&(d.good||d.change)).sort((a,b)=>b.date.localeCompare(a.date));
-  const c=S.ready?cls():null,nd=c?est(l,mins(c)):0;
+  const c=S.ready?cls():null,nd=c?est(l,mins(c)):0,at=SEQ.findIndex(x=>x.id===l.id),pv=at>0?SEQ[at-1]:null,nx=at>=0?SEQ[at+1]:null;
   const sec=(t,b)=>b?`<section><h3>${t}</h3>${b}</section>`:"";
-  return`<div class="stack" style="margin-bottom:28px"><div><button class="btn bare" data-a="back" style="padding-left:0">All lessons</button></div><h1>${esc(l.title)}</h1><p style="font-size:19px">${esc(l.goal)}</p>
-  <div class="row"><button class="btn go" data-a="teach" data-id="${esc(l.id)}">Teach this today</button><button class="btn" data-a="copyles" data-id="${esc(l.id)}">Copy as text</button>${l.mine?`<button class="btn" data-a="editles" data-id="${esc(l.id)}">Edit</button>`:`<button class="btn" data-a="editles" data-id="${esc(l.id)}">Make my own version</button>`}</div></div>
+  return`<div class="stack" style="margin-bottom:28px"><div><button class="btn bare" data-a="back" style="padding-left:0">All lessons</button></div><h1>${esc(l.title)}</h1><p style="font-size:19px">${esc(l.goal)}</p>${stepNo(l.unit)?`<p class="soft">Step ${stepNo(l.unit)} of ${STEPS.length}, ${esc(l.unit.charAt(0).toLowerCase()+l.unit.slice(1))}. ${l.core?"A first job expects this.":"An extra, if you have time."}</p>`:""}
+  <div class="row"><button class="btn go" data-a="teach" data-id="${esc(l.id)}">Teach this today</button><button class="btn" data-a="copystu" data-id="${esc(l.id)}">Copy for students</button><button class="btn" data-a="copyles" data-id="${esc(l.id)}">Copy all of it</button>${l.mine?`<button class="btn" data-a="editles" data-id="${esc(l.id)}">Edit</button>`:`<button class="btn" data-a="editles" data-id="${esc(l.id)}">Make my own version</button>`}</div></div>
   <div class="detail"><div class="stack" style="gap:24px">
+    ${vidOf(l)?`<section>${vidHtml(l)}${online()?`<div><button class="btn bare small" data-a="copylink" data-id="${esc(l.vid)}" style="padding-left:0">Copy the video link for students</button></div>`:""}</section>`:""}
+    ${l.know&&l.know.length?`<section class="know"><h3>For their notebooks</h3>${ul(l.know)}</section>`:""}
     ${sec("Bell work",`<p>${esc(l.bell.q)}</p><p class="ans">Answer: ${esc(l.bell.a)}</p>`)}
     ${sec("Your story",l.story?`<p>${esc(l.story)}</p>`:"")}
     ${sec("Safety talk",l.safety?`<p>${esc(l.safety)}</p>`:"")}
     ${sec("Demo",l.demo.length?ol(l.demo):"")}
-    ${sec("Shop job",`<p>${esc(l.task)}</p>`)}
+    ${sec("Student job",`<p>${esc(l.task)}</p>`)}
     ${sec("Exit question",`<p>${esc(l.exit.q)}</p><p class="ans">Answer: ${esc(l.exit.a)}</p>`)}
   </div><div class="stack" style="gap:24px">
-    ${sec("Time",l.id==="l-sub"?"":`<p>About ${l.need||45} minutes of shop time.${c&&timed(c)?` In a ${mins(c)} minute class, that's ${nd===1?"one class":"about "+nd+" classes"}.`:""}</p>`)}
+    ${sec("Time",l.id==="l-sub"?"":`<p>About ${l.need||45} minutes of work time.${c&&timed(c)?` In a ${mins(c)} minute class, that's ${nd===1?"one class":"about "+nd+" classes"}.`:""}</p>`)}
     ${sec("Have ready",l.bring.length?ul(l.bring):"")}
     ${sec("Words to know",wordsHtml(l))}
     ${sec("Watch for",l.watch.length?ul(l.watch):"")}
@@ -922,7 +618,7 @@ function vLesson(l){
     ${sec("For older or returning students",l.up?`<p>${esc(l.up)}</p>`:"")}
     ${sec("Code",l.code?`<p>${esc(l.code)}</p><p class="small soft">Check these against the edition your state uses.</p>`:"")}
     ${sec("Your notes",ns.length?ns.map(d=>`<p class="small"><b>${fmt(d.date)}</b> ${esc([d.good,d.change&&"Next time: "+d.change].filter(Boolean).join(" "))}</p>`).join(""):"")}
-  </div></div>`}
+  </div></div>${pv||nx?`<div class="pager">${pv?`<button class="btn" data-a="openles" data-id="${pv.id}">Before: ${esc(pv.title)}</button>`:"<span></span>"}${nx?`<button class="btn" data-a="openles" data-id="${nx.id}">Next: ${esc(nx.title)}</button>`:""}</div>`:""}`}
 
 function vPanel(){
   const c=cls(),ss=studs(c.id),l=todayInfo(c.id).l;
@@ -931,7 +627,7 @@ function vPanel(){
   const word={"0":"Not yet","1":"Practicing","2":"Signed off","x":"Locked out"};
   const head=`<div class="stack" style="margin-bottom:20px">${clsPick()}<h1>Sign-offs</h1><p>Nobody works in the shop until all three safety items are done. After that, tap a breaker as you walk the room: not yet, practicing, signed off.</p>
   <div class="row"><div class="seg" role="group" aria-label="View"><button data-a="grid" data-v="" data-k="g0" aria-pressed="${!V.grid}">One skill</button><button data-a="grid" data-v="1" data-k="g1" aria-pressed="${V.grid}">Whole class</button></div>
-  ${V.grid?"":`<select id="skill" data-c="skill" data-k="sel" aria-label="Skill"><optgroup label="Safety">${SAFETY.map(s=>`<option value="${s.id}"${s===k?" selected":""}>${esc(s.name)}</option>`).join("")}</optgroup><optgroup label="Shop skills">${SKILLS.map(s=>`<option value="${s.id}"${s===k?" selected":""}>${esc(s.name)}</option>`).join("")}</optgroup></select>`}${ss.length?`<button class="btn" data-a="catchup" data-sk="${V.grid?"":k.id}" data-k="cu">Set the whole class</button>`:""}</div></div>`;
+  ${V.grid?"":`<select id="skill" data-c="skill" data-k="sel" aria-label="Skill"><optgroup label="Safety">${SAFETY.map(s=>`<option value="${s.id}"${s===k?" selected":""}>${esc(s.name)}</option>`).join("")}</optgroup>${STEPS.map(u=>{const a=SKILLS.filter(s=>(LESSONS.find(l=>l.skill===s.id)||{}).unit===u.name);return a.length?`<optgroup label="${esc(u.name)}">${a.map(s=>`<option value="${s.id}"${s===k?" selected":""}>${esc(s.name)}</option>`).join("")}</optgroup>`:""}).join("")}</select>`}${ss.length?`<button class="btn" data-a="catchup" data-sk="${V.grid?"":k.id}" data-k="cu">Set the whole class</button>`:""}</div></div>`;
   if(!ss.length)return head+`<p style="margin-bottom:12px">No students in this class yet.</p><button class="btn go" data-a="addstu">Add students</button>`;
   if(V.grid)return head+`<div class="scroll"><table class="grid"><thead><tr><th></th>${ALLSK.map((s,i)=>`<th class="${i===2?"cut":""}"><span>${esc(s.short||s.name)}</span></th>`).join("")}</tr></thead><tbody>${ss.map(s=>`<tr><th scope="row">${esc(s.name)}</th>${ALLSK.map((x,i)=>{const v=stateOf(s,x.id);return`<td class="${i===2?"cut":""}"><button data-a="cycle" data-id="${esc(s.id)}" data-sk="${x.id}" data-k="${esc(s.id+x.id)}" data-s="${v}" aria-label="${esc(s.name+", "+x.name+": "+word[v])}">${v==="2"?"✓":""}</button></td>`}).join("")}</tr>`).join("")}</tbody></table></div><p class="small soft" style="margin-top:12px">Check mark: signed off. Half filled: practicing. Red dashes: locked out until safety is done.</p>`;
   return head+`<div class="panel"><div class="panel-head"><span class="plate" style="white-space:normal">${esc(k.name)}</span><div class="key"><span><b>${n("2")}</b> signed off</span>${safe?"":`<span><b>${n("1")}</b> practicing</span>`}<span><b>${n("0")}</b> not yet</span>${n("x")?`<span class="lk" style="font-size:16px">${n("x")} locked out</span>`:""}</div></div>
@@ -959,31 +655,25 @@ function vStudent(s){
     <section class="stack tight"><h3>Signed off, ${got.length} of ${SKILLS.length}</h3>${got.length?ul(got.map(k=>k.name+(s.skills[k.id].d?", "+fmt(s.skills[k.id].d):""))):`<p class="soft">None yet.</p>`}${wip.length?`<p class="small"><b>Practicing:</b> ${esc(wip.map(k=>k.name).join(", "))}</p>`:""}</section>
   </div></div>`}
 
-function vPlay(){
-  const ask=prefs().ask||{};
-  return`<div class="detail"><div class="stack"><h1>Playbook</h1><p>For the moments nobody trains you for. What to do, what to say, and what to do after.</p>
-  <div style="border-top:2px solid var(--seam)">${PLAY.map((p,i)=>`<details class="play" data-p="${i}"${V.open[i]?" open":""}><summary>${esc(p[0])}</summary><div class="play-body">${ul(p[1])}<p class="say">${esc(p[2])}</p><div class="stack tight"><h3>Afterward</h3>${ul(p[3])}</div></div></details>`).join("")}</div></div>
-  <div class="stack tight"><h2>Ask someone at school</h2><p class="small soft">Every school answers these differently. Check them off as you find out.</p>${ASK.map(a=>`<label class="check"><input type="checkbox" id="ask-${a[0]}" data-c="ask" data-id="${a[0]}"${ask[a[0]]?" checked":""}><span>${esc(a[1])}</span></label>`).join("")}</div></div>`}
-
 const WORD={done:"Taught",shaky:"Needs review",no:"Not yet"},DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const span=(a,b)=>!a?"":a===b||!b?fmt(a):pd(a).getMonth()===pd(b).getMonth()?fmt(a)+"–"+pd(b).getDate():fmt(a)+"–"+fmt(b);
 function vYear(){
   const c=cls(),y=yr(c.id),ss=studs(c.id),left=classDays(c.id),rows=planRows(c.id,left),open=left.length-rows.reduce((a,x)=>a+x.n,0);
   const next=SEQ.find(l=>state(c.id,l.id)==="no"),started=SEQ.some(l=>state(c.id,l.id)!=="no"),past=y.extra.filter(e=>e.past),touched=y.order||y.skip.length||Object.keys(y.days).length;
   const mark=(id,t)=>{const x=state(c.id,id);return`<button class="mark" data-a="mark" data-id="${esc(id)}" data-k="m${esc(id)}"><span>${esc(t)}</span><span class="pill ${x}">${WORD[x]}</span></button>`};
-  const locked=ss.filter(s=>missing(s).length).length;
+  const locked=ss.filter(s=>missing(s).length).length,cutTo=open<0&&y.end?trim(c.id):null,ready=rows.map((x,i)=>READY.includes(x.id)?i:-1).filter(i=>i>=0),bunched=ready.length>3&&ready[0]>8&&ready[ready.length-1]-ready[0]<=ready.length+1;
   let mon="";
   const list=rows.map(x=>{const m=x.a?pd(x.a).toLocaleDateString("en-US",{month:"long"}):"After the last day",late=y.end&&!x.b;let h="";if(m!==mon){mon=m;h=`<li class="mon">${m}</li>`}
-    return h+`<li class="${late?"late":""}"><span class="when">${x.a?span(x.a,x.b):"No room"}</span><span class="stack tight" style="gap:2px"><b>${esc(x.title)}</b><span class="small soft">${plural(x.n,"day")}${x.going?" to finish":""}${x.review?", review":x.unit==="Projects"?", project":""}</span></span><button class="btn" data-a="item" data-id="${esc(x.id)}" data-k="i${esc(x.id)}" aria-label="Change ${esc(x.title)}">Change</button></li>`}).join("");
+    return h+`<li class="${late?"late":""}"><span class="when">${x.a?span(x.a,x.b):"No room"}</span><span class="stack tight" style="gap:2px"><b>${esc(x.title)}</b><span class="small soft">${plural(x.n,"day")}${x.going?" to finish":""}${x.review?", review":x.project?", project":x.lesson&&extra(lesson(x.id))?", extra":""}</span></span><button class="btn" data-a="item" data-id="${esc(x.id)}" data-k="i${esc(x.id)}" aria-label="Change ${esc(x.title)}">Change</button></li>`}).join("");
   const fit=!y.end?`<p>Add your last day of school to see whether it all fits.</p>`
-    :open<0?`<p><b>This plan runs ${plural(-open,"day")} past your last day.</b> Leave something out, shorten a few lessons, or let the app cut from the end.</p><div><button class="btn" data-a="fit" data-k="fit">Make it fit</button></div>`
+    :open<0?`<p><b>This plan runs ${plural(-open,"day")} past your last day.</b> ${cutTo.over&&!cutTo.gone.length&&cutTo.pace===y.pace?`What's left is all first-job lessons, so it won't fit in one year. Teach what you can in order. If you have the same students next year, you can carry on from there.</p>`:`Move things yourself, or let the app do it. It drops the extras first, then picks up the pace. It never drops a first-job lesson.</p><div><button class="btn" data-a="fit" data-k="fit">Make it fit</button></div>`}`
     :`<p><b>${plural(open,"day")} left open.</b> ${open<left.length*.15?"That's tight. Snow days, testing and slow lessons will use those up.":open>left.length*.35?"That's more than snow days and testing will use. Add another project, SkillsUSA prep, or a second round on whatever they're weakest at.":"Keep about one day in five open for snow days, testing and lessons that run long. Use the rest for more practice or another project."}</p>`;
   return`<div class="stack" style="margin-bottom:30px">${clsPick()}<h1>Your school year</h1><p>Mark what this class has already done. The app lays out what's left, with dates, and the Today page follows it.</p>
     <div class="seg" role="group" aria-label="Where this class is" style="justify-self:start"><button data-a="mid" data-v="1" data-k="y1" aria-pressed="${!!y.mid}">Partway through</button><button data-a="mid" data-v="" data-k="y0" aria-pressed="${!y.mid}">Starting from the beginning</button></div></div>
   <div class="year"><div>
     <section><h2>What you've taught</h2>
-      <label class="field"><span>Where are you now? Pick the next new lesson.</span><select id="upto" data-c="upto" data-k="upto" style="width:100%">${SEQ.map(l=>`<option value="${l.id}"${next&&l.id===next.id?" selected":""}>${esc(l.title)}</option>`).join("")}</select><small>Everything before it gets marked as taught. Then tap any lesson below to change it.</small></label>
-      ${UNITS.filter(u=>SEQ.some(l=>l.unit===u)).map(u=>`<div><h3 style="margin:8px 0 2px">${u}</h3>${SEQ.filter(l=>l.unit===u).map(l=>mark(l.id,l.title)).join("")}</div>`).join("")}
+      <label class="field"><span>Where are you now? Pick the next new lesson.</span><select id="upto" data-c="upto" data-k="upto" style="width:100%">${STEPS.map(u=>`<optgroup label="${esc(u.name)}">${SEQ.filter(l=>l.unit===u.name).map(l=>`<option value="${l.id}"${next&&l.id===next.id?" selected":""}>${esc(l.title)}</option>`).join("")}</optgroup>`).join("")}</select><small>Everything before it gets marked as taught. Then open a step below and tap any lesson to change it.</small></label>
+      ${UNITS.filter(u=>SEQ.some(l=>l.unit===u)).map(u=>{const a=SEQ.filter(l=>l.unit===u);return`<details class="mini"${fold("y"+u,!!next&&next.unit===u)?" open":""}><summary data-a="fold" data-id="${esc("y"+u)}">${esc(u)}<span>${a.filter(l=>state(c.id,l.id)!=="no").length} of ${a.length}</span></summary>${a.map(l=>mark(l.id,l.title)).join("")}</details>`}).join("")}
       ${past.length?`<div><h3 style="margin:8px 0 2px">Also taught</h3>${past.map(e=>mark(e.id,e.title)).join("")}</div>`:""}
       <div><button class="btn" data-a="addpast">Add something else you taught</button></div></section>
     ${ss.length&&(locked||started)?`<section><h2>Catch up sign-offs</h2><p>${locked?`${locked===1?"One student is":locked+" students are"} locked out because their safety items aren't all marked here. `:""}Set the whole class at once, then fix the few who are different.</p><div><button class="btn" data-a="catchup" data-sk="" data-k="cy">Catch up sign-offs</button></div></section>`:""}
@@ -994,14 +684,15 @@ function vYear(){
       <div class="row"><button class="btn${y.end?"":" go"}" data-a="dates" data-k="dates">${y.end?"Change dates":"Set your dates"}</button><button class="btn" data-a="addoff" data-k="off">Add days off</button></div></section>
     <section><h2>The plan</h2>${fit}
       <div class="row"><b class="small">Pace</b><div class="seg" role="group" aria-label="Pace">${[[1,"Quick"],[1.5,"With practice days"],[2,"Slow"]].map(([v,t])=>`<button data-a="pace" data-v="${v}" data-k="p${v}" aria-pressed="${y.pace===v}">${t}</button>`).join("")}</div></div>
+      ${bunched?`<div class="note-bar" style="margin:0"><p class="small"><b>Any seniors?</b> Résumés, interviews and the OSHA card come at the end. Spread them out so seniors can apply before they graduate.</p><button class="btn" data-a="spread" data-k="spread">Spread them out</button></div>`:""}
       ${rows.length?`<ol class="sched">${list}</ol>`:`<p>Everything is marked as taught. Add a project or anything else you want to do.</p>`}
       <div class="row"><button class="btn" data-a="additem" data-k="add">Add to the plan</button><button class="btn" data-a="copyplan">Copy the plan</button>${touched?`<button class="btn bare" data-a="resetplan">Undo my changes to the plan</button>`:""}</div>
       ${y.skip.length?`<p class="small soft">Left out: ${esc(y.skip.map(i=>(lesson(i)||y.extra.find(e=>e.id===i)||{}).title).filter(Boolean).join(", "))}. Use “Add to the plan” to put one back.</p>`:""}</section>
-    <section style="border-top:2px solid var(--seam);padding-top:20px"><h2>Next school year</h2><p>When this year is over, start again from the first lesson with new students. Your lessons and your notes on how each one went carry over.</p><div><button class="btn" data-a="newyear">Start a new school year</button></div></section>
+    <section style="border-top:2px solid var(--seam);padding-top:20px"><h2>Next school year</h2><p>When this year is over, start again from the first lesson with new students, or carry on with the same ones. Your lessons and your notes on how each one went carry over.</p><div><button class="btn" data-a="newyear">Start a new school year</button></div></section>
   </div></div>`}
 
 /* ================= CLASS TIMER + PROJECTOR ================= */
-let beeped="",audio=null,boardOn=false;
+let beeped="",audio=null,boardOn=false,boardVid=false;
 function chime(){try{if(!audio)return;[880,1175].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.28;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.6)})}catch{}}
 const unlock=()=>{try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}};
 function tick(){
@@ -1012,12 +703,13 @@ function tick(){
   if(o&&left>-3&&beeped!==R.i+":"+R.phEnd){beeped=R.i+":"+R.phEnd;chime()}}
 setInterval(tick,500);
 function drawBoard(){
-  const b=$("#board");if(!boardOn||!R){b.hidden=true;b.innerHTML="";return}
+  const b=$("#board");if(!boardOn||!R){boardVid=false;b.hidden=true;b.innerHTML="";return}
   const l=lesson(R.lesson),k=R.ph[R.i][0],d=day(R.cls),ss=studs(R.cls);if(!l){b.hidden=true;return}
   const n=R.n||1,W=dayView(l,n,R.of||1),t={bell:`<p>${esc(W.bell.q)}</p>`,safety:`<p>Safety talk. Eyes up, hands empty.</p>`,demo:n>1?`<p>Who can walk us through last class?</p>${wordsHtml(l)}`:`<p>Watch now. You're doing this next.</p><ul><li>${esc(l.goal)}</li></ul>${wordsHtml(l)}`,shop:`<p>${esc(l.task)}</p>${l.done.length?ul(l.done):""}`,clean:cleanHtml(d,ss).replace("<ul>",'<ul style="font-size:1em;color:inherit">'),exit:`<p>${esc(W.exit.q)}</p>`}[k];
-  b.hidden=false;b.innerHTML=`<div class="bh"><h2>${esc(R.ph[R.i][1])}</h2><div class="bt" data-clock></div></div><div class="bb">${t}</div><div class="row"><button class="btn go" data-a="next">${R.i<R.ph.length-1?"Next: "+esc(R.ph[R.i+1][1]):"Finish class"}</button><button class="btn" data-a="more">+2 minutes</button><button class="btn" data-a="pickboard">Pick a name</button><b id="bp" style="font-size:26px">${esc(V.pick)}</b><span style="flex:1"></span><button class="btn" data-a="closeboard">Close</button></div>`}
+  if(!vidOf(l))boardVid=false;
+  b.hidden=false;swap(b,`<div class="bh"><h2>${esc(R.ph[R.i][1])}</h2><div class="bt" data-clock></div></div><div class="bb"${boardVid?` style="max-width:none;align-self:stretch;align-content:center"`:""}>${boardVid?vidHtml(l):t}</div><div class="row"><button class="btn go" data-a="next">${R.i<R.ph.length-1?"Next: "+esc(R.ph[R.i+1][1]):"Finish class"}</button>${vidOf(l)&&(boardVid||k==="demo"||k==="shop")?`<button class="btn" data-a="boardvid">${boardVid?"Back to the plan":"Play the video"}</button>`:""}<button class="btn" data-a="more">+2 minutes</button><button class="btn" data-a="pickboard">Pick a name</button><b id="bp" style="font-size:26px">${esc(V.pick)}</b><span style="flex:1"></span><button class="btn" data-a="closeboard">Close</button></div>`);tick()}
 const saveRun=()=>lsSet("roughin.run",R);
-function closeBoard(){boardOn=false;try{if(document.fullscreenElement)document.exitFullscreen()}catch{}drawBoard()}
+function closeBoard(){boardOn=boardVid=false;try{if(document.fullscreenElement)document.exitFullscreen()}catch{}drawBoard()}
 
 /* ================= DIALOGS ================= */
 const dlg=$("#dlg");let D=null;
@@ -1054,13 +746,13 @@ const DLG={
     body:(o?"":inp("job","What was the job?","",{area:1,rows:4,ph:"Customer's kitchen lights kept flickering. Turned out to be a loose neutral in a box behind the fridge.",hint:"Tell it the way you'd tell another electrician. Leave out student names."})+(S.sample?`<div class="row"><button type="button" class="btn go" data-a="draft">Draft the lesson for me</button><span class="small soft" id="draft-msg" role="status">Claude fills in the rest. You check and fix it.</span></div>`:""))
       +inp("title","Lesson name",l.title,{ph:"The flickering kitchen"})+inp("goal","By the end, students can…",l.goal)+inp("bring","Have ready, one per line",l.bring.join("\n"),{area:1})
       +inp("bellq","Bell question",l.bell.q)+inp("bella","Answer",l.bell.a)+inp("story","The story you'll tell",l.story,{area:1})+inp("safety","Safety talk",l.safety,{area:1})
-      +inp("demo","Demo steps, one per line",l.demo.join("\n"),{area:1,rows:5})+inp("task","Shop job, written to the students",l.task,{area:1})+inp("watch","Mistakes to watch for, one per line",l.watch.join("\n"),{area:1})
-      +inp("done","Sign off when, one per line",l.done.join("\n"),{area:1})+inp("exitq","Exit question",l.exit.q)+inp("exita","Answer",l.exit.a)+inp("words","Words to know, one per line",(l.words||[]).map(x=>x.w+(x.d?": "+x.d:"")).join("\n"),{area:1,ph:"Splice: two or more wires joined together"})+inp("help","If someone's stuck",l.help||"")+inp("early","If someone's done early",l.early)+inp("up","For older or returning students",l.up||"")+inp("need","Minutes of shop time it needs",l.need||45,{type:"number"})
+      +inp("demo","Demo steps, one per line",l.demo.join("\n"),{area:1,rows:5})+inp("task","Student job, written to them",l.task,{area:1})+inp("watch","Mistakes to watch for, one per line",l.watch.join("\n"),{area:1})
+      +inp("done","Sign off when, one per line",l.done.join("\n"),{area:1})+inp("exitq","Exit question",l.exit.q)+inp("exita","Answer",l.exit.a)+inp("words","Words to know, one per line",(l.words||[]).map(x=>x.w+(x.d?": "+x.d:"")).join("\n"),{area:1,ph:"Splice: two or more wires joined together"})+inp("know","Key points for their notebooks, one per line",(l.know||[]).join("\n"),{area:1})+inp("help","If someone's stuck",l.help||"")+inp("early","If someone's done early",l.early)+inp("up","For older or returning students",l.up||"")+inp("need","Minutes of work time it needs",l.need||45,{type:"number"})
       +`<label class="field"><span>Counts toward</span><select name="skill" id="f-skill" style="width:100%"><option value="">No skill</option>${ALLSK.map(k=>`<option value="${k.id}"${k.id===l.skill?" selected":""}>${esc(k.name)}</option>`).join("")}</select></label>`,
     extra:mine?`<button type="button" class="btn bare danger" data-a="delles" data-id="${esc(o.id)}">Delete lesson</button>`:"",
-    save(f){if(!f.title.trim())return"Give the lesson a name.";if(!f.task.trim())return"Write the shop job. It's the part students do.";
+    save(f){if(!f.title.trim())return"Give the lesson a name.";if(!f.task.trim())return"Write the student job. It's the part they do themselves.";
       const id=mine?o.id:uid("m"),t=x=>String(x||"").trim();
-      put(id,{t:"lesson",title:t(f.title),goal:t(f.goal),story:t(f.story),bring:lines(f.bring),bell:{q:t(f.bellq),a:t(f.bella)},safety:t(f.safety),demo:lines(f.demo),task:t(f.task),watch:lines(f.watch),done:lines(f.done),exit:{q:t(f.exitq),a:t(f.exita)},early:t(f.early),help:t(f.help),up:t(f.up),need:Math.min(1200,Math.max(5,Math.round(+f.need)||45)),words:lines(f.words).map(x=>{const i=x.indexOf(":");return i>0?{w:x.slice(0,i).trim(),d:x.slice(i+1).trim()}:{w:x,d:""}}),code:l.code||"",skill:f.skill||""});
+      put(id,{t:"lesson",title:t(f.title),goal:t(f.goal),story:t(f.story),bring:lines(f.bring),bell:{q:t(f.bellq),a:t(f.bella)},safety:t(f.safety),demo:lines(f.demo),task:t(f.task),watch:lines(f.watch),done:lines(f.done),exit:{q:t(f.exitq),a:t(f.exita)},early:t(f.early),help:t(f.help),up:t(f.up),need:Math.min(1200,Math.max(5,Math.round(+f.need)||45)),words:lines(f.words).map(x=>{const i=x.indexOf(":");return i>0?{w:x.slice(0,i).trim(),d:x.slice(i+1).trim()}:{w:x,d:""}}),know:lines(f.know),vid:l.vid||"",code:l.code||"",skill:f.skill||""});
       V.tab="lessons";V.les=id;hash();toast("Lesson saved")}}},
   settings(){const c=S.ready&&!isEx()?classes():[],old=real("class").filter(x=>x.archived);return{title:"Setup",go:"Save",body:inp("teacher","Your name, as families know you",prefs().teacher||"",{ph:"Mr. or Ms. Rivera"})
     +`<div class="stack tight"><h3>Classes</h3>${c.map(x=>`<div class="row between"><span>${esc(x.name)} <span class="soft small">${timed(x)?esc(clock(+pd(today())+hm(x.start)*6e4)+" to "+clock(+pd(today())+hm(x.end)*6e4)):"no times yet"}</span></span><button type="button" class="btn" data-a="class" data-id="${esc(x.id)}">Edit</button></div>`).join("")}<div><button type="button" class="btn" data-a="class">Add a class</button></div></div>${old.length?`<div class="stack tight"><h3>Past classes</h3>${old.map(x=>`<div class="row between"><span>${esc(x.name)} <span class="soft small">${esc(x.year||"")}</span></span><span class="row"><button type="button" class="btn" data-a="unarchive" data-id="${esc(x.id)}">Bring back</button><button type="button" class="btn bare danger" data-a="delcls" data-id="${esc(x.id)}">Delete</button></span></div>`).join("")}</div>`:""}
@@ -1093,14 +785,15 @@ const DLG={
         picks.filter(x=>safe(x[0])).forEach(x=>up(x[0],x[1]));if(shop.length){if(missing({skills:o}).length)lock++;else shop.forEach(x=>up(x[0],x[1]))}
         if(ch){before.push(s);put(s.id,{...s,skills:o});moved++}});
       toast(plural(moved,"student")+" updated."+(lock?" "+plural(lock,"student")+" still locked out, so their shop skills didn't change.":""),moved?()=>before.forEach(s=>put(s.id,s)):undefined)}}},
-  newyear(){const cs=classes(),n=cs.reduce((a,c)=>a+studs(c.id).length,0);let sure=false;return{title:"Start a new school year",go:"Start the new year",body:`<p>You'll start again from the first lesson. Lessons you built and your “How did it go?” notes stay.</p><div><b>Which classes are you teaching again?</b>${cs.map(c=>`<label class="check"><input type="checkbox" name="c_${esc(c.id)}" id="f-c_${esc(c.id)}" checked><span>${esc(c.name)}</span></label>`).join("")}</div>
-    <div class="stack tight"><b>This year's students</b><div class="radio" role="radiogroup" aria-label="This year's students"><label><input type="radio" name="old" id="f-old-keep" value="keep" checked>Keep their records in Past classes</label><label><input type="radio" name="old" id="f-old-del" value="del">Delete their records</label></div><small class="soft">Keep them if some students are coming back. You can bring a class back from Setup and move those students over with their sign-offs. Ask your school how long to keep records.</small></div>`,
-    save(f){const go=cs.filter(c=>f["c_"+c.id]);if(!go.length)return"Pick at least one class. You can rename it and add more in Setup.";
+  newyear(){const cs=classes();let sure=false;return{title:"Start a new school year",go:"Start the new year",body:`<p>Lessons you built and your “How did it go?” notes stay either way.</p>${cs.map(c=>`<label class="field"><span>${esc(c.name)}</span><select name="c_${esc(c.id)}" id="f-c_${esc(c.id)}" style="width:100%"><option value="new">New students, start from lesson one</option><option value="same">Same students, carry on where they stopped</option><option value="no">Not teaching it again</option></select></label>`).join("")}
+    <div class="stack tight"><b>Students who are leaving</b><div class="radio" role="radiogroup" aria-label="Students who are leaving"><label><input type="radio" name="old" id="f-old-keep" value="keep" checked>Keep their records in Past classes</label><label><input type="radio" name="old" id="f-old-del" value="del">Delete their records</label></div><small class="soft">Keep them if some students might come back. You can bring a class back from Setup and move those students over with their sign-offs. Ask your school how long to keep records.</small></div>`,
+    save(f){const how=c=>f["c_"+c.id]||"new",go=cs.filter(c=>how(c)!=="no"),out=cs.filter(c=>how(c)!=="same"),n=out.reduce((a,c)=>a+studs(c.id).length,0);if(!go.length)return"Keep at least one class. You can rename it and add more in Setup.";
       if(f.old==="del"&&n&&!sure){sure=true;return`This deletes ${plural(n,"student")} with all their notes and sign-offs, and it can't be undone. Press the button again to go ahead.`}
-      const label=schoolYear();let firstId="";
-      go.forEach(c=>{const id=uid("c");firstId=firstId||id;put(id,{t:"class",name:c.name,start:c.start,end:c.end},true);put("year_"+id,{t:"year",cls:id,mid:false},true)});
-      cs.forEach(c=>{if(f.old==="del")wipe(c.id);else put(c.id,{...c,archived:true,year:label},true)});
-      R=null;saveRun();V.cls=firstId;V.stu="";V.tab="students";saveView();hash();top0();toast("New year started. Add your new students.")}}}
+      const label=schoolYear(),at=Date.now();let firstId="";
+      go.forEach(c=>{if(how(c)==="same"){firstId=firstId||c.id;const y=yr(c.id);put("year_"+c.id,{t:"year",cls:c.id,mid:true,st:{...y.st,"l-back":{s:"no",at},"l-check":{s:"no",at}},extra:y.extra.filter(e=>e.past||state(c.id,e.id)==="no"),meets:y.meets,alt:y.alt,pace:y.pace},true);return}
+        const id=uid("c");firstId=firstId||id;put(id,{t:"class",name:c.name,start:c.start,end:c.end},true);put("year_"+id,{t:"year",cls:id,mid:false},true)});
+      out.forEach(c=>{if(f.old==="del")wipe(c.id);else put(c.id,{...c,archived:true,year:label},true)});
+      const same=how(go[0])==="same";R=null;saveRun();V.cls=firstId;V.stu="";V.tab=same?"year":"students";saveView();hash();top0();toast(same?"New year started. Set your new dates.":"New year started. Add your new students.")}}}
 };
 const posSel=(it,i)=>`<label class="field"><span>Where it goes</span><select name="pos" id="f-pos" style="width:100%"><option value="0"${i===0?" selected":""}>First</option>${it.map((z,j)=>`<option value="${j+1}"${j+1===i?" selected":""}>After ${esc(z.title)}</option>`).join("")}</select></label>`;
 const schoolYear=()=>{const d=new Date(),y=d.getMonth()>6?d.getFullYear():d.getFullYear()-1;return y+"–"+p2((y+1)%100)};
@@ -1129,7 +822,11 @@ const hash=()=>{if(location.hash!=="#"+V.tab)try{history.replaceState(null,"","#
 const top0=()=>scrollTo(0,0);
 function setLesson(c,id){setDay(c,{lesson:id});if(R&&R.cls===c){R=null;saveRun()}}
 function lessonText(l){const b=(t,x)=>x&&x.length?`${t}\n${Array.isArray(x)?x.map((y,i)=>(t==="DEMO"?(i+1)+". ":"- ")+y).join("\n"):x}\n\n`:"";
-  return`${l.title.toUpperCase()}\n${l.goal}\n\n`+b("HAVE READY",l.bring)+b("BELL WORK",`${l.bell.q}\nAnswer: ${l.bell.a}`)+b("STORY",l.story)+b("SAFETY TALK",l.safety)+b("DEMO",l.demo)+b("SHOP JOB",l.task)+b("WATCH FOR",l.watch)+b("SIGN OFF WHEN",l.done)+b("EXIT QUESTION",`${l.exit.q}\nAnswer: ${l.exit.a}`)+b("WORDS TO KNOW",(l.words||[]).map(x=>x.w+": "+x.d))+b("IF SOMEONE'S STUCK",l.help)+b("DONE EARLY",l.early)+b("FOR OLDER OR RETURNING STUDENTS",l.up)+b("CODE",l.code)}
+  return`${l.title.toUpperCase()}\n${l.goal}\n\n`+b("HAVE READY",l.bring)+b("BELL WORK",`${l.bell.q}\nAnswer: ${l.bell.a}`)+b("STORY",l.story)+b("SAFETY TALK",l.safety)+b("DEMO",l.demo)+b("STUDENT JOB",l.task)+b("WATCH FOR",l.watch)+b("SIGN OFF WHEN",l.done)+b("EXIT QUESTION",`${l.exit.q}\nAnswer: ${l.exit.a}`)+b("WORDS TO KNOW",(l.words||[]).map(x=>x.w+": "+x.d))+b("FOR THEIR NOTEBOOKS",l.know)+b("IF SOMEONE'S STUCK",l.help)+b("DONE EARLY",l.early)+b("FOR OLDER OR RETURNING STUDENTS",l.up)+b("CODE",l.code)}
+const stuLink=id=>new URL("watch.html"+(id?"#"+id:""),location.href).href;
+function studentText(l){const b=(t,x)=>x&&x.length?`${t}\n${Array.isArray(x)?x.map(y=>"- "+y).join("\n"):x}\n\n`:"";
+  return(`${l.title.toUpperCase()}\nBy the end you can: ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}\n\n`+(vidOf(l)&&online()?`WATCH FIRST\n${stuLink(l.vid)}\n\n`:"")+b("KEY POINTS",l.know)+b("WORDS TO KNOW",(l.words||[]).map(x=>x.w+(x.d?": "+x.d:"")))+b("YOUR JOB",l.task)+b("YOU'RE DONE WHEN",l.done)).trim()}
+const guideText=()=>"FROM ZERO TO A FIRST JOB\n\n"+STEPS.map((s,i)=>`${i+1}. ${s.name.toUpperCase()}\nAfter this they can: ${s.can}\n`+SEQ.filter(l=>l.unit===s.name).map(l=>`- ${l.title}${extra(l)?" (extra)":""}: ${l.goal}`).join("\n")).join("\n\n");
 function pickName(){
   const c=cls(),d=day(c.id),here=studs(c.id).filter(s=>!d.absent.includes(s.id));if(!here.length){V.pick="Nobody's here";return}
   let done=d.picked||[],pool=here.filter(s=>!done.includes(s.id));if(!pool.length){done=[];pool=here}
@@ -1139,7 +836,7 @@ async function draft(){
   const v=formVals(),m=$("#draft-msg");if(!v.job||v.job.trim().length<15){m.textContent="Write a sentence or two about the job first.";return}
   m.textContent="Writing it. This takes a little while.";
   const c=S.ready?cls():null;
-  const p=`Help a high school electrical teacher, who worked as an electrician for years, turn a real job into one shop lesson for beginners aged 14 to 18.
+  const p=`Help a high school electrical teacher, who worked as an electrician for years, turn a real job into one lesson for beginners aged 14 to 18.
 
 The job, in the teacher's words:
 <job>${v.job.trim()}</job>
@@ -1150,10 +847,10 @@ The class is ${c?mins(c):90} minutes long. Rules for the lesson:
 - Plain words, short sentences. Write the task directly to the students.
 - Get the electrical facts right. Do not cite code section numbers.
 
-Reply with only a JSON object with these keys: title, goal (completes "By the end, students can..."), bring (array), bellq, bella, story (one or two sentences reminding the teacher which part of the job to tell), safety (what to say), demo (array of 4 to 6 steps), task, watch (array of 3 common mistakes), done (array of 3 things to see before signing off), exitq, exita, words (array of 3 strings, each "term: plain meaning"), help (one way to help a student who is stuck), early (a job for whoever finishes first), up (a harder version for juniors, seniors or returning students), need (number: minutes of hands-on time for the shop job).`;
+Reply with only a JSON object with these keys: title, goal (completes "By the end, students can..."), bring (array), bellq, bella, story (one or two sentences reminding the teacher which part of the job to tell), safety (what to say), demo (array of 4 to 6 steps), task, watch (array of 3 common mistakes), done (array of 3 things to see before signing off), exitq, exita, words (array of 3 strings, each "term: plain meaning"), know (array of 4 short facts for students to copy into a notebook), help (one way to help a student who is stuck), early (a job for whoever finishes first), up (a harder version for juniors, seniors or returning students), need (number: minutes of hands-on time for the student job).`;
   try{
     const r=await S.sample.json(p);if(!D||D.kind!=="lesson")return;
-    for(const k of["title","goal","bring","bellq","bella","story","safety","demo","task","watch","done","exitq","exita","words","help","early","up","need"]){const e=$("#f-"+k);if(e&&r&&r[k]!=null)e.value=Array.isArray(r[k])?r[k].join("\n"):String(r[k])}
+    for(const k of["title","goal","bring","bellq","bella","story","safety","demo","task","watch","done","exitq","exita","words","know","help","early","up","need"]){const e=$("#f-"+k);if(e&&r&&r[k]!=null)e.value=Array.isArray(r[k])?r[k].join("\n"):String(r[k])}
     m.textContent="Done. Read every line before you teach it, especially the electrical facts.";
   }catch(e){const n=$("#draft-msg");if(n)n.textContent=e&&e.code==="rate_limited"?"Claude is busy or you've hit your limit. Try again in a few minutes.":"Couldn't write it this time. You can fill in the boxes yourself, or try again."}
 }
@@ -1173,11 +870,16 @@ const A={
   start(d){unlock();const c=cls(),now=Date.now(),w=new Date(),m=w.getHours()*60+w.getMinutes(),t=mins(c),T=todayInfo(c.id),n=T.l.id===d.id?T.n:1;
     let endAt=now+t*6e4;if(m>=hm(c.start)-10&&m<=hm(c.end)-15){const e=new Date();e.setHours(Math.floor(hm(c.end)/60),hm(c.end)%60,0,0);endAt=+e}
     R={cls:c.id,date:today(),lesson:d.id,ph:plan(t,n),n,of:T.of,i:0,endAt};R.phEnd=phaseEnd(R,0,now);saveRun();setDay(c.id,{lesson:d.id})},
-  next(){unlock();if(!R)return;if(R.i>=R.ph.length-1){const c=R.cls,l=R.lesson;R=null;saveRun();setDay(c,{done:true,at:Date.now()});closeBoard();render();if(cls().id===c)openDlg("reflect",{id:l});return 0}R.i++;R.phEnd=phaseEnd(R,R.i,Date.now());saveRun()},
+  next(){unlock();if(!R)return;boardVid=false;if(R.i>=R.ph.length-1){const c=R.cls,l=R.lesson;R=null;saveRun();setDay(c,{done:true,at:Date.now()});closeBoard();render();if(cls().id===c)openDlg("reflect",{id:l});return 0}R.i++;R.phEnd=phaseEnd(R,R.i,Date.now());saveRun()},
   more(){if(R){R.phEnd=Math.max(R.phEnd,Date.now())+12e4;saveRun()}},
   stop(){const o=R;R=null;saveRun();toast("Timer stopped",()=>{R=o;saveRun()})},
   board(){boardOn=true;try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch{}},closeboard(){closeBoard();return 0},
-  openles(d){if(dlg.open)dlg.close();V.tab="lessons";V.les=d.id;hash();top0()},back(){V.les="";V.stu="";top0()},
+  openles(d){if(dlg.open)dlg.close();V.tab="lessons";V.les=d.id;const l=lesson(d.id);if(l)V.open["u"+l.unit]=true;hash();top0()},
+  back(){const k=V.les;V.les="";V.stu="";render();const e=k&&document.querySelector(`[data-k="l${CSS.escape(k)}"]`);if(e&&e.offsetParent){e.scrollIntoView({block:"center"});e.focus({preventScroll:true})}else top0();return 0},
+  fold(d,el){V.open[d.id]=!el.parentNode.open;return 0},videos(){V.les="videos";top0()},boardvid(){boardVid=!boardVid;drawBoard();const v=boardVid&&document.querySelector("#board video");if(v)v.play().catch(()=>{});return 0},
+  async copystu(d){toast(await copy(studentText(lesson(d.id)))?"Copied. Paste it wherever your class gets assignments.":"Couldn't copy it");return 0},
+  async copylink(d){toast(await copy(stuLink(d.id))?"Link copied":"Couldn't copy it");return 0},
+  async copyguide(){toast(await copy(guideText())?"Lesson list copied":"Couldn't copy it");return 0},
   teach(d){if(!S.ready)return 0;setLesson(cls().id,d.id);V.tab="today";V.les="";hash();top0();toast("Set for "+cls().name)},
   async copyles(d){toast(await copy(lessonText(lesson(d.id)))?"Lesson copied":"Couldn't copy it");return 0},
   grid(d){V.grid=!!d.v;saveView()},openstu(d){V.stu=d.id;top0()},
@@ -1197,7 +899,9 @@ const A={
   mark(d){const c=cls().id,y=yr(c),n={no:"done",done:"shaky",shaky:"no"}[state(c,d.id)];setYr(c,{st:{...y.st,[d.id]:{s:n,at:Date.now()}}})},
   finish(d){const c=cls().id,y=yr(c);setYr(c,{st:{...y.st,[d.id]:{s:"done",at:Date.now()}}});if(dlg.open)dlg.close();toast("Marked as taught",()=>setYr(c,{st:y.st}))},
   skip(d){const c=cls().id,y=yr(c);setYr(c,{skip:[...y.skip,d.id]});dlg.close();toast("Left out of the plan",()=>setYr(c,{skip:y.skip}))},
-  fit(){const c=cls().id,y=yr(c),gone=planRows(c,classDays(c)).filter(x=>!x.b&&!x.going&&x.unit!=="Safety first").map(x=>x.id);setYr(c,{skip:[...y.skip,...gone]});toast("Left out "+plural(gone.length,"item"),()=>setYr(c,{skip:y.skip}))},
+  fit(){const c=cls().id,y=yr(c),t=trim(c),n=t.gone.length,p=t.pace<y.pace;setYr(c,{skip:[...y.skip,...t.gone],pace:t.pace});toast([n&&"Left out "+plural(n,"extra"),p&&"Picked up the pace"].filter(Boolean).join(". ")+(t.over?". It still runs "+plural(t.over,"day")+" over.":"."),()=>setYr(c,{skip:y.skip,pace:y.pace}))},
+  spread(){const c=cls().id,y=yr(c),ids=planItems(c).map(x=>x.id),r=ids.filter(i=>READY.includes(i)),last=ids.filter(i=>i==="n-mock"||i==="l-final"),o=[];
+    ids.filter(i=>!r.includes(i)&&!last.includes(i)).forEach((id,i)=>{o.push(id);if(i>2&&i%2&&r.length)o.push(r.shift())});setYr(c,{order:[...o,...r,...last]});toast("Spread through the plan",()=>setYr(c,{order:y.order}))},
   resetplan(){const c=cls().id,y=yr(c);setYr(c,{order:null,skip:[],days:{}});toast("Plan is back to the app's order",()=>setYr(c,{order:y.order,skip:y.skip,days:y.days}))},
   async copyplan(){const c=cls(),y=yr(c.id),left=classDays(c.id),t=`${c.name}: plan for the rest of the year\n${y.end?left.length+" class days left, last day "+fmt(y.end)+"\n":""}\n`+planRows(c.id,left).map(x=>`${x.a?span(x.a,x.b):"No room"}: ${x.title}${x.review?" (review)":""}, ${plural(x.n,"day")}`).join("\n");toast(await copy(t)?"Plan copied":"Couldn't copy it");return 0},
   delles(d,el){if(!twice(el,"Tap again to delete"))return 0;del(d.id);V.les="";dlg.close();toast("Lesson deleted")},
@@ -1213,9 +917,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-a]"
 document.addEventListener("change",async e=>{const el=e.target,c=el.dataset?el.dataset.c:"";
   if(c==="skill"){V.skill=el.value;render()}
   if(c==="upto"){const k=cls().id,y=yr(k),i=SEQ.findIndex(l=>l.id===el.value),st={...y.st},at=Date.now();SEQ.forEach((l,j)=>{const x=state(k,l.id);if(j<i&&x==="no")st[l.id]={s:"done",at};if(j>=i&&x==="done")st[l.id]={s:"no",at}});setYr(k,{st});toast(i?plural(i,"lesson")+" marked as taught":"Starting from the first lesson",()=>setYr(k,{st:y.st}));render()}
-  if(c==="ask"){const p=prefs();put("prefs",{...p,ask:{...p.ask,[el.dataset.id]:el.checked}})}
   if(c==="restore"&&el.files[0]){try{const o=JSON.parse(await el.files[0].text());if(o.app!=="rough-in"||!o.docs)throw 0;const a=Object.entries(o.docs).filter(([k,d])=>/^[\w-]+$/.test(k)&&d&&typeof d.t==="string");a.forEach(([k,d])=>put(k,d,true));dlg.close();toast(plural(a.length,"item")+" restored");render()}catch{const p=$("#dlg-err");p.textContent="That isn't a Rough-In backup file.";p.hidden=false}}});
-document.addEventListener("toggle",e=>{const p=e.target.dataset&&e.target.dataset.p;if(p!==undefined)V.open[p]=e.target.open},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&boardOn&&!dlg.open)closeBoard()});
 function route(){const t=location.hash.slice(1);if(TABS.includes(t)&&t!==V.tab){V.tab=t;V.les="";V.stu=""}render()}
 document.querySelector("nav.tabs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();V.tab=a.getAttribute("href").slice(1);V.les="";V.stu="";try{history.pushState(null,"","#"+V.tab)}catch{}render();top0()});
@@ -1226,7 +928,7 @@ addEventListener("hashchange",route);
 const iOS=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 function standalone(){return !window.claude&&window.self===window.top}
 function start(d){
-  if(d&&d.v)Object.assign(V,d.v);
+  if(d&&d.v)Object.assign(V,d.v);else if(R&&R.date===today())V.tab="today";
   route();
   if(d&&d.dlg)try{openDlg(d.dlg.kind,d.dlg.args,d.dlg.vals)}catch{}
   if(window.claude&&typeof window.claude.use==="function"){bootCloud();return}
