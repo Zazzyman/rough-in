@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rough-In class planner</title>
-<meta name="claude:search" content="Electrical lessons for a high school shop class, from knowing nothing to a first job as a helper. Ten steps of ready-to-teach lessons with short animated videos for students, a school year planner with dates that works from midway, a timed plan for each class, a projector view, safety clearance and skill sign-offs on a board drawn like a breaker panel, and notes on students. Also: CTE electrical curriculum, vocational lesson plans, shop class tracker, competency checklist.">
+<meta name="claude:search" content="Electrical lessons for a high school shop class, from knowing nothing to a first job as a helper. Ten steps of ready-to-teach lessons with short animated videos for students, a school year planner with dates that works from midway, a timed plan for each class, worksheets with answer keys, tests, a review game for the projector, plans for a sub, skill sign-offs on a board drawn like a breaker panel, and notes on students. Also: CTE electrical curriculum, vocational lesson plans, shop class tracker.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,7 +47,7 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 .soft{color:var(--soft)}
 .small{font-size:15px}
-.stack{display:grid;gap:14px;min-width:0}
+.stack{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
 .stack.tight{gap:6px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .between{justify-content:space-between}
@@ -78,7 +78,7 @@ main{padding:26px 0 40px}
 .field{display:grid;gap:5px}
 .field>span{font-weight:700;font-size:16px}
 .field small{color:var(--soft);font-size:15px;line-height:1.4}
-input[type=text],input[type=time],input[type=date],input[type=number],textarea,select{width:100%;background:var(--door);border:1.5px solid var(--seam);border-radius:5px;padding:10px 11px;min-height:44px}
+input[type=text],input[type=search],input[type=time],input[type=date],input[type=number],textarea,select{width:100%;background:var(--door);border:1.5px solid var(--seam);border-radius:5px;padding:10px 11px;min-height:44px}
 textarea{min-height:84px;resize:vertical;line-height:1.45}
 select{width:auto;max-width:100%}
 
@@ -88,6 +88,9 @@ select{width:auto;max-width:100%}
 /* today */
 .today{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:34px;align-items:start}
 .lesson-head{display:grid;gap:10px;margin-bottom:20px}
+.ready{margin-bottom:24px;border-top:1px solid var(--seam)}
+.ready .check{padding:6px 6px}
+.ready input:checked+span{color:var(--soft);text-decoration:line-through}
 .run{list-style:none;padding:0;margin:0;position:relative}
 .run::before{content:"";position:absolute;left:58px;top:12px;bottom:18px;width:10px;background:var(--jacket);border-radius:5px}
 .run>li{display:grid;grid-template-columns:44px 30px minmax(0,1fr);gap:0 14px;padding-bottom:22px;margin:0;position:relative}
@@ -252,6 +255,21 @@ dialog.wide{width:min(760px,calc(100vw - 28px))}
 #board .vid video{width:min(100%,calc((100dvh - 290px)*16/9));margin:auto;border:0}
 #board .btn{background:transparent;color:#f3f6f6;border-color:#5d696d}
 #board .btn.go{background:#fbcf2b;color:#14191b;border-color:#fbcf2b}
+/* the quick check and review game */
+#board .quiz{max-width:none;gap:.5em}
+#board .qq{font-weight:700;font-size:1.1em;text-wrap:balance}
+#board .ch{list-style:none;padding:0;display:grid;gap:.35em}
+#board .ch li{display:grid;grid-template-columns:1.7em minmax(0,1fr);gap:.6em;align-items:center;border:2px solid #4b585c;border-radius:8px;padding:.28em .5em;margin:0}
+#board .ch i{font:700 1em/1.55 var(--display);background:#2a3134;border-radius:5px;text-align:center}
+#board .ch .right{border-color:#52cb8b;background:#12301f}
+#board .ch .right i{background:#52cb8b;color:#14191b}
+#board .ch .off{opacity:.5}
+#board .why{min-height:2.7em;font-size:.74em;color:#c9d1d3}
+.teams{display:flex;flex-wrap:wrap;gap:10px 14px}
+.teams>div{display:flex;align-items:center;gap:10px;border:2px solid #4b585c;border-radius:8px;padding:7px 9px;font:600 22px/1 var(--display)}
+.teams b{font-size:36px;margin-left:12px;font-variant-numeric:tabular-nums;vertical-align:-4px}
+.teams .turn{border-color:#fbcf2b}
+.teams .btn{min-width:48px;font-size:22px;padding:6px 10px}
 
 @media (max-width:860px){
   .today,.detail,.year{grid-template-columns:minmax(0,1fr)}
@@ -278,6 +296,11 @@ dialog.wide{width:min(760px,calc(100vw - 28px))}
   nav.tabs a{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff;padding:0}
+  .top,dialog,#board,#toast,.noprint{display:none!important}
+  main{padding:0}.wrap{max-width:none;padding:0}
+}
 </style>
 </head>
 <body>
@@ -294,6 +317,10 @@ dialog.wide{width:min(760px,calc(100vw - 28px))}
 <div id="toast" role="status" hidden></div>
 
 <script src="lessons.js"></script>
+<script src="checks.js"></script>
+<script src="sheets.js"></script>
+<script src="paper.js"></script>
+<script src="quiz.js"></script>
 <script>
 "use strict";
 const ALLSK=[...SAFETY,...SKILLS];
@@ -315,6 +342,8 @@ const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
 const ol=a=>`<ol>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
 const lines=s=>String(s||"").split("\n").map(x=>x.replace(/^\s*(?:[-*•]|\d+[.)])\s+/,"").trim()).filter(Boolean);
 const hm=s=>{const[h,m]=String(s||"").split(":").map(Number);return h*60+m};
+const plain=s=>" "+String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," "); // for searching: no accents or punctuation
+const ALSO={outlet:"receptacle",outlets:"receptacle",plug:"receptacle",plugs:"receptacle",romex:"nm",conduit:"pipe",emt:"pipe",bx:"mc",fuse:"breaker",bulb:"light",voltage:"volt",amperage:"amp"};
 const plural=(n,w)=>n+" "+w+(n===1?"":"s");
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
@@ -400,8 +429,8 @@ function endYear(){const d=new Date();return d.getMonth()>4?d.getFullYear()+1:d.
 })();
 
 /* ================= VIEW STATE ================= */
-const V=Object.assign({tab:"lessons",cls:"",stu:"",les:"",skill:"",grid:false,pick:"",q:-1,qa:false,open:{},crewSize:2},lsGet("roughin.view")||{});
-V.stu="";V.les="";V.pick="";
+const V=Object.assign({tab:"lessons",cls:"",stu:"",les:"",skill:"",grid:false,pick:"",find:"",paper:null,open:{},crewSize:2},lsGet("roughin.view")||{});
+V.stu="";V.les="";V.pick="";V.find="";V.paper=null;
 let R=lsGet("roughin.run");
 const saveView=()=>lsSet("roughin.view",{cls:V.cls,grid:V.grid,crewSize:V.crewSize});
 const classes=()=>all("class").filter(c=>!c.archived).sort((a,b)=>(hm(a.start)||0)-(hm(b.start)||0)||a.name.localeCompare(b.name));
@@ -410,6 +439,7 @@ const studs=c=>all("stu").filter(s=>s.cls===c).sort((a,b)=>a.name.localeCompare(
 const notes=s=>all("note").filter(n=>n.stu===s).sort((a,b)=>b.at-a.at);
 const lessons=()=>[...all("lesson").map(l=>({...l,unit:"Your lessons",mine:true})),...LESSONS];
 const lesson=id=>lessons().find(l=>l.id===id)||null;
+const ver=id=>{const m=all("lesson").filter(l=>l.base===id).sort((a,b)=>a.id.localeCompare(b.id)).pop();return m?{...m,unit:"Your lessons",mine:true}:lesson(id)}; // your own version of a lesson, if you made one
 const prefs=()=>get("prefs")||{t:"prefs",teacher:""};
 const dayId=c=>"day_"+c+"_"+today();
 const day=c=>get(dayId(c))||{t:"day",cls:c,date:today(),absent:[],lesson:""};
@@ -431,26 +461,29 @@ const mins=c=>c&&timed(c)?hm(c.end)-hm(c.start):60;
 function est(l,total){ // class periods a lesson's shop time takes, allowing it to run a little tight
   if(!l||l.id==="l-sub")return 1;
   const need=(l.need||45)*.87,a=plan(total,1)[3][2],b=plan(total,2)[3][2];return need<=a?1:Math.min(40,1+Math.ceil((need-a)/b))}
-function planned(c,id,review,pace){const y=yr(c),l=lesson(id);if(y.days[id])return y.days[id];if(!l)return 1;
+function planned(c,id,review,pace){const y=yr(c),l=ver(id);if(y.days[id])return y.days[id];if(!l)return 1;
   const n=est(l,mins(get(c)));return review?Math.max(1,Math.round(n/2)):l.fix||l.id==="l-sub"?n:Math.ceil(n*(pace||y.pace))}
 function hist(c){ // each class day in order: which lesson, which day of it, and whether it carries over
   if(HC[c])return HC[c];const y=yr(c),out=[];let prev=null;
   all("day").filter(d=>d.cls===c&&d.lesson&&d.lesson!=="l-sub"&&(d.date<today()||(d.date===today()&&d.done))).sort((a,b)=>a.date.localeCompare(b.date)).forEach(d=>{
-    const n=prev&&prev.id===d.lesson&&prev.more&&pd(d.date)-pd(prev.d.date)<GAP?prev.n+1:1,of=planned(c,d.lesson,(y.st[d.lesson]||{}).s==="shaky"),at=d.at||+pd(d.date)+432e5;
-    prev={d,id:d.lesson,n,of,at,more:!!lesson(d.lesson)&&(d.more===undefined?n<of:d.more)};out.push(prev)});
+    const id=baseId(d.lesson),n=prev&&prev.id===id&&prev.more&&pd(d.date)-pd(prev.d.date)<GAP?prev.n+1:1,of=planned(c,id,(y.st[id]||{}).s==="shaky"),at=d.at||+pd(d.date)+432e5;
+    prev={d,id,n,of,at,more:!!lesson(d.lesson)&&(d.more===undefined?n<of:d.more)};out.push(prev)});
   return HC[c]=out}
 function state(c,id){const s=yr(c).st[id];let t=0;for(const h of hist(c))if(h.id===id&&!h.more)t=h.at;return t&&(!s||t>s.at)?"done":s?s.s:"no"}
 const goingOn=(c,h)=>{const x=h[h.length-1];return x&&x.more&&pd(today())-pd(x.d.date)<GAP&&state(c,x.id)!=="done"&&!yr(c).skip.includes(x.id)?x:null};
 function autoIds(c){const y=yr(c),is=(id,x)=>state(c,id)===x,f=(a,x)=>a.filter(l=>is(l.id,x)).map(l=>l.id);
   const safe=SEQ.filter(l=>l.unit==="Safety first"&&!is(l.id,"done")).map(l=>l.id),rest=SEQ.filter(l=>l.unit!=="Safety first"),mid=id=>y.mid&&!is(id,"done")?[id]:[];
-  return[...mid("l-back"),...safe,...mid("l-check"),...f(rest,"shaky"),...f(y.extra,"shaky"),...f(rest,"no")]}
+  // "review it later" waits until three more lessons are done, then comes to the front
+  const wait=id=>y.st[id].later?Math.max(0,3-hist(c).filter(h=>!h.more&&h.at>y.st[id].at).length):0,again=f(rest,"shaky"),a=[...mid("l-back"),...safe,...mid("l-check"),...again.filter(id=>!wait(id)),...f(y.extra,"shaky"),...f(rest,"no")],fresh=a.filter(id=>is(id,"no"));
+  again.filter(wait).forEach(id=>{const k=a.indexOf(fresh[wait(id)-1]);a.splice(k<0?a.length:k+1,0,id)});
+  return a}
 function planItems(c){
   const y=yr(c),ok=id=>(lesson(id)||y.extra.some(e=>e.id===id))&&state(c,id)!=="done"&&!y.skip.includes(id),auto=autoIds(c).filter(ok);
   let ids=auto;
   if(y.order){ids=y.order.filter(ok);auto.forEach((id,i)=>{if(ids.includes(id))return;const nx=auto.slice(i+1).find(a=>ids.includes(a));nx?ids.splice(ids.indexOf(nx),0,id):ids.push(id)})}
   const going=goingOn(c,hist(c));if(going)ids=[going.id,...ids.filter(i=>i!==going.id)];
   return ids.map(id=>{const l=lesson(id),review=state(c,id)==="shaky",all=planned(c,id,review),g=!!going&&going.id===id;
-    return{id,lesson:!!l,title:l?l.title:y.extra.find(e=>e.id===id).title,review,unit:l?l.unit:"",core:!!l&&!!l.core,project:!!l&&!!l.project,n:g?Math.max(1,all-going.n):all,going:g}})}
+    return{id,lesson:!!l,title:l?ver(id).title:y.extra.find(e=>e.id===id).title,review,unit:l?l.unit:"",core:!!l&&!!l.core,project:!!l&&!!l.project,n:g?Math.max(1,all-going.n):all,going:g}})}
 function guessBack(){ // over winter break, guess the first Monday after New Year's
   const d=new Date(),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=19)||(m===0&&n<=3)))return today();
   const b=new Date(m===11?d.getFullYear()+1:d.getFullYear(),0,2);while(b.getDay()!==1)b.setDate(b.getDate()+1);return dstr(b)}
@@ -471,12 +504,21 @@ function trim(c){ // fit a plan to the days left: extras go first, then the pace
 const READY=SEQ.filter(l=>l.unit===STEPS[STEPS.length-1].name&&!l.project&&l.id!=="l-customer").map(l=>l.id);
 function todayInfo(c){
   const d=day(c),h=hist(c).filter(x=>x.d.date<today()),last=h[h.length-1],items=planItems(c),blocks=[];
-  const going=last&&last.more&&d.lesson===last.id?last:goingOn(c,h);
+  const going=last&&last.more&&baseId(d.lesson)===last.id?last:goingOn(c,h);
   let next=going?going.id:"";
   if(!next){for(const it of items){if(it.lesson){next=it.id;break}blocks.push(it)}
     if(last&&!get("year_"+c)){const o=SEQ.findIndex(l=>l.id===last.id),a=items.find(it=>SEQ.findIndex(l=>l.id===it.id)>o);if(a)next=a.id}}
-  const id=d.lesson&&lesson(d.lesson)?d.lesson:next||"l-final",l=lesson(id),n=going&&going.id===id?going.n+1:1,review=(yr(c).st[id]||{}).s==="shaky";
+  const l=d.lesson&&lesson(d.lesson)||ver(next||"l-final"),id=baseId(l.id),n=going&&going.id===id?going.n+1:1,review=(yr(c).st[id]||{}).s==="shaky";
   return{l,n,of:Math.max(n,planned(c,id,review)),review,blocks,miss:n>1?last.d.absent||[]:[],after:items.find(it=>it.id!==id&&it.lesson)}}
+function owing(c){ // who missed a lesson or got stuck on one, until they catch up or the skill is signed off
+  if(HC["o"+c])return HC["o"+c];const out=new Map(),ss=studs(c);
+  all("day").filter(d=>d.cls===c&&d.lesson&&d.lesson!=="l-sub"&&(d.done||d.date<today())).sort((a,b)=>a.date.localeCompare(b.date)).forEach(d=>{
+    const id=baseId(d.lesson),l=lesson(d.lesson);if(!l)return;
+    ss.forEach(s=>{const m=out.get(s.id)||new Map(),gone=(d.absent||[]).includes(s.id),stuck=(d.stuck||[]).includes(s.id);
+      if(gone){if(!m.has(id))m.set(id,{id,l,date:d.date,why:"Missed"})}else if(stuck)m.set(id,{id,l,date:d.date,why:"Needed more help"});else if((m.get(id)||{}).why==="Missed")m.delete(id);
+      out.set(s.id,m)})});
+  ss.forEach(s=>{const a=[...(out.get(s.id)||new Map()).values()].filter(x=>{const k=s.skills&&s.skills[x.l.skill];return!((s.made||{})[x.id]>=x.date)&&!(k&&k.s===2&&(!k.d||k.d>=x.date))}).reverse();a.length?out.set(s.id,a):out.delete(s.id)});
+  return HC["o"+c]=out}
 function dayView(l,n,of){ // later days of a lesson open with recall and close with a plan
   const w=l.words||[],x=n>1&&w.length?w[(n-2)%w.length]:null;
   return{bell:n===1?l.bell:x&&x.d?{q:`From memory: what does “${x.w}” mean?`,a:x.d+"."}:{q:"Write down three things you did last class, in order.",a:"Use what they miss to decide what to show again."},
@@ -506,20 +548,25 @@ setInterval(()=>{if(held&&!fullVideo()){held=false;render()}},500);
 function render(){
   if(fullVideo()){held=true;return}
   const m=$("#main"),k=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:"";
+  if(!m)return; // the page is closing
   document.querySelectorAll("nav.tabs a").forEach(a=>a.getAttribute("href")==="#"+V.tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   let h="";HC={};
   if(S.err)h+=`<div class="note-bar bad" role="alert"><p>${esc(S.err)}</p></div>`;
   const needs=["today","year","sign-offs","students"].includes(V.tab);
-  if(!S.ready&&needs){h+=`<div class="stack"><h1>${S.slow?"Still trying to reach your classes":"Opening your classes"}</h1><p>${S.slow?"The connection is slow. Lessons and videos work in the meantime.":"One moment."}</p></div>`}
+  const gone=V.paper&&(["record"].includes(V.paper.k)?S.ready&&!get(V.paper.id):["sheet","check","les","sub","tick"].includes(V.paper.k)&&!lesson(V.paper.id));if(gone)V.paper=null;
+  if(V.paper&&(S.ready||!["tick","record","records","need","plan"].includes(V.paper.k)))h+=vPaper();
+  else if(!S.ready&&(needs||V.paper)){h+=`<div class="stack"><h1>${S.slow?"Still trying to reach your classes":"Opening your classes"}</h1><p>${S.slow?"The connection is slow. Lessons and videos work in the meantime.":"One moment."}</p></div>`}
   else{
     if(isEx()&&!V.les)h+=`<div class="note-bar"><p>${needs?"<b>This is a made-up class so you can look around.</b> Tap anything. Changes to it aren't saved.":"<b>Set up your class</b> and the app keeps track of what you've taught, plans the year with dates and runs each class with a timer."}${standalone()&&iOS&&!navigator.standalone?" <b>On an iPhone or iPad, add this page to your home screen before you set up your class,</b> and open it from there. Safari can erase what you save here.":""}</p><button class="btn go" data-a="class" data-k="setup">Set up my class</button></div>`;
     h+=V.tab==="today"?vToday():V.tab==="year"?vYear():V.tab==="lessons"?vLessons():V.tab==="sign-offs"?vPanel():vStudents();
   }
   swap(m,h);
-  if(k){const e=m.querySelector(`[data-k="${CSS.escape(k)}"]`);if(e)e.focus({preventScroll:true})}
+  if(k&&!(boardOn&&G)){const e=m.querySelector(`[data-k="${CSS.escape(k)}"]`);if(e){e.focus({preventScroll:true});if(e.type==="search")e.setSelectionRange(e.value.length,e.value.length)}}
   drawBoard();tick();
 }
 function clsPick(){const c=classes(),cur=cls();return c.length<2?"":`<div class="chips" role="group" aria-label="Class">${c.map(x=>`<button class="chip cls" data-a="cls" data-id="${esc(x.id)}" data-k="c${esc(x.id)}" aria-pressed="${x.id===cur.id}">${esc(x.name)}</button>`).join("")}</div>`}
+const pbtn=(k,id,t,c="btn")=>`<button class="${c}" data-a="paper" data-p="${k}" data-id="${esc(id)}" data-k="pp${k}${esc(id)}">${esc(t)}</button>`;
+const sheetBtn=l=>sheetOf(l)?pbtn("sheet",l.id,"Worksheet: "+sheetOf(l).t):"";
 const lk=s=>missing(s).length?` <span class="lk">locked out</span>`:"";
 const running=c=>R&&R.cls===c&&R.date===today()?R:null;
 
@@ -539,24 +586,26 @@ function vToday(){
   const c=cls(),ss=studs(c.id),d=day(c.id),T=todayInfo(c.id),{l,n,of}=T,W=dayView(l,n,of),run=running(c.id),ph=run?run.ph:plan(mins(c),n);
   const missed=T.miss.map(i=>ss.find(s=>s.id===i)).filter(Boolean).map(s=>s.name);
   const here=ss.filter(s=>!d.absent.includes(s.id)),out=here.filter(s=>missing(s).length);
-  const past=all("day").filter(x=>x.lesson===l.id&&(x.good||x.change)&&x.date<=today()&&!(x.cls===c.id&&x.date===today())).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const past=all("day").filter(x=>baseId(x.lesson)===baseId(l.id)&&(x.good||x.change)&&x.date<=today()&&!(x.cls===c.id&&x.date===today())).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const sk=ALLSK.find(k=>k.id===l.skill);
   const body={
     bell:`<p>${esc(W.bell.q)}</p><p class="ans">Answer: ${esc(W.bell.a)}</p>`,
     safety:`<p>${esc(l.safety)}</p>${out.length?`<p class="lk">Not cleared for the shop, so give them a paper job: ${esc(out.map(s=>s.name).join(", "))}</p>`:""}`,
     demo:n>1?`<p>Have two students walk the class through last time's steps. Step in only where they slip.</p>${missed.length?`<p><b>Missed last class:</b> ${esc(missed.join(", ").replace(/\.$/,""))}. ${vidOf(l)?"Have them watch the video, then pair":"Pair"} them with someone who was here.</p>`:""}${ol(l.demo)}${vidHtml(l)}`
       :(T.review?`<p>You marked this as needing review. Try the exit question first, and only redo the parts they miss.</p>`:l.story?`<p>${esc(l.story)}</p>`:"")+(vidOf(l)?`<p><b>Show the video</b> (${mmss(VIDEOS[l.vid])}), then do it for real.</p>${vidHtml(l)}`:"")+ol(l.demo)+(l.words&&l.words.length?`<p><b>Words to know:</b> ${esc(l.words.map(x=>x.w).join(", "))}</p>`:""),
-    shop:`<p>${esc(l.task)}</p>${l.watch.length?`<p><b>Watch for</b></p>${ul(l.watch)}`:""}${l.help?`<p><b>If someone's stuck:</b> ${esc(l.help)}</p>`:""}${l.early?`<p><b>Done early:</b> ${esc(l.early)}</p>`:""}`,
+    shop:`<p>${esc(l.task)}</p><div class="row">${sheetBtn(l)}${sk?`<button class="btn" data-a="signoff" data-id="${sk.id}" data-k="so">Sign off this skill</button>`:""}</div>${l.watch.length?`<p><b>Watch for</b></p>${ul(l.watch)}`:""}${l.help?`<p><b>If someone's stuck:</b> ${esc(l.help)}</p>`:""}${l.early?`<p><b>Done early:</b> ${esc(l.early)}</p>`:""}`,
     clean:cleanHtml(d,ss),
-    exit:`<p>${esc(W.exit.q)}</p><p class="ans">Answer: ${esc(W.exit.a)}</p>`};
+    exit:`<p>${esc(W.exit.q)}</p><p class="ans">Answer: ${esc(W.exit.a)}</p>${quizOf(l).length?`<div class="row"><button class="btn" data-a="quiz" data-id="${esc(l.id)}" data-k="quiz">Quick check on the projector</button></div>`:""}`};
+  const got=d.got||[],af=T.after&&ver(T.after.id),owe=[...owing(c.id)].map(([i,a])=>({s:ss.find(s=>s.id===i),a})).filter(x=>x.s).sort((a,b)=>b.a.length-a.a.length||b.a[0].date.localeCompare(a.a[0].date));
   const quiet=ss.map(s=>({s,n:notes(s.id)[0]})).filter(x=>!x.n||days(x.n.date)>=14).sort((a,b)=>(a.n?a.n.at:0)-(b.n?b.n.at:0)).slice(0,3);
-  const q=V.q>=0?QUICK[V.q%QUICK.length]:null;
   return`<div class="stack" style="margin-bottom:24px">${clsPick()}<p class="soft">${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}${classes().length<2?", "+esc(c.name):""}</p></div>
   <div class="today"><div>
     ${notices(c,T,run)}<div class="lesson-head"><h1>${esc(l.title)}</h1><p>${esc(l.goal)}</p>
       ${of>1||T.after?`<p class="soft">${of>1?`Day ${n} of about ${of}. `:""}${T.after?"Next in your plan: "+esc(T.after.title.replace(/([^?!.])$/,"$1.")):""}</p>`:""}
-      <div class="row">${run?"":`<button class="btn go" data-a="start" data-id="${esc(l.id)}" data-k="start">Start class</button>`}<button class="btn" data-a="choose" data-k="choose">Change lesson</button><button class="btn bare" data-a="openles" data-id="${esc(l.id)}">Full lesson</button></div>
+      <div class="row">${run?"":`<button class="btn go" data-a="start" data-id="${esc(l.id)}" data-k="start">Start class</button>`}<button class="btn" data-a="choose" data-k="choose">Change lesson</button><button class="btn bare" data-a="openles" data-id="${esc(l.id)}">Full lesson</button>${run?"":pbtn("sub",l.id,"Plan for a sub","btn bare")}</div>
       ${past?`<div class="say"><p class="small"><b>What you wrote last time (${fmt(past.date)}):</b> ${esc([past.good,past.change&&"Next time: "+past.change].filter(Boolean).join(" "))}</p></div>`:""}
     </div>
+    ${run||!l.bring.length?"":`<details class="mini ready"${fold("ready",true)?" open":""}><summary data-a="fold" data-id="ready">Have ready<span>${got.length?got.length+" of "+l.bring.length+" set out":plural(l.bring.length,"thing")}</span></summary>${l.bring.map((x,i)=>`<label class="check"><input type="checkbox" id="got${i}" data-c="got" data-v="${esc(x)}"${got.includes(x)?" checked":""}><span>${esc(x)}</span></label>`).join("")}${af&&af.bring.length?`<p class="small" style="padding:6px 6px 0"><b>Next up, ${esc(low(af.title))}</b> needs: ${esc(af.bring.map(low).join(", "))}.</p>`:""}<div style="padding:4px 6px 12px"><button class="btn bare small" data-a="paper" data-p="need" data-id="" data-k="need" style="padding-left:0">See the next two weeks</button></div></details>`}
     ${run?`<div class="clockbar"><div class="t" data-clock></div><div><h3>${esc(ph[run.i][1])}</h3><p data-sub></p></div><div class="row"><button class="btn go" data-a="next" data-k="next">${run.i<ph.length-1?"Next: "+esc(ph[run.i+1][1]):"Finish class"}</button><button class="btn" data-a="more" data-k="more">+2 minutes</button><button class="btn" data-a="board" data-k="board">Show on projector</button><button class="btn" data-a="stop">Stop</button></div></div>`:""}
     <ol class="run">${ph.map((p,i)=>`<li class="${run?(i<run.i?"done":i===run.i?"now":""):""}"><div class="min">${p[2]}<small>min</small></div><div class="box"></div><div class="txt"><h3>${esc(p[1])}</h3>${body[p[0]]}</div></li>`).join("")}</ol>
     <div class="cta"><div><h3>How did it go?</h3><p class="small">${d.good||d.change?esc([d.good,d.change&&"Next time: "+d.change].filter(Boolean).join(" ")):"Say whether they finished, and the plan adjusts. Your notes show up the next time you teach this, next year included."}</p></div><button class="btn" data-a="reflect" data-id="${esc(l.id)}" data-k="reflect">${d.good||d.change?"Edit":"Write it down"}</button></div>
@@ -567,39 +616,46 @@ function vToday(){
     ${ss.length?`<section><h2>Call on someone</h2>${V.pick?`<div class="picked" role="status">${esc(V.pick)}</div>`:""}<div class="row"><button class="btn" data-a="pick" data-k="pick">Pick a name</button><span class="small soft">Everyone gets a turn before anyone repeats.</span></div></section>
     <section><h2>Crews</h2><div class="row"><div class="seg" role="group" aria-label="Crew size">${[2,3,4].map(n=>`<button data-a="size" data-n="${n}" data-k="z${n}" aria-pressed="${V.crewSize===n}">${n}</button>`).join("")}</div><button class="btn" data-a="crews" data-k="crews">${d.crews?"Shuffle again":"Make crews"}</button></div>
       ${d.crews?`<div class="crews">${d.crews.map((g,i)=>`<div><b>Crew ${i+1}</b>${g.map(id=>{const s=ss.find(x=>x.id===id);return s?esc(s.name)+lk(s):""}).filter(Boolean).join("<br>")}</div>`).join("")}</div><p class="small soft">Each crew has a cleanup job in the plan.</p>`:""}</section>`:""}
+    ${owe.length?`<section><h2>Check in with</h2><p class="small">They missed a lesson or needed more help.</p>${owe.slice(0,5).map(x=>`<div class="row between"><span><b>${esc(x.s.name)}</b><br><span class="small soft">${esc(x.a[0].why)}: ${esc(low(x.a[0].l.title))}${x.a.length>1?", and "+(x.a.length-1)+" more":""}</span></span><button class="btn" data-a="openstu" data-id="${esc(x.s.id)}" data-k="o${esc(x.s.id)}">Open</button></div>`).join("")}${owe.length>5?`<p class="small soft">${plural(owe.length-5,"more student")} on the Students page.</p>`:""}</section>`:""}
     ${quiet.length?`<section><h2>Look out for</h2><p class="small">You haven't written anything about ${quiet.length===1?"this student":"these students"} in two weeks. Catch one doing something right.</p>${quiet.map(x=>`<div class="row between"><span><b>${esc(x.s.name)}</b></span><button class="btn" data-a="note" data-id="${esc(x.s.id)}" data-k="n${esc(x.s.id)}">Add a note</button></div>`).join("")}</section>`:""}
-    <section><h2>Five minutes left?</h2>${q?`<p style="font-size:19px">${esc(q[0])}</p>${V.qa?`<p class="ans" role="status">${esc(q[1])}</p>`:""}`:`<p class="small">Quick questions to fill the gap before the bell.</p>`}<div class="row">${q&&!V.qa?`<button class="btn" data-a="qa" data-k="q">Show answer</button>`:""}<button class="btn" data-a="q" data-k="qn">${q?"Another one":"Ask a question"}</button></div></section>
+    <section><h2>Five minutes left?</h2><p class="small">Questions on the projector, from lessons this class has had. Nobody needs a device. They hold up one, two or three fingers.</p><div class="row"><button class="btn" data-a="review" data-k="review">Quick review</button><button class="btn" data-a="game" data-k="game">Team game</button></div></section>
   </div></div>`}
 
 const fold=(key,cur)=>V.open[key]===undefined?cur:V.open[key];
 const online=()=>standalone()&&/^https?:$/.test(location.protocol);
-function vLessons(){
+function vLessons(only){
   if(V.les==="videos")return vVideos();
   if(V.les&&lesson(V.les))return vLesson(lesson(V.les));
-  const c=S.ready&&!isEx()?cls():null,nx=c?todayInfo(c.id).l:null,st=l=>c?state(c.id,l.id):"no",cur=nx?nx.unit:STEPS[0].name;
-  const tag=l=>{const x=st(l);if(!c||l.id==="l-sub"||x==="no")return"";const h=hist(c.id).filter(e=>e.id===l.id&&!e.more).pop();return`<span class="pill ${x}">${x==="done"?"Taught"+(h?" "+fmt(h.d.date):""):"Needs review"}</span>`};
+  const c=S.ready&&!isEx()?cls():null,nx=c?todayInfo(c.id).l:null,st=l=>c?state(c.id,baseId(l.id)):"no",cur=nx?(lesson(baseId(nx.id))||nx).unit:STEPS[0].name;
+  const tag=l=>{const x=st(l);if(!c||l.id==="l-sub"||x==="no")return"";const h=hist(c.id).filter(e=>e.id===baseId(l.id)&&!e.more).pop();return`<span class="pill ${x}">${x==="done"?"Taught"+(h?" "+fmt(h.d.date):""):"Needs review"}</span>`};
   const row=l=>`<li><button class="item" data-a="openles" data-id="${esc(l.id)}" data-k="l${esc(l.id)}"><span class="stack tight"><b>${esc(l.title)}</b><span>${esc(l.goal)}</span></span><span class="r tags">${extra(l)?`<span class="tag">Extra</span>`:""}${vidOf(l)?`<span class="tag">Video ${mmss(VIDEOS[l.vid])}</span>`:""}${tag(l)}</span></button></li>`;
   const sect=u=>{const a=lessons().filter(l=>l.unit===u),i=stepNo(u);if(!a.length)return"";const n=a.filter(l=>st(l)==="done").length;
-    return`<details class="step"${fold("u"+u,u===cur||u==="Your lessons")?" open":""}><summary data-a="fold" data-id="${esc("u"+u)}"><span class="stepno${c&&i&&n===a.length?" full":c&&i&&n?" on":""}"${i?"":` style="visibility:hidden"`}>${i||""}</span><span class="stack tight"><h2>${esc(u)}</h2><span>${i?"After this they can: "+esc(STEPS[i-1].can.charAt(0).toLowerCase()+STEPS[i-1].can.slice(1)):u==="Your lessons"?"Lessons you built or changed.":u==="Any day"?"For a sub, or a day the shop is closed.":"For picking up partway through the year."}</span></span><span class="count">${c&&i?n+" of "+a.length+" taught":plural(a.length,"lesson")}</span></summary><ul class="list">${a.map(row).join("")}</ul></details>`};
+    return`<details class="step"${fold("u"+u,u===cur||u==="Your lessons")?" open":""}><summary data-a="fold" data-id="${esc("u"+u)}"><span class="stepno${c&&i&&n===a.length?" full":c&&i&&n?" on":""}"${i?"":` style="visibility:hidden"`}>${i||""}</span><span class="stack tight"><h2>${esc(u)}</h2><span>${i?"After this they can: "+esc(STEPS[i-1].can.charAt(0).toLowerCase()+STEPS[i-1].can.slice(1)):u==="Your lessons"?"Lessons you built or changed.":u==="Any day"?"For a sub, or a day the shop is closed.":"For picking up partway through the year."}</span></span><span class="count">${c&&i?n+" of "+a.length+" taught":plural(a.length,"lesson")}</span></summary><ul class="list" style="margin-bottom:10px">${a.map(row).join("")}</ul>${i?`<div class="row stepmore">${pbtn("test",i-1,i===1?"Safety test":"Step test")}${i===1?pbtn("agree","","Safety agreement"):""}<button class="btn" data-a="game" data-id="${esc(u)}" data-k="g${i}">Review game</button></div>`:""}</details>`};
+  const steps=()=>{const w=plain(V.find).split(" ").filter(Boolean),has=(t,x)=>t.includes(" "+x)||!!ALSO[x]&&t.includes(" "+ALSO[x]);if(!w.length)return`<div style="border-top:2px solid var(--seam)">${UNITS.map(sect).join("")}</div>`;
+    const hit=l=>{const t=plain([l.title,l.goal,l.unit,...l.bring,...(l.words||[]).map(x=>x.w),...(l.know||[]),l.task,(ALLSK.find(k=>k.id===l.skill)||{}).name||"",(sheetOf(l)||{}).t||""].join(" "));return w.every(x=>has(t,x))?(w.every(x=>has(plain(l.title),x))?2:1):0},a=lessons().map(l=>[l,hit(l)]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
+    return`<p class="soft" role="status">${a.length?plural(a.length,"lesson")+" found":"No lessons match. Try one word, such as pipe or breaker."}</p>${a.length?`<ul class="list">${a.map(row).join("")}</ul>`:""}`};
+  if(only)return steps();
   const got=MUST.filter(l=>st(l)==="done").length;
   return`<div class="stack" style="margin-bottom:26px"><h1>From zero to a first job</h1><p style="font-size:19px">Ten steps and ${SEQ.length} lessons. Students start knowing nothing and finish ready to work as an electrician's helper or apply for an apprenticeship.</p>
   <p>Teach them in order. Lessons marked Extra can wait if time runs short. The other ${MUST.length} cover what a first job expects.</p>
-  <div class="row"><button class="btn" data-a="videos">All the videos</button><button class="btn" data-a="copyguide">Copy the lesson list</button></div></div>
+  <div class="row"><button class="btn" data-a="videos">All the videos</button>${online()?`<button class="btn" data-a="qr" data-id="">Student page</button>`:""}${pbtn("guide","","Print the lesson list")}</div></div>
   ${nx?`<div class="cta" style="margin-bottom:26px"><div><span class="soft small">Next for ${esc(c.name)}</span><h2>${esc(nx.title)}</h2><p>${esc(nx.goal)}</p>
     <div class="bar" role="img" aria-label="${got} of ${MUST.length} first-job lessons taught" style="margin-top:8px"><i style="width:${Math.round(got/MUST.length*100)}%"></i></div><p class="small soft">${got} of ${MUST.length} first-job lessons taught</p></div><div class="row"><button class="btn go" data-a="teach" data-id="${esc(nx.id)}">Teach this today</button><button class="btn" data-a="openles" data-id="${esc(nx.id)}">Look it over</button></div></div>`:""}
-  <div style="border-top:2px solid var(--seam)">${UNITS.map(sect).join("")}</div>
+  <label class="field" style="margin-bottom:18px"><span>Find a lesson</span><input type="search" id="find" data-k="find" value="${esc(V.find)}" placeholder="Three-way, box fill, conduit, résumé" autocomplete="off"></label>
+  <div id="steps">${steps()}</div>
   <div class="cta" style="margin-top:30px"><div><h2>Teach a job you've done</h2><p>Pick a real job from your years in the trade and turn it into a lesson.</p></div><button class="btn" data-a="newles">Build a lesson</button></div>`}
 function vVideos(){
-  return`<div class="stack" style="margin-bottom:8px"><div><button class="btn bare" data-a="back" style="padding-left:0">All lessons</button></div><h1>Videos</h1><p>Less than a minute each, with captions. Play one before a demo, or have students who missed class watch it first.</p>${online()?`<div><button class="btn go" data-a="copylink" data-id="">Copy the link for students</button></div><p class="small soft">Students see the videos and key points. They don't see your classes, notes or answers.</p>`:""}</div>
+  return`<div class="stack" style="margin-bottom:8px"><div><button class="btn bare" data-a="back" style="padding-left:0">All lessons</button></div><h1>Videos</h1><p>Less than a minute each, with captions. Play one before a demo, or have students who missed class watch it first.</p>${online()?`<div><button class="btn go" data-a="qr" data-id="">Student page</button></div>`:""}</div>
   ${STEPS.map((s,i)=>{const a=SEQ.filter(l=>l.unit===s.name&&vidOf(l));return a.length?`<section class="unit"><h2>${i+1}. ${esc(s.name)}</h2><div class="vids">${a.map(l=>vidHtml(l,`<b>${esc(l.title)}</b>${mmss(VIDEOS[l.vid])} <button class="btn bare small" data-a="openles" data-id="${esc(l.id)}" style="min-height:0;padding:2px 6px">Open the lesson</button>`)).join("")}</div></section>`:""}).join("")}`}
 function vLesson(l){
-  const sk=ALLSK.find(s=>s.id===l.skill),ns=all("day").filter(d=>d.lesson===l.id&&(d.good||d.change)).sort((a,b)=>b.date.localeCompare(a.date));
-  const c=S.ready?cls():null,nd=c?est(l,mins(c)):0,at=SEQ.findIndex(x=>x.id===l.id),pv=at>0?SEQ[at-1]:null,nx=at>=0?SEQ[at+1]:null;
+  const sk=ALLSK.find(s=>s.id===l.skill),ns=all("day").filter(d=>baseId(d.lesson)===baseId(l.id)&&(d.good||d.change)).sort((a,b)=>b.date.localeCompare(a.date));
+  const c=S.ready?cls():null,nd=c?est(l,mins(c)):0,at=SEQ.findIndex(x=>x.id===baseId(l.id)),pub=SEQ.some(x=>x.id===baseId(l.id)),pv=at>0?SEQ[at-1]:null,nx=at>=0?SEQ[at+1]:null;
   const sec=(t,b)=>b?`<section><h3>${t}</h3>${b}</section>`:"";
   return`<div class="stack" style="margin-bottom:28px"><div><button class="btn bare" data-a="back" style="padding-left:0">All lessons</button></div><h1>${esc(l.title)}</h1><p style="font-size:19px">${esc(l.goal)}</p>${stepNo(l.unit)?`<p class="soft">Step ${stepNo(l.unit)} of ${STEPS.length}, ${esc(l.unit.charAt(0).toLowerCase()+l.unit.slice(1))}. ${l.core?"A first job expects this.":"An extra, if you have time."}</p>`:""}
-  <div class="row"><button class="btn go" data-a="teach" data-id="${esc(l.id)}">Teach this today</button><button class="btn" data-a="copystu" data-id="${esc(l.id)}">Copy for students</button><button class="btn" data-a="copyles" data-id="${esc(l.id)}">Copy all of it</button>${l.mine?`<button class="btn" data-a="editles" data-id="${esc(l.id)}">Edit</button>`:`<button class="btn" data-a="editles" data-id="${esc(l.id)}">Make my own version</button>`}</div></div>
+  <div class="row"><button class="btn go" data-a="teach" data-id="${esc(l.id)}">Teach this today</button>${sheetBtn(l)}${quizOf(l).length?`<button class="btn" data-a="quiz" data-id="${esc(l.id)}" data-k="quiz">Quick check</button>`:""}${pbtn("sub",l.id,"Plan for a sub")}</div>
+  <details class="mini"${fold("more",false)?" open":""} style="border-top:1px solid var(--seam)"><summary data-a="fold" data-id="more">Print, copy or change it</summary><div class="row" style="padding:2px 6px 16px">${pbtn("les",l.id,"Print the lesson plan")}${quizOf(l).length?pbtn("check",l.id,"Quick check on paper"):""}${l.done.length?pbtn("tick",l.id,"Check-off sheet"):""}${sk?`<button class="btn" data-a="signoff" data-id="${sk.id}">Sign off students</button>`:""}<button class="btn" data-a="copystu" data-id="${esc(l.id)}">Copy for students</button><button class="btn" data-a="copyles" data-id="${esc(l.id)}">Copy all of it</button>${online()&&pub?`<button class="btn" data-a="qr" data-id="${esc(baseId(l.id))}">Code for students to scan</button>`:""}<button class="btn" data-a="editles" data-id="${esc(l.id)}">${l.mine?"Edit it":"Make my own version"}</button></div></details></div>
   <div class="detail"><div class="stack" style="gap:24px">
-    ${vidOf(l)?`<section>${vidHtml(l)}${online()?`<div><button class="btn bare small" data-a="copylink" data-id="${esc(l.vid)}" style="padding-left:0">Copy the video link for students</button></div>`:""}</section>`:""}
+    ${vidOf(l)?`<section>${vidHtml(l)}</section>`:""}
     ${l.know&&l.know.length?`<section class="know"><h3>For their notebooks</h3>${ul(l.know)}</section>`:""}
     ${sec("Bell work",`<p>${esc(l.bell.q)}</p><p class="ans">Answer: ${esc(l.bell.a)}</p>`)}
     ${sec("Your story",l.story?`<p>${esc(l.story)}</p>`:"")}
@@ -629,30 +685,33 @@ function vPanel(){
   <div class="row"><div class="seg" role="group" aria-label="View"><button data-a="grid" data-v="" data-k="g0" aria-pressed="${!V.grid}">One skill</button><button data-a="grid" data-v="1" data-k="g1" aria-pressed="${V.grid}">Whole class</button></div>
   ${V.grid?"":`<select id="skill" data-c="skill" data-k="sel" aria-label="Skill"><optgroup label="Safety">${SAFETY.map(s=>`<option value="${s.id}"${s===k?" selected":""}>${esc(s.name)}</option>`).join("")}</optgroup>${STEPS.map(u=>{const a=SKILLS.filter(s=>(LESSONS.find(l=>l.skill===s.id)||{}).unit===u.name);return a.length?`<optgroup label="${esc(u.name)}">${a.map(s=>`<option value="${s.id}"${s===k?" selected":""}>${esc(s.name)}</option>`).join("")}</optgroup>`:""}).join("")}</select>`}${ss.length?`<button class="btn" data-a="catchup" data-sk="${V.grid?"":k.id}" data-k="cu">Set the whole class</button>`:""}</div></div>`;
   if(!ss.length)return head+`<p style="margin-bottom:12px">No students in this class yet.</p><button class="btn go" data-a="addstu">Add students</button>`;
-  if(V.grid)return head+`<div class="scroll"><table class="grid"><thead><tr><th></th>${ALLSK.map((s,i)=>`<th class="${i===2?"cut":""}"><span>${esc(s.short||s.name)}</span></th>`).join("")}</tr></thead><tbody>${ss.map(s=>`<tr><th scope="row">${esc(s.name)}</th>${ALLSK.map((x,i)=>{const v=stateOf(s,x.id);return`<td class="${i===2?"cut":""}"><button data-a="cycle" data-id="${esc(s.id)}" data-sk="${x.id}" data-k="${esc(s.id+x.id)}" data-s="${v}" aria-label="${esc(s.name+", "+x.name+": "+word[v])}">${v==="2"?"✓":""}</button></td>`}).join("")}</tr>`).join("")}</tbody></table></div><p class="small soft" style="margin-top:12px">Check mark: signed off. Half filled: practicing. Red dashes: locked out until safety is done.</p>`;
+  if(V.grid)return head+`<div class="scroll"><table class="grid"><thead><tr><th></th>${ALLSK.map((s,i)=>`<th class="${i===2?"cut":""}"><span>${esc(s.short||s.name)}</span></th>`).join("")}</tr></thead><tbody>${ss.map(s=>`<tr><th scope="row">${esc(s.name)}</th>${ALLSK.map((x,i)=>{const v=stateOf(s,x.id);return`<td class="${i===2?"cut":""}"><button data-a="cycle" data-id="${esc(s.id)}" data-sk="${x.id}" data-k="${esc(s.id+x.id)}" data-s="${v}" aria-label="${esc(s.name+", "+x.name+": "+word[v])}">${v==="2"?"✓":""}</button></td>`}).join("")}</tr>`).join("")}</tbody></table></div><p class="small soft" style="margin:12px 0">Check mark: signed off. Half filled: practicing. Red dashes: locked out until safety is done.</p>${pbtn("records","","Print everyone's skills list")}`;
   return head+`<div class="panel"><div class="panel-head"><span class="plate" style="white-space:normal">${esc(k.name)}</span><div class="key"><span><b>${n("2")}</b> signed off</span>${safe?"":`<span><b>${n("1")}</b> practicing</span>`}<span><b>${n("0")}</b> not yet</span>${n("x")?`<span class="lk" style="font-size:16px">${n("x")} locked out</span>`:""}</div></div>
   <ol class="bus">${ss.map((s,i)=>{const v=st[i],r=s.skills&&s.skills[k.id],sub=v==="x"?"Missing "+missing(s)[0].short.toLowerCase():v==="2"&&r?(r.d?"Signed off "+fmt(r.d):"Signed off earlier"):word[v];
     const num=`<span class="n">${i+1}</span>`,who=`<span class="who"><b>${esc(s.name)}</b><span>${esc(sub)}</span></span>`,b=`<span class="brk"><i></i></span>`;
     return`<li><button class="ckt" data-a="cycle" data-id="${esc(s.id)}" data-sk="${k.id}" data-k="b${esc(s.id)}" data-s="${v}">${i%2?b+who+num:num+who+b}</button></li>`}).join("")}</ol></div>
   ${sectionDone(k)}`}
-function sectionDone(k){const l=LESSONS.find(x=>x.skill===k.id);return l?`<div class="stack tight" style="margin-top:22px"><h3>Sign off when</h3>${ul(l.done)}<div><button class="btn bare" style="padding-left:0" data-a="openles" data-id="${l.id}">Open the lesson</button></div></div>`:""}
+function sectionDone(k){const l=LESSONS.find(x=>x.skill===k.id),i=SAFETY.indexOf(k);
+  if(i>=0)return`<div class="stack tight" style="margin-top:22px"><h3>${["Give the test","Get it signed","Watch them do it"][i]}</h3><p>${["Every student passes a safety test before working in the shop.","Each student signs the shop rules and takes them home for a parent or guardian to sign.","Each student locks out a circuit and tests it dead while you watch."][i]}</p><div class="row">${[pbtn("test",0,"Safety test"),pbtn("agree","","Safety agreement"),pbtn("sheet","l-dead","Lockout and test card")][i]}</div></div>`;
+  return l?`<div class="stack tight" style="margin-top:22px"><h3>Sign off when</h3>${ul(l.done)}<div><button class="btn bare" style="padding-left:0" data-a="openles" data-id="${l.id}">Open the lesson</button>${pbtn("tick",l.id,"Check-off sheet for your clipboard","btn bare")}</div></div>`:""}
 
 function vStudents(){
   const s=V.stu&&get(V.stu);if(s)return vStudent(s);
-  const c=cls(),ss=studs(c.id);
+  const c=cls(),ss=studs(c.id),ow=owing(c.id);
   return`<div class="stack" style="margin-bottom:22px">${clsPick()}<div class="row between"><h1>Students</h1><button class="btn${ss.length?"":" go"}" data-a="addstu">Add students</button></div></div>
-  ${ss.length?`<ul class="list">${ss.map(s=>{const n=notes(s.id)[0],g=signed(s);return`<li><button class="item" data-a="openstu" data-id="${esc(s.id)}" data-k="s${esc(s.id)}"><span class="stack tight"><b>${esc(s.name)}${missing(s).length?` <span class="lk">locked out</span>`:""}</b><span class="small soft">${n?esc(fmt(n.date)+": "+n.text):"No notes yet"}</span></span><span class="r"><span class="meter" aria-hidden="true"><i style="width:${Math.round(g/SKILLS.length*100)}%"></i></span><br>${g} of ${SKILLS.length} skills</span></button></li>`}).join("")}</ul>`:`<p>Paste your roster and everyone shows up here, on the sign-off board and in crews.</p>`}`}
+  ${ss.length?`<ul class="list">${ss.map(s=>{const n=notes(s.id)[0],g=signed(s);return`<li><button class="item" data-a="openstu" data-id="${esc(s.id)}" data-k="s${esc(s.id)}"><span class="stack tight"><b>${esc(s.name)}${missing(s).length?` <span class="lk">locked out</span>`:""}</b>${ow.has(s.id)?`<span><span class="tag">${ow.get(s.id).length} to catch up on</span></span>`:""}<span class="small soft">${n?esc(fmt(n.date)+": "+n.text):"No notes yet"}</span></span><span class="r"><span class="meter" aria-hidden="true"><i style="width:${Math.round(g/SKILLS.length*100)}%"></i></span><br>${g} of ${SKILLS.length} skills</span></button></li>`}).join("")}</ul>`:`<p>Paste your roster and everyone shows up here, on the sign-off board and in crews.</p>`}`}
 const KIND={win:"Win",concern:"Concern",home:"Contact with home"};
 function vStudent(s){
-  const ns=notes(s.id),m=missing(s),got=SKILLS.filter(k=>stateOf(s,k.id)==="2"),wip=SKILLS.filter(k=>stateOf(s,k.id)==="1");
+  const ns=notes(s.id),m=missing(s),got=SKILLS.filter(k=>stateOf(s,k.id)==="2"),wip=SKILLS.filter(k=>stateOf(s,k.id)==="1"),ow=owing(s.cls).get(s.id)||[],by=STEPS.map(u=>[u.name,got.filter(k=>stepOf(k)===u.name)]).filter(x=>x[1].length);
   return`<div class="stack" style="margin-bottom:26px"><div><button class="btn bare" data-a="back" style="padding-left:0">All students</button></div><h1>${esc(s.name)}</h1>
-  <div class="row"><button class="btn go" data-a="note" data-id="${esc(s.id)}" data-k="note">Add a note</button><button class="btn" data-a="home" data-id="${esc(s.id)}">Write an update for home</button><button class="btn" data-a="editstu" data-id="${esc(s.id)}">Edit</button></div></div>
+  <div class="row"><button class="btn go" data-a="note" data-id="${esc(s.id)}" data-k="note">Add a note</button><button class="btn" data-a="home" data-id="${esc(s.id)}">Write an update for home</button>${pbtn("record",s.id,"Skills list")}<button class="btn" data-a="editstu" data-id="${esc(s.id)}">Edit</button></div></div>
   <div class="detail"><section class="stack tight"><h2>Notes</h2>${ns.length?ns.map(n=>`<div class="noteitem"><div class="row between"><span class="kind ${esc(n.kind)}">${esc(KIND[n.kind]||"Note")}, ${fmt(n.date)}</span><button class="btn bare small" data-a="delnote" data-id="${esc(n.id)}" aria-label="Delete this note">Delete</button></div><p>${esc(n.text)}</p></div>`).join(""):`<p class="soft">Nothing yet. One specific thing you saw is enough.</p>`}</section>
   <div class="stack" style="gap:22px">
+    ${ow.length?`<section class="stack tight"><h3>To catch up on</h3>${ow.map(x=>`<div class="row between" style="border-bottom:1px solid var(--seam);padding:6px 0"><span style="flex:1 1 160px">${esc(x.l.title)}<br><span class="small soft">${esc(x.why)}, ${fmt(x.date)}</span></span><span class="row"><button class="btn bare small" data-a="openles" data-id="${esc(x.l.id)}">Open</button><button class="btn" data-a="caught" data-id="${esc(s.id)}" data-l="${esc(x.id)}" data-k="ct${esc(x.id)}">Caught up</button></span></div>`).join("")}<div class="row" style="margin-top:6px"><button class="btn" data-a="makeup" data-id="${esc(s.id)}" data-k="mk">Copy make-up work</button></div><p class="small soft">Signing off the skill clears it too.</p></section>`:""}
     <section class="stack tight"><h3>Safety</h3>${m.length?`<p class="lk" style="font-size:16px">Locked out. Missing: ${esc(m.map(x=>x.name.toLowerCase()).join(", "))}.</p><div><button class="btn" data-a="safety" data-id="${esc(s.id)}">Update safety items</button></div>`:`<p>Cleared for the shop.</p>`}</section>
     <section class="stack tight"><h3>After graduation</h3><p>${esc(s.goal||"Ask them. Then write it here.")}</p></section>
     ${s.helps?`<section class="stack tight"><h3>What helps</h3><p>${esc(s.helps)}</p></section>`:""}
-    <section class="stack tight"><h3>Signed off, ${got.length} of ${SKILLS.length}</h3>${got.length?ul(got.map(k=>k.name+(s.skills[k.id].d?", "+fmt(s.skills[k.id].d):""))):`<p class="soft">None yet.</p>`}${wip.length?`<p class="small"><b>Practicing:</b> ${esc(wip.map(k=>k.name).join(", "))}</p>`:""}</section>
+    <section class="stack tight"><h3>Signed off, ${got.length} of ${SKILLS.length}</h3>${got.length?by.map(([u,a])=>`<p class="small soft" style="margin-top:6px"><b>${esc(u)}</b></p>${ul(a.map(k=>k.name+(s.skills[k.id].d?", "+fmt(s.skills[k.id].d):"")))}`).join(""):`<p class="soft">None yet.</p>`}${wip.length?`<p class="small"><b>Practicing:</b> ${esc(wip.map(k=>k.name).join(", "))}</p>`:""}</section>
   </div></div>`}
 
 const WORD={done:"Taught",shaky:"Needs review",no:"Not yet"},DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -686,7 +745,7 @@ function vYear(){
       <div class="row"><b class="small">Pace</b><div class="seg" role="group" aria-label="Pace">${[[1,"Quick"],[1.5,"With practice days"],[2,"Slow"]].map(([v,t])=>`<button data-a="pace" data-v="${v}" data-k="p${v}" aria-pressed="${y.pace===v}">${t}</button>`).join("")}</div></div>
       ${bunched?`<div class="note-bar" style="margin:0"><p class="small"><b>Any seniors?</b> Résumés, interviews and the OSHA card come at the end. Spread them out so seniors can apply before they graduate.</p><button class="btn" data-a="spread" data-k="spread">Spread them out</button></div>`:""}
       ${rows.length?`<ol class="sched">${list}</ol>`:`<p>Everything is marked as taught. Add a project or anything else you want to do.</p>`}
-      <div class="row"><button class="btn" data-a="additem" data-k="add">Add to the plan</button><button class="btn" data-a="copyplan">Copy the plan</button>${touched?`<button class="btn bare" data-a="resetplan">Undo my changes to the plan</button>`:""}</div>
+      <div class="row"><button class="btn" data-a="additem" data-k="add">Add to the plan</button>${pbtn("plan","","Print or copy the plan")}${pbtn("need","","What to have ready")}${touched?`<button class="btn bare" data-a="resetplan">Undo my changes to the plan</button>`:""}</div>
       ${y.skip.length?`<p class="small soft">Left out: ${esc(y.skip.map(i=>(lesson(i)||y.extra.find(e=>e.id===i)||{}).title).filter(Boolean).join(", "))}. Use “Add to the plan” to put one back.</p>`:""}</section>
     <section style="border-top:2px solid var(--seam);padding-top:20px"><h2>Next school year</h2><p>When this year is over, start again from the first lesson with new students, or carry on with the same ones. Your lessons and your notes on how each one went carry over.</p><div><button class="btn" data-a="newyear">Start a new school year</button></div></section>
   </div></div>`}
@@ -703,13 +762,14 @@ function tick(){
   if(o&&left>-3&&beeped!==R.i+":"+R.phEnd){beeped=R.i+":"+R.phEnd;chime()}}
 setInterval(tick,500);
 function drawBoard(){
-  const b=$("#board");if(!boardOn||!R){boardVid=false;b.hidden=true;b.innerHTML="";return}
+  const b=$("#board");if(boardOn&&G){drawQuiz(b);return}if(!boardOn||!R){boardVid=false;b.hidden=true;b.innerHTML="";return}
   const l=lesson(R.lesson),k=R.ph[R.i][0],d=day(R.cls),ss=studs(R.cls);if(!l){b.hidden=true;return}
   const n=R.n||1,W=dayView(l,n,R.of||1),t={bell:`<p>${esc(W.bell.q)}</p>`,safety:`<p>Safety talk. Eyes up, hands empty.</p>`,demo:n>1?`<p>Who can walk us through last class?</p>${wordsHtml(l)}`:`<p>Watch now. You're doing this next.</p><ul><li>${esc(l.goal)}</li></ul>${wordsHtml(l)}`,shop:`<p>${esc(l.task)}</p>${l.done.length?ul(l.done):""}`,clean:cleanHtml(d,ss).replace("<ul>",'<ul style="font-size:1em;color:inherit">'),exit:`<p>${esc(W.exit.q)}</p>`}[k];
   if(!vidOf(l))boardVid=false;
-  b.hidden=false;swap(b,`<div class="bh"><h2>${esc(R.ph[R.i][1])}</h2><div class="bt" data-clock></div></div><div class="bb"${boardVid?` style="max-width:none;align-self:stretch;align-content:center"`:""}>${boardVid?vidHtml(l):t}</div><div class="row"><button class="btn go" data-a="next">${R.i<R.ph.length-1?"Next: "+esc(R.ph[R.i+1][1]):"Finish class"}</button>${vidOf(l)&&(boardVid||k==="demo"||k==="shop")?`<button class="btn" data-a="boardvid">${boardVid?"Back to the plan":"Play the video"}</button>`:""}<button class="btn" data-a="more">+2 minutes</button><button class="btn" data-a="pickboard">Pick a name</button><b id="bp" style="font-size:26px">${esc(V.pick)}</b><span style="flex:1"></span><button class="btn" data-a="closeboard">Close</button></div>`);tick()}
+  b.hidden=false;swap(b,`<div class="bh"><h2>${esc(R.ph[R.i][1])}</h2><div class="bt" data-clock></div></div><div class="bb"${boardVid?` style="max-width:none;align-self:stretch;align-content:center"`:""}>${boardVid?vidHtml(l):t}</div><div class="row"><button class="btn go" data-a="next">${R.i<R.ph.length-1?"Next: "+esc(R.ph[R.i+1][1]):"Finish class"}</button>${vidOf(l)&&(boardVid||k==="demo"||k==="shop")?`<button class="btn" data-a="boardvid">${boardVid?"Back to the plan":"Play the video"}</button>`:""}${k==="exit"&&quizOf(l).length?`<button class="btn" data-a="quiz" data-id="${esc(l.id)}">Quick check</button>`:""}<button class="btn" data-a="more">+2 minutes</button><button class="btn" data-a="pickboard">Pick a name</button><b id="bp" style="font-size:26px">${esc(V.pick)}</b><span style="flex:1"></span><button class="btn" data-a="closeboard">Close</button></div>`);tick()}
 const saveRun=()=>lsSet("roughin.run",R);
-function closeBoard(){boardOn=boardVid=false;try{if(document.fullscreenElement)document.exitFullscreen()}catch{}drawBoard()}
+const goFull=()=>{try{const p=!document.fullscreenElement&&document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch{}};
+function closeBoard(){boardOn=boardVid=false;G=null;try{if(document.fullscreenElement)document.exitFullscreen()}catch{}drawBoard()}
 
 /* ================= DIALOGS ================= */
 const dlg=$("#dlg");let D=null;
@@ -731,14 +791,21 @@ const DLG={
     save(f){if(!f.name.trim())return"The name can't be empty.";put(s.id,{...s,name:f.name.trim(),goal:f.goal.trim(),helps:f.helps.trim(),cls:f.cls||s.cls});toast("Saved")}}},
   note(a){const s=get(a.id);return{title:"Note about "+s.name,go:"Save note",body:`<div class="radio" role="radiogroup" aria-label="Kind of note">${Object.entries(KIND).map(([k,v],i)=>`<label><input type="radio" name="kind" id="f-kind-${k}" value="${k}"${i?"":" checked"}>${v}</label>`).join("")}</div>`+inp("text","What did you see?","",{area:1,rows:4,ph:"Helped a partner find the open neutral without grabbing the meter."}),
     save(f){if(!f.text.trim())return"Write a few words first.";put(uid("n"),{t:"note",stu:s.id,kind:f.kind||"win",text:f.text.trim(),date:today(),at:Date.now()});toast("Note saved for "+first(s.name))}}},
-  reflect(a){const c=cls(),d=day(c.id),T=todayInfo(c.id),more=d.more===undefined?T.n<T.of:d.more;return{title:"How did it go?",go:"Save",body:`<div class="stack tight"><b>Did they finish “${esc(T.l.title)}”?</b><div class="radio" role="radiogroup" aria-label="Did they finish?">${[["no","Yes, move on"],["yes","Needs another day"]].map(([v,t])=>`<label><input type="radio" name="more" id="f-more-${v}" value="${v}"${(v==="yes")===!!more?" checked":""}>${t}</label>`).join("")}</div></div>`+inp("good","What worked?",d.good||"",{area:1})+inp("change","What would you change next time?",d.change||"",{area:1}),
-    save(f){setDay(c.id,{lesson:d.lesson||a.id,good:f.good.trim(),change:f.change.trim(),done:true,more:f.more==="yes",at:Date.now()});toast(f.more==="yes"?"Saved. This lesson carries over to next class.":"Saved. The plan moves on.")}}},
+  reflect(a){const c=cls(),d=day(c.id),T=todayInfo(c.id),more=d.more===undefined?T.n<T.of:d.more,id=baseId(d.lesson||a.id||T.l.id),now=more?"yes":d.done&&d.more===false&&state(c.id,id)==="shaky"?"review":"no",ss=studs(c.id).filter(s=>!d.absent.includes(s.id));return{title:"How did it go?",go:"Save",body:`<div class="stack tight"><b>Did they finish “${esc(T.l.title)}”?</b><div class="radio" role="radiogroup" aria-label="Did they finish?">${[["no","Yes, move on"],["review","Yes, but review it later"],["yes","Needs another day"]].map(([v,t])=>`<label><input type="radio" name="more" id="f-more-${v}" value="${v}"${v===now?" checked":""}>${t}</label>`).join("")}</div></div>`+(ss.length?`<div class="stack tight"><b>Who needs more help with this?</b><div class="radio">${ss.map(s=>`<label><input type="checkbox" name="k_${esc(s.id)}" id="f-k_${esc(s.id)}"${(d.stuck||[]).includes(s.id)?" checked":""}>${esc(s.name)}</label>`).join("")}</div><small class="soft">They'll show up under “Check in with” until they catch up.</small></div>`:"")+inp("good","What worked?",d.good||"",{area:1})+inp("change","What would you change next time?",d.change||"",{area:1}),
+    save(f){const at=Date.now(),y=yr(c.id);setDay(c.id,{lesson:d.lesson||a.id,good:f.good.trim(),change:f.change.trim(),stuck:ss.filter(s=>f["k_"+s.id]).map(s=>s.id),done:true,more:f.more==="yes",at});
+      if(f.more==="review")setYr(c.id,{st:{...y.st,[id]:{s:"shaky",at,later:true}},order:y.order?y.order.filter(z=>z!==id):null});
+      toast(f.more==="yes"?"Saved. This lesson carries over to next class.":f.more==="review"?"Saved. It comes back after a few more lessons.":"Saved. The plan moves on.")}}},
   safety(a){const s=get(a.id);return{title:s.name+" is locked out",go:"Save",body:`<p>Check off what's done. All three open the shop.</p><div>${SAFETY.map(k=>`<label class="check"><input type="checkbox" name="${k.id}" id="f-${k.id}"${s.skills&&s.skills[k.id]&&s.skills[k.id].s===2?" checked":""}><span>${esc(k.name)}</span></label>`).join("")}</div>`,
     save(f){const sk={...s.skills};SAFETY.forEach(k=>{const had=sk[k.id]&&sk[k.id].s===2;if(f[k.id]&&!had)sk[k.id]={s:2,d:today()};if(!f[k.id])delete sk[k.id]});put(s.id,{...s,skills:sk});toast(missing({skills:sk}).length?"Saved. Still locked out.":first(s.name)+" is cleared for the shop")}}},
   home(a){const s=get(a.id),n=first(s.name),got=SKILLS.filter(k=>stateOf(s,k.id)==="2").sort((x,y)=>(s.skills[y.id].d||"").localeCompare(s.skills[x.id].d||"")),w=notes(s.id).find(x=>x.kind==="win"),t=prefs().teacher;
     const msg=`Hi, this is ${t||"[your name]"}, ${n}'s electrical teacher. I wanted to share how ${n} is doing.\n\n${got.length?`${n} has signed off ${got.length} of ${SKILLS.length} shop skills so far. The latest: ${got[0].name.toLowerCase()}.`:`${n} is working through safety training and the first shop skills.`}${w?`\n\nSomething I wrote down on ${fmt(w.date)}: ${w.text}`:""}\n\nIf you have any questions, just reply here.`;
     return{title:"Update for home",wide:1,go:"Copy message",body:inp("msg","Read it over and change anything you like",msg,{area:1,rows:11,hint:"Copy it into your school's email or messaging app. Copying also logs it on the student's page."}),
     async save(f){const ok=await copy(f.msg);if(!ok)return"Couldn't copy. Select the text and copy it by hand.";put(uid("n"),{t:"note",stu:s.id,kind:"home",text:"Wrote an update for home.",date:today(),at:Date.now()});toast("Copied")}}},
+  game(a){return{title:"Review game",go:"Start",body:`<p>Questions go up on the projector. Teams talk it over and hold up one, two or three fingers. You show the answer and tap a team to give it a point.</p><div class="stack tight"><b>Teams</b><div class="radio" role="radiogroup" aria-label="Teams">${[["0","No teams"],["2","2"],["3","3"],["4","4"]].map(([v,t])=>`<label><input type="radio" name="teams" id="f-teams-${v}" value="${v}"${v==="2"?" checked":""}>${t}</label>`).join("")}</div></div><div class="stack tight"><b>Questions</b><div class="radio" role="radiogroup" aria-label="Questions">${["5","10","15","20"].map(v=>`<label><input type="radio" name="n" id="f-n-${v}" value="${v}"${v==="10"?" checked":""}>${v}</label>`).join("")}</div></div>
+    <label class="field"><span>From</span><select name="from" id="f-from" style="width:100%"><option value="taught">Every lesson this class has had</option>${STEPS.map((s,i)=>`<option value="${esc(s.name)}"${a.id===s.name?" selected":""}>Step ${i+1}: ${esc(s.name)}</option>`).join("")}</select><small>Lessons marked “needs review” come up more often.</small></label>`,
+    save(f){dlg.close();const go=()=>quizStart(reviewList(+f.n,f.from),{teams:+f.teams,again:go});go()}}},
+  qr(a){const l=a.id?lesson(a.id):null,u=stuLink(a.id);return{title:l?"Open “"+l.title+"” on a phone":"The student page",go:"Copy the link",body:`<p>${l?"Students point a phone camera at this.":"Every lesson has key points, words, a video if there is one, and practice questions. Put this code on the projector, or post the link where your class gets assignments."}</p>${qrSvg(u)}<p class="small" style="overflow-wrap:anywhere">${esc(u)}</p><p class="small soft">It doesn't show your classes, students or notes. It's a public page on the same site as this one, and so are your worksheets and answer keys, so a curious student could find them. Use your own questions for a grade that matters.</p>`,
+    async save(){if(!await copy(u))return"Couldn't copy it. Select the link above and copy it by hand.";toast("Link copied")}}},
   choose(){const c=cls(),cur=todayInfo(c.id).l.id;return{title:"Pick today's lesson",go:"Use this lesson",body:`<label class="field"><span>Lesson</span><select name="les" id="f-les" style="width:100%">${UNITS.map(u=>{const x=lessons().filter(l=>l.unit===u);return x.length?`<optgroup label="${esc(u)}">${x.map(l=>`<option value="${esc(l.id)}"${l.id===cur?" selected":""}>${esc(l.title)}</option>`).join("")}</optgroup>`:""}).join("")}</select></label>`,
     save(f){setLesson(c.id,f.les)}}},
   lesson(a){const o=a.id?lesson(a.id):null,mine=o&&o.mine,l=o||{title:"",goal:"",story:"",bring:[],bell:{q:"",a:""},safety:"",demo:[],task:"",watch:[],done:[],exit:{q:"",a:""},early:"",code:"",skill:""};
@@ -747,12 +814,13 @@ const DLG={
       +inp("title","Lesson name",l.title,{ph:"The flickering kitchen"})+inp("goal","By the end, students can…",l.goal)+inp("bring","Have ready, one per line",l.bring.join("\n"),{area:1})
       +inp("bellq","Bell question",l.bell.q)+inp("bella","Answer",l.bell.a)+inp("story","The story you'll tell",l.story,{area:1})+inp("safety","Safety talk",l.safety,{area:1})
       +inp("demo","Demo steps, one per line",l.demo.join("\n"),{area:1,rows:5})+inp("task","Student job, written to them",l.task,{area:1})+inp("watch","Mistakes to watch for, one per line",l.watch.join("\n"),{area:1})
-      +inp("done","Sign off when, one per line",l.done.join("\n"),{area:1})+inp("exitq","Exit question",l.exit.q)+inp("exita","Answer",l.exit.a)+inp("words","Words to know, one per line",(l.words||[]).map(x=>x.w+(x.d?": "+x.d:"")).join("\n"),{area:1,ph:"Splice: two or more wires joined together"})+inp("know","Key points for their notebooks, one per line",(l.know||[]).join("\n"),{area:1})+inp("help","If someone's stuck",l.help||"")+inp("early","If someone's done early",l.early)+inp("up","For older or returning students",l.up||"")+inp("need","Minutes of work time it needs",l.need||45,{type:"number"})
+      +inp("done","Sign off when, one per line",l.done.join("\n"),{area:1})+inp("exitq","Exit question",l.exit.q)+inp("exita","Answer",l.exit.a)+inp("words","Words to know, one per line",(l.words||[]).map(x=>x.w+(x.d?": "+x.d:"")).join("\n"),{area:1,ph:"Splice: two or more wires joined together"})+inp("know","Key points for their notebooks, one per line",(l.know||[]).join("\n"),{area:1})+inp("help","If someone's stuck",l.help||"")+inp("early","If someone's done early",l.early)+inp("up","For older or returning students",l.up||"")+inp("need","Minutes of work time it needs",l.need||45,{type:"number"})+inp("quiz","Quick check questions, one per line",(l.quiz||[]).map(q=>[q.q,q.r,...q.w].join(" | ")).join("\n"),{area:1,rows:4,ph:"What holds up a light? | The box | The wires | The drywall",hint:"Put the right answer first, then the wrong ones, with a | between them. The app shuffles them."+(o&&(!mine||o.base)?" Leave this blank to use the questions that came with the lesson.":"")})
       +`<label class="field"><span>Counts toward</span><select name="skill" id="f-skill" style="width:100%"><option value="">No skill</option>${ALLSK.map(k=>`<option value="${k.id}"${k.id===l.skill?" selected":""}>${esc(k.name)}</option>`).join("")}</select></label>`,
     extra:mine?`<button type="button" class="btn bare danger" data-a="delles" data-id="${esc(o.id)}">Delete lesson</button>`:"",
     save(f){if(!f.title.trim())return"Give the lesson a name.";if(!f.task.trim())return"Write the student job. It's the part they do themselves.";
+      const quiz=lines(f.quiz).map(x=>x.split("|").map(z=>z.trim()).filter(Boolean)),bad=quiz.find(q=>q.length<3||q.length>5);if(bad)return`This quick check question needs a right answer and at least one wrong one, with a | between them: ${bad.join(" | ")}`;
       const id=mine?o.id:uid("m"),t=x=>String(x||"").trim();
-      put(id,{t:"lesson",title:t(f.title),goal:t(f.goal),story:t(f.story),bring:lines(f.bring),bell:{q:t(f.bellq),a:t(f.bella)},safety:t(f.safety),demo:lines(f.demo),task:t(f.task),watch:lines(f.watch),done:lines(f.done),exit:{q:t(f.exitq),a:t(f.exita)},early:t(f.early),help:t(f.help),up:t(f.up),need:Math.min(1200,Math.max(5,Math.round(+f.need)||45)),words:lines(f.words).map(x=>{const i=x.indexOf(":");return i>0?{w:x.slice(0,i).trim(),d:x.slice(i+1).trim()}:{w:x,d:""}}),know:lines(f.know),vid:l.vid||"",code:l.code||"",skill:f.skill||""});
+      put(id,{t:"lesson",title:t(f.title),goal:t(f.goal),story:t(f.story),bring:lines(f.bring),bell:{q:t(f.bellq),a:t(f.bella)},safety:t(f.safety),demo:lines(f.demo),task:t(f.task),watch:lines(f.watch),done:lines(f.done),exit:{q:t(f.exitq),a:t(f.exita)},early:t(f.early),help:t(f.help),up:t(f.up),need:Math.min(1200,Math.max(5,Math.round(+f.need)||45)),words:lines(f.words).map(x=>{const i=x.indexOf(":");return i>0?{w:x.slice(0,i).trim(),d:x.slice(i+1).trim()}:{w:x,d:""}}),know:lines(f.know),quiz:quiz.map(([q,r,...w])=>({q,r,w})),base:o?(mine?o.base||"":o.id):"",vid:l.vid||"",code:l.code||"",skill:f.skill||""});
       V.tab="lessons";V.les=id;hash();toast("Lesson saved")}}},
   settings(){const c=S.ready&&!isEx()?classes():[],old=real("class").filter(x=>x.archived);return{title:"Setup",go:"Save",body:inp("teacher","Your name, as families know you",prefs().teacher||"",{ph:"Mr. or Ms. Rivera"})
     +`<div class="stack tight"><h3>Classes</h3>${c.map(x=>`<div class="row between"><span>${esc(x.name)} <span class="soft small">${timed(x)?esc(clock(+pd(today())+hm(x.start)*6e4)+" to "+clock(+pd(today())+hm(x.end)*6e4)):"no times yet"}</span></span><button type="button" class="btn" data-a="class" data-id="${esc(x.id)}">Edit</button></div>`).join("")}<div><button type="button" class="btn" data-a="class">Add a class</button></div></div>${old.length?`<div class="stack tight"><h3>Past classes</h3>${old.map(x=>`<div class="row between"><span>${esc(x.name)} <span class="soft small">${esc(x.year||"")}</span></span><span class="row"><button type="button" class="btn" data-a="unarchive" data-id="${esc(x.id)}">Bring back</button><button type="button" class="btn bare danger" data-a="delcls" data-id="${esc(x.id)}">Delete</button></span></div>`).join("")}</div>`:""}
@@ -766,12 +834,12 @@ const DLG={
     save(f){if(!f.from)return"Pick the first day off.";const to=f.to||f.from;if(to<f.from)return"The last day off has to come after the first.";setYr(c.id,{off:[...yr(c.id).off,{name:f.name.trim()||"Day off",from:f.from,to}].sort((a,b)=>a.from.localeCompare(b.from))});toast("Added. The plan moved around it.")}}},
   addpast(){const c=cls();return{title:"Something else you taught",go:"Add",body:inp("title","What was it?","",{ph:"Reading a tape measure, blueprint basics, soldering"})+`<div class="radio" role="radiogroup" aria-label="How did it go?">${[["done","Taught"],["shaky","Needs review"]].map(([v,t],i)=>`<label><input type="radio" name="s" id="f-s-${v}" value="${v}"${i?"":" checked"}>${t}</label>`).join("")}</div>`,
     save(f){if(!f.title.trim())return"Say what you taught.";const y=yr(c.id),id=uid("x");setYr(c.id,{extra:[...y.extra,{id,title:f.title.trim(),past:true}],st:{...y.st,[id]:{s:f.s||"done",at:Date.now()}}});toast("Added")}}},
-  item(a){const c=cls(),it=planItems(c.id),i=it.findIndex(x=>x.id===a.id),x=it[i];return{title:x.title,go:"Save",body:inp("n",x.going?"Days left to finish it":"Days to spend on it",x.n,{type:"number"})+posSel(it.filter(z=>z.id!==x.id),i)+(x.lesson?`<div><button type="button" class="btn bare" style="padding-left:0" data-a="openles" data-id="${esc(x.id)}">Open the lesson</button></div>`:""),
+  item(a){const c=cls(),it=planItems(c.id),i=it.findIndex(x=>x.id===a.id),x=it[i];return{title:x.title,go:"Save",body:inp("n",x.going?"Days left to finish it":"Days to spend on it",x.n,{type:"number"})+posSel(it.filter(z=>z.id!==x.id),i)+(x.lesson?`<div><button type="button" class="btn bare" style="padding-left:0" data-a="openles" data-id="${esc(ver(x.id).id)}">Open the lesson</button></div>`:""),
     extra:`<button type="button" class="btn" data-a="finish" data-id="${esc(x.id)}">Mark as taught</button><button type="button" class="btn bare" data-a="skip" data-id="${esc(x.id)}">Leave it out</button>`,
     save(f){const n=Math.round(+f.n);if(!(n>=1&&n<=60))return"Days has to be between 1 and 60.";const y=yr(c.id),p=+f.pos,h=hist(c.id),o={};
       if(n!==x.n)o.days={...y.days,[x.id]:n+(x.going?h[h.length-1].n:0)};if(p!==i){const ids=it.map(z=>z.id).filter(z=>z!==x.id);ids.splice(p,0,x.id);o.order=ids}
       if(Object.keys(o).length)setYr(c.id,o);toast("Plan updated")}}},
-  additem(){const c=cls(),y=yr(c.id),it=planItems(c.id),has=new Set(it.map(x=>x.id)),a=lessons().filter(l=>!has.has(l.id)&&l.id!=="l-sub"),back=y.extra.filter(e=>!has.has(e.id)&&y.skip.includes(e.id));
+  additem(){const c=cls(),y=yr(c.id),it=planItems(c.id),has=new Set(it.map(x=>x.id)),a=lessons().filter(l=>!has.has(l.id)&&l.id!=="l-sub"&&!(l.mine&&baseId(l.id)!==l.id)),back=y.extra.filter(e=>!has.has(e.id)&&y.skip.includes(e.id));
     return{title:"Add to the plan",go:"Add",body:`<label class="field"><span>What do you want to add?</span><select name="what" id="f-what" style="width:100%"><option value="x">Something else (type it below)</option>${[...a,...back].map(l=>`<option value="${esc(l.id)}">${esc(l.title)}${state(c.id,l.id)==="done"?" (taught, do it again)":""}</option>`).join("")}</select></label>`+inp("title","Name, if it's something else","",{ph:"SkillsUSA prep, field trip, guest speaker"})+inp("n","Days",1,{type:"number",hint:"For a lesson, leave this at 1 to let the app work it out."})+posSel(it,it.length),
     save(f){const n=Math.round(+f.n);if(!(n>=1&&n<=60))return"Days has to be between 1 and 60.";let id=f.what;const o={};
       if(id==="x"){if(!f.title.trim())return"Give it a name, or pick a lesson from the list.";id=uid("x");o.extra=[...y.extra,{id,title:f.title.trim()}];o.days={...y.days,[id]:n}}
@@ -818,15 +886,18 @@ dlg.addEventListener("close",()=>{if(dlg.open)return;toastHome(document.body);D=
 let tt;function toast(msg,undo){const t=$("#toast");toastHome(dlg.open?dlg:document.body);t.textContent=msg;if(undo){const b=document.createElement("button");b.textContent="Undo";b.onclick=()=>{undo();t.hidden=true;render()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?5000:3000)}
 async function copy(s){try{await navigator.clipboard.writeText(s);return true}catch{try{const a=document.createElement("textarea");a.value=s;(dlg.open?dlg:document.body).append(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch{return false}}}
 function twice(el,label){if(el.dataset.sure)return true;el.dataset.sure="1";el.textContent=label;return false}
-const hash=()=>{if(location.hash!=="#"+V.tab)try{history.replaceState(null,"","#"+V.tab)}catch{}};
+/* Moving between pages goes through here, so the browser's Back button works */
+const spot=()=>({tab:V.tab,les:V.les,stu:V.stu,paper:V.paper});
+const hash=()=>{try{history.replaceState(spot(),"","#"+V.tab)}catch{}};
+function go(o){try{history.replaceState({...spot(),y:scrollY},"","#"+V.tab)}catch{}Object.assign(V,o);try{history.pushState(spot(),"","#"+V.tab)}catch{}}
 const top0=()=>scrollTo(0,0);
-function setLesson(c,id){setDay(c,{lesson:id});if(R&&R.cls===c){R=null;saveRun()}}
+function setLesson(c,id){setDay(c,{lesson:id,...(day(c).lesson===id?{}:{got:[]})});if(R&&R.cls===c){R=null;saveRun()}}
 function lessonText(l){const b=(t,x)=>x&&x.length?`${t}\n${Array.isArray(x)?x.map((y,i)=>(t==="DEMO"?(i+1)+". ":"- ")+y).join("\n"):x}\n\n`:"";
   return`${l.title.toUpperCase()}\n${l.goal}\n\n`+b("HAVE READY",l.bring)+b("BELL WORK",`${l.bell.q}\nAnswer: ${l.bell.a}`)+b("STORY",l.story)+b("SAFETY TALK",l.safety)+b("DEMO",l.demo)+b("STUDENT JOB",l.task)+b("WATCH FOR",l.watch)+b("SIGN OFF WHEN",l.done)+b("EXIT QUESTION",`${l.exit.q}\nAnswer: ${l.exit.a}`)+b("WORDS TO KNOW",(l.words||[]).map(x=>x.w+": "+x.d))+b("FOR THEIR NOTEBOOKS",l.know)+b("IF SOMEONE'S STUCK",l.help)+b("DONE EARLY",l.early)+b("FOR OLDER OR RETURNING STUDENTS",l.up)+b("CODE",l.code)}
-const stuLink=id=>new URL("watch.html"+(id?"#"+id:""),location.href).href;
+const stuLink=id=>new URL("student.html"+(id?"#"+id:""),location.href).href;
 function studentText(l){const b=(t,x)=>x&&x.length?`${t}\n${Array.isArray(x)?x.map(y=>"- "+y).join("\n"):x}\n\n`:"";
-  return(`${l.title.toUpperCase()}\nBy the end you can: ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}\n\n`+(vidOf(l)&&online()?`WATCH FIRST\n${stuLink(l.vid)}\n\n`:"")+b("KEY POINTS",l.know)+b("WORDS TO KNOW",(l.words||[]).map(x=>x.w+(x.d?": "+x.d:"")))+b("YOUR JOB",l.task)+b("YOU'RE DONE WHEN",l.done)).trim()}
-const guideText=()=>"FROM ZERO TO A FIRST JOB\n\n"+STEPS.map((s,i)=>`${i+1}. ${s.name.toUpperCase()}\nAfter this they can: ${s.can}\n`+SEQ.filter(l=>l.unit===s.name).map(l=>`- ${l.title}${extra(l)?" (extra)":""}: ${l.goal}`).join("\n")).join("\n\n");
+  return(`${l.title.toUpperCase()}\nBy the end you can: ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}\n\n`+(online()&&SEQ.some(x=>x.id===baseId(l.id))?`${vidOf(l)?"WATCH FIRST, THEN PRACTICE":"PRACTICE QUESTIONS"}\n${stuLink(baseId(l.id))}\n\n`:"")+b("KEY POINTS",l.know)+b("WORDS TO KNOW",(l.words||[]).map(x=>x.w+(x.d?": "+x.d:"")))+b("YOUR JOB",l.task)+b("WHAT I'LL CHECK",l.done)).trim()}
+const makeupText=(s,a)=>`Make-up work for ${first(s.name)}\n\n`+a.map((x,i)=>{const l=x.l;return`${i+1}. ${l.title.toUpperCase()}\nBy the end you can: ${low(l.goal)}\n`+(online()&&SEQ.some(y=>y.id===x.id)?`${vidOf(l)?"Watch and practice":"Practice"}: ${stuLink(x.id)}\n`:"")+((l.know||[]).length?`Copy these into your notebook:\n${l.know.map(k=>"- "+k).join("\n")}\n`:"")+(l.exit.q?`Answer this in writing: ${l.exit.q}\n`:"")+"See me to do the hands-on part."}).join("\n\n");
 function pickName(){
   const c=cls(),d=day(c.id),here=studs(c.id).filter(s=>!d.absent.includes(s.id));if(!here.length){V.pick="Nobody's here";return}
   let done=d.picked||[],pool=here.filter(s=>!done.includes(s.id));if(!pool.length){done=[];pool=here}
@@ -847,10 +918,10 @@ The class is ${c?mins(c):90} minutes long. Rules for the lesson:
 - Plain words, short sentences. Write the task directly to the students.
 - Get the electrical facts right. Do not cite code section numbers.
 
-Reply with only a JSON object with these keys: title, goal (completes "By the end, students can..."), bring (array), bellq, bella, story (one or two sentences reminding the teacher which part of the job to tell), safety (what to say), demo (array of 4 to 6 steps), task, watch (array of 3 common mistakes), done (array of 3 things to see before signing off), exitq, exita, words (array of 3 strings, each "term: plain meaning"), know (array of 4 short facts for students to copy into a notebook), help (one way to help a student who is stuck), early (a job for whoever finishes first), up (a harder version for juniors, seniors or returning students), need (number: minutes of hands-on time for the student job).`;
+Reply with only a JSON object with these keys: title, goal (completes "By the end, students can..."), bring (array), bellq, bella, story (one or two sentences reminding the teacher which part of the job to tell), safety (what to say), demo (array of 4 to 6 steps), task, watch (array of 3 common mistakes), done (array of 3 things to see before signing off), exitq, exita, quiz (array of 3 strings, each "question | right answer | wrong answer | wrong answer"), words (array of 3 strings, each "term: plain meaning"), know (array of 4 short facts for students to copy into a notebook), help (one way to help a student who is stuck), early (a job for whoever finishes first), up (a harder version for juniors, seniors or returning students), need (number: minutes of hands-on time for the student job).`;
   try{
     const r=await S.sample.json(p);if(!D||D.kind!=="lesson")return;
-    for(const k of["title","goal","bring","bellq","bella","story","safety","demo","task","watch","done","exitq","exita","words","know","help","early","up","need"]){const e=$("#f-"+k);if(e&&r&&r[k]!=null)e.value=Array.isArray(r[k])?r[k].join("\n"):String(r[k])}
+    for(const k of["title","goal","bring","bellq","bella","story","safety","demo","task","watch","done","exitq","exita","words","know","help","early","up","need","quiz"]){const e=$("#f-"+k);if(e&&r&&r[k]!=null)e.value=Array.isArray(r[k])?r[k].join("\n"):String(r[k])}
     m.textContent="Done. Read every line before you teach it, especially the electrical facts.";
   }catch(e){const n=$("#draft-msg");if(n)n.textContent=e&&e.code==="rate_limited"?"Claude is busy or you've hit your limit. Try again in a few minutes.":"Couldn't write it this time. You can fill in the boxes yourself, or try again."}
 }
@@ -866,23 +937,30 @@ const A={
   size(d){V.crewSize=+d.n;saveView();if(day(cls().id).crews)A.crews()},
   crews(){const c=cls(),x=day(c.id),a=studs(c.id).filter(s=>!x.absent.includes(s.id)).map(s=>s.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
     const g=[];while(a.length)g.push(a.splice(0,V.crewSize));if(g.length>1&&g[g.length-1].length===1)g[g.length-2].push(...g.pop());setDay(c.id,{crews:g})},
-  q(){let n;do n=Math.floor(Math.random()*QUICK.length);while(n===V.q);V.q=n;V.qa=false},qa(){V.qa=true},
+  quiz(d){unlock();quizStart(mix(askAll(lesson(d.id))));return 0},review(){unlock();const go=()=>quizStart(reviewList(5),{again:go});go();return 0},game(d){openDlg("game",{id:d.id||""});return 0},
+  qnext(){quizNext();return 0},qstop(){quizStop();return 0},qagain(){const f=G&&G.again;if(f){const o=G.over;f();G.over=o}return 0},point(d){if(G){G.score[+d.i]=Math.max(0,G.score[+d.i]+ +d.n);drawBoard()}return 0},
+  paper(d){const from=V.paper,y=scrollY;if(dlg.open)dlg.close();go({paper:{k:d.p,id:d.id||"",from,back:y}});top0()},
+  unpaper(){const p=V.paper;go({paper:p&&p.from||null});render();scrollTo(0,p&&p.back||0);return 0},
+  pset(d){V.paper={...V.paper,[d.n]:+d.v};hash()},pkey(){V.paper={...V.paper,key:!V.paper.key};hash()},print(){window.print();return 0},async saveprint(){await savePrint();return 0},
+  async pcopy(){toast(await copyPaper()?"Copied. Paste it into a document.":"Couldn't copy it");return 0},
+  signoff(d){V.skill=d.id;V.grid=false;go({tab:"sign-offs",les:"",stu:"",paper:null});top0()},
+  caught(d){const s=get(d.id);put(s.id,{...s,made:{...s.made,[d.l]:today()}});toast("Marked as caught up",()=>put(s.id,s))},
+  async makeup(d){const s=get(d.id);toast(await copy(makeupText(s,owing(s.cls).get(s.id)||[]))?"Copied. Send it the way your school allows.":"Couldn't copy it");return 0},
+  qr(d){openDlg("qr",{id:d.id||""});return 0},
   start(d){unlock();const c=cls(),now=Date.now(),w=new Date(),m=w.getHours()*60+w.getMinutes(),t=mins(c),T=todayInfo(c.id),n=T.l.id===d.id?T.n:1;
     let endAt=now+t*6e4;if(m>=hm(c.start)-10&&m<=hm(c.end)-15){const e=new Date();e.setHours(Math.floor(hm(c.end)/60),hm(c.end)%60,0,0);endAt=+e}
     R={cls:c.id,date:today(),lesson:d.id,ph:plan(t,n),n,of:T.of,i:0,endAt};R.phEnd=phaseEnd(R,0,now);saveRun();setDay(c.id,{lesson:d.id})},
   next(){unlock();if(!R)return;boardVid=false;if(R.i>=R.ph.length-1){const c=R.cls,l=R.lesson;R=null;saveRun();setDay(c,{done:true,at:Date.now()});closeBoard();render();if(cls().id===c)openDlg("reflect",{id:l});return 0}R.i++;R.phEnd=phaseEnd(R,R.i,Date.now());saveRun()},
   more(){if(R){R.phEnd=Math.max(R.phEnd,Date.now())+12e4;saveRun()}},
   stop(){const o=R;R=null;saveRun();toast("Timer stopped",()=>{R=o;saveRun()})},
-  board(){boardOn=true;try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch{}},closeboard(){closeBoard();return 0},
-  openles(d){if(dlg.open)dlg.close();V.tab="lessons";V.les=d.id;const l=lesson(d.id);if(l)V.open["u"+l.unit]=true;hash();top0()},
-  back(){const k=V.les;V.les="";V.stu="";render();const e=k&&document.querySelector(`[data-k="l${CSS.escape(k)}"]`);if(e&&e.offsetParent){e.scrollIntoView({block:"center"});e.focus({preventScroll:true})}else top0();return 0},
-  fold(d,el){V.open[d.id]=!el.parentNode.open;return 0},videos(){V.les="videos";top0()},boardvid(){boardVid=!boardVid;drawBoard();const v=boardVid&&document.querySelector("#board video");if(v)v.play().catch(()=>{});return 0},
+  board(){boardOn=true;goFull()},closeboard(){closeBoard();return 0},
+  openles(d){if(dlg.open)dlg.close();go({tab:"lessons",les:d.id,paper:null});const l=lesson(d.id);if(l)V.open["u"+l.unit]=true;top0()},
+  back(){const k=V.les;go({les:"",stu:""});render();const e=k&&document.querySelector(`[data-k="l${CSS.escape(k)}"]`);if(e&&e.offsetParent){e.scrollIntoView({block:"center"});e.focus({preventScroll:true})}else top0();return 0},
+  fold(d,el){V.open[d.id]=!el.parentNode.open;return 0},videos(){go({les:"videos"});top0()},boardvid(){boardVid=!boardVid;drawBoard();const v=boardVid&&document.querySelector("#board video");if(v)v.play().catch(()=>{});return 0},
   async copystu(d){toast(await copy(studentText(lesson(d.id)))?"Copied. Paste it wherever your class gets assignments.":"Couldn't copy it");return 0},
-  async copylink(d){toast(await copy(stuLink(d.id))?"Link copied":"Couldn't copy it");return 0},
-  async copyguide(){toast(await copy(guideText())?"Lesson list copied":"Couldn't copy it");return 0},
-  teach(d){if(!S.ready)return 0;setLesson(cls().id,d.id);V.tab="today";V.les="";hash();top0();toast("Set for "+cls().name)},
+  teach(d){if(!S.ready)return 0;setLesson(cls().id,d.id);go({tab:"today",les:""});top0();toast("Set for "+cls().name)},
   async copyles(d){toast(await copy(lessonText(lesson(d.id)))?"Lesson copied":"Couldn't copy it");return 0},
-  grid(d){V.grid=!!d.v;saveView()},openstu(d){V.stu=d.id;top0()},
+  grid(d){V.grid=!!d.v;saveView()},openstu(d){go({tab:"students",stu:d.id,les:""});top0()},
   cycle(d){const s=get(d.id),v=stateOf(s,d.sk);if(v==="x"){openDlg("safety",{id:d.id});return 0}
     const safe=SAFETY.some(k=>k.id===d.sk),n=safe?(v==="2"?0:2):(+v+1)%3,sk={...s.skills};if(n)sk[d.sk]={s:n,d:today()};else delete sk[d.sk];
     put(s.id,{...s,skills:sk});toast(first(s.name)+": "+["not yet","practicing","signed off"][n],()=>put(s.id,s))},
@@ -891,7 +969,7 @@ const A={
   delcls(d,el){const n=real("stu").filter(s=>s.cls===d.id).length;if(!twice(el,`Tap again to delete the class and ${plural(n,"student")}`))return 0;
     wipe(d.id);V.cls="";V.stu="";R=null;saveRun();dlg.close();toast("Class deleted")},
   unarchive(d){const c=real("class").find(x=>x.id===d.id);put(c.id,{t:"class",name:c.name+(c.year?" ("+c.year+")":""),start:c.start,end:c.end},true);V.cls=c.id;V.stu="";saveView();dlg.close();toast("Class is back")},
-  goyear(){V.tab="year";hash();top0()},
+  goyear(){go({tab:"year"});top0()},
   mid(d){setYr(cls().id,{mid:!!d.v})},pace(d){setYr(cls().id,{pace:+d.v})},
   dates(){openDlg("dates");return 0},addoff(){openDlg("addoff");return 0},addpast(){openDlg("addpast");return 0},additem(){openDlg("additem");return 0},item(d){openDlg("item",{id:d.id});return 0},
   newyear(){if(isEx()){toast("Set up your own class first");return 0}openDlg("newyear");return 0},catchup(d){openDlg("catchup",{sk:d.sk||""});return 0},
@@ -903,8 +981,7 @@ const A={
   spread(){const c=cls().id,y=yr(c),ids=planItems(c).map(x=>x.id),r=ids.filter(i=>READY.includes(i)),last=ids.filter(i=>i==="n-mock"||i==="l-final"),o=[];
     ids.filter(i=>!r.includes(i)&&!last.includes(i)).forEach((id,i)=>{o.push(id);if(i>2&&i%2&&r.length)o.push(r.shift())});setYr(c,{order:[...o,...r,...last]});toast("Spread through the plan",()=>setYr(c,{order:y.order}))},
   resetplan(){const c=cls().id,y=yr(c);setYr(c,{order:null,skip:[],days:{}});toast("Plan is back to the app's order",()=>setYr(c,{order:y.order,skip:y.skip,days:y.days}))},
-  async copyplan(){const c=cls(),y=yr(c.id),left=classDays(c.id),t=`${c.name}: plan for the rest of the year\n${y.end?left.length+" class days left, last day "+fmt(y.end)+"\n":""}\n`+planRows(c.id,left).map(x=>`${x.a?span(x.a,x.b):"No room"}: ${x.title}${x.review?" (review)":""}, ${plural(x.n,"day")}`).join("\n");toast(await copy(t)?"Plan copied":"Couldn't copy it");return 0},
-  delles(d,el){if(!twice(el,"Tap again to delete"))return 0;del(d.id);V.les="";dlg.close();toast("Lesson deleted")},
+  delles(d,el){if(!twice(el,"Tap again to delete"))return 0;const b=baseId(d.id);if(b!==d.id)all("day").filter(x=>x.lesson===d.id).forEach(x=>put(x.id,{...x,lesson:b}));del(d.id);V.les="";dlg.close();toast("Lesson deleted")},
   async backup(){
     const o={app:"rough-in",v:1,saved:new Date().toISOString(),docs:Object.fromEntries(S.docs)},t=JSON.stringify(o,null,1),name="rough-in-backup-"+today()+".json";
     if(!S.docs.size){toast("Nothing to back up yet");return 0}
@@ -916,11 +993,15 @@ const A={
 document.addEventListener("click",async e=>{const el=e.target.closest("[data-a]");if(!el)return;const f=A[el.dataset.a];if(!f)return;const r=f(el.dataset,el);if(r instanceof Promise)await r;else if(r!==0)render()});
 document.addEventListener("change",async e=>{const el=e.target,c=el.dataset?el.dataset.c:"";
   if(c==="skill"){V.skill=el.value;render()}
+  if(c==="got"){const k=cls().id,g=day(k).got||[],x=el.dataset.v;setDay(k,{got:el.checked?[...g,x]:g.filter(y=>y!==x)});const id=el.id;render();const e=document.getElementById(id);if(e)e.focus({preventScroll:true})}
   if(c==="upto"){const k=cls().id,y=yr(k),i=SEQ.findIndex(l=>l.id===el.value),st={...y.st},at=Date.now();SEQ.forEach((l,j)=>{const x=state(k,l.id);if(j<i&&x==="no")st[l.id]={s:"done",at};if(j>=i&&x==="done")st[l.id]={s:"no",at}});setYr(k,{st});toast(i?plural(i,"lesson")+" marked as taught":"Starting from the first lesson",()=>setYr(k,{st:y.st}));render()}
   if(c==="restore"&&el.files[0]){try{const o=JSON.parse(await el.files[0].text());if(o.app!=="rough-in"||!o.docs)throw 0;const a=Object.entries(o.docs).filter(([k,d])=>/^[\w-]+$/.test(k)&&d&&typeof d.t==="string");a.forEach(([k,d])=>put(k,d,true));dlg.close();toast(plural(a.length,"item")+" restored");render()}catch{const p=$("#dlg-err");p.textContent="That isn't a Rough-In backup file.";p.hidden=false}}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&boardOn&&!dlg.open)closeBoard()});
-function route(){const t=location.hash.slice(1);if(TABS.includes(t)&&t!==V.tab){V.tab=t;V.les="";V.stu=""}render()}
-document.querySelector("nav.tabs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();V.tab=a.getAttribute("href").slice(1);V.les="";V.stu="";try{history.pushState(null,"","#"+V.tab)}catch{}render();top0()});
+document.addEventListener("input",e=>{if(e.target.id==="find"){V.find=e.target.value;$("#steps").innerHTML=vLessons(true)}});
+document.addEventListener("keydown",e=>{if(!boardOn||dlg.open)return;if(e.key==="Escape"){G?quizStop():closeBoard()}
+  else if(G&&["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();quizNext()}else if(G&&["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();quizBack()}}); // the keys a slide clicker sends
+function route(){const t=location.hash.slice(1);if(TABS.includes(t)&&t!==V.tab){V.tab=t;V.les="";V.stu="";V.paper=null}render()}
+addEventListener("popstate",e=>{const s=e.state;if(!s||!s.tab)return;if(dlg.open)dlg.close();if(boardOn)closeBoard();Object.assign(V,{tab:s.tab,les:s.les||"",stu:s.stu||"",paper:s.paper||null});render();scrollTo(0,s.y||0)});
+document.querySelector("nav.tabs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();V.find="";go({tab:a.getAttribute("href").slice(1),les:"",stu:"",paper:null});render();top0()});
 addEventListener("hashchange",route);
 
 /* ================= START ================= */
@@ -936,7 +1017,7 @@ function start(d){
   let n=0;const w=setInterval(()=>{if(window.claude&&typeof window.claude.use==="function"){clearInterval(w);bootCloud()}else if(++n>30){clearInterval(w);bootLocal()}},100);
 }
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({v:{tab:V.tab,cls:V.cls,stu:V.stu,les:V.les,skill:V.skill,grid:V.grid},dlg:D?{kind:D.kind,args:D.args,vals:formVals()}:null}));
+if(hot&&hot.snapshot)hot.snapshot(()=>({v:{tab:V.tab,cls:V.cls,stu:V.stu,les:V.les,skill:V.skill,grid:V.grid,paper:V.paper},dlg:D?{kind:D.kind,args:D.args,vals:formVals()}:null}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 </script>
 </body>

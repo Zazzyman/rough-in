@@ -2,7 +2,7 @@
 
   python make-videos/build.py WORK_FOLDER                  every video, into the videos folder
   python make-videos/build.py WORK_FOLDER --sheet 2 IDS    one picture per video showing each line, to check by eye
-  add --voice to record the narration again after changing script.json
+  add --voice to record the narration again after changing script.json (only for the IDS you name, if you name any)
 
 Needs Windows (for its built-in voice), Python, ffmpeg and Chrome. Apart from loading two fonts, nothing leaves this computer."""
 import argparse, functools, http.server, json, os, shutil, subprocess, threading
@@ -16,7 +16,7 @@ ap.add_argument('work'); ap.add_argument('ids', nargs='*'); ap.add_argument('--s
 ap.add_argument('--voice', action='store_true'); ap.add_argument('--tabs', type=int, default=4)
 a = ap.parse_args()
 work = Path(a.work).resolve(); work.mkdir(parents=True, exist_ok=True); OUT.mkdir(exist_ok=True)
-if a.voice or not (work / 'times.json').exists(): voice.main(work)
+if a.voice or not (work / 'times.json').exists(): voice.main(work, a.ids)
 script = json.loads((HERE / 'script.json').read_text(encoding='utf-8'))
 times = json.loads((work / 'times.json').read_text())
 ids = a.ids or list(script)
