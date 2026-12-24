@@ -6,6 +6,11 @@ const CHECKS={
 ["You hear the stop signal. What do you do?","Freeze right where you are","Finish the cut you're on","Run for the door","Everyone stops so the teacher can see the problem and fix it."],
 ["Your partner is being shocked. What comes first?","Cut the power","Pull them away with your hands","Go find the first aid kit","If you touch them, you can become part of the path."],
 ["Which of these is PPE?","Safety glasses","A fire extinguisher","A first aid kit","PPE is the gear you wear."]],
+"n-ppe":[
+["What does Z87 on safety glasses mean?","They passed an impact test","They block the sun","They're scratch proof","Look for it on the frame or the lens."],
+["Which hard hat gives no protection from shock?","Class C","Class E","Class G","Class E is tested at 20,000 volts and Class G at 2,200."],
+["What do leather work gloves protect you from?","Cuts and splinters","A shock at 120 volts","A shock at any voltage","Only rubber gloves rated for the voltage protect you from a shock."],
+["Why do rings and watches come off?","Metal carries current and can catch on things","They might get scratched","They throw off the meter","A ring across two live parts can burn a finger in an instant."]],
 "n-shock":[
 ["When does electricity flow through you?","When you connect two places with different voltage","Any time you're near a wire","Only when you're wet","Current needs a path in and a path out."],
 ["About how much current can lock your muscles so you can't let go?","10 milliamps","10 amps","100 amps","That's one hundredth of an amp, far less than any breaker lets through."],
@@ -21,6 +26,11 @@ const CHECKS={
 ["You're working near electricity. Which ladder do you use?","Fiberglass","Aluminum","Either one","Aluminum carries current."],
 ["How far past the roof edge should a ladder stick up?","3 feet","1 foot","Level with the edge","It gives you something to hold as you step off."],
 ["You can't quite reach. What do you do?","Climb down and move the ladder","Lean out a little more","Stand on the top step","Keep your belt buckle between the rails."]],
+"n-lift":[
+["What do you do before you lift a box?","Tip a corner to feel the weight","Lift it fast to get it over with","Hold your breath","If the corner feels heavy, get help or a cart."],
+["How do you turn while you're holding something heavy?","Move your feet","Twist at the waist","Lean back","Twisting under a load is how backs get hurt."],
+["Where does the load belong while you carry it?","Close to your body","At arm's length","Up on one shoulder","The farther out it is, the harder it pulls on your back."],
+["What's the most the federal guide says one person should lift, in perfect conditions?","51 pounds","100 pounds","150 pounds","Most real lifts aren't perfect, so the safe number is usually lower."]],
 "n-emerg":[
 ["What do you never use on an electrical fire?","Water","A Class C extinguisher","The disconnect","Water carries current and can shock you."],
 ["Where do you aim an extinguisher?","At the base of the fire","At the top of the flames","At the smoke","Pull, aim, squeeze, sweep. The base is what's burning."],
@@ -36,6 +46,11 @@ const CHECKS={
 ["What mark is 1/16 past 3/4?","13/16","11/16","7/8","3/4 is 12/16. One more is 13/16."],
 ["How far apart are most wall studs, center to center?","16 inches","12 inches","20 inches","Most tapes mark every 16 inches for you."],
 ["The hook on your tape slides a little. Why?","It's made that way","It's worn out","It needs to be bent back","It moves by its own thickness, so inside and outside measurements both come out right."]],
+"n-level":[
+["What does plumb mean?","Straight up and down","Flat from side to side","Square at the corner","Level is side to side. Plumb is up and down."],
+["How do you check a level?","Turn it end for end on the same spot","Shake it and look again","Hold it up to the ceiling","It should read the same both ways."],
+["Why carry one level line across a wall for a row of boxes?","The floor may slope","It uses less chalk","The code requires a laser","Measuring up from a sloped floor gives you a sloped row."],
+["How do you snap a clean chalk line?","Pull it tight, lift it straight out, let go once","Drag it along the wall","Snap it several times","More than one snap leaves a fat, blurry line."]],
 "n-math":[
 ["What is 3/8 + 1/4?","5/8","4/12","4/8","1/4 is 2/8, and 3/8 + 2/8 is 5/8."],
 ["What is half of 7/8?","7/16","3/4","14/16","To halve a fraction, double the bottom."],
@@ -51,6 +66,11 @@ const CHECKS={
 ["Why no gloves near a spinning bit?","The bit can grab the glove and your hand","Gloves make the drill too hot","Gloves slip off","It happens faster than you can let go."],
 ["Which tool is made for driving screws?","An impact driver","A hammer drill","A reciprocating saw","It hammers as it turns, so the bit stays in the screw."],
 ["How do you drill steel?","Slowly, with a drop of oil","As fast as it goes","Fast, with no pressure","Speed burns up the bit."]],
+"n-cords":[
+["Which cord has the thickest wire?","12 gauge","14 gauge","16 gauge","A smaller gauge number means a thicker wire."],
+["A cord's jacket is cut, but the saw still runs. What do you do?","Unplug it, tag it and take it out of use","Wrap it in tape","Use it for light work only","Tape doesn't make a cord safe."],
+["What do you plug in to first on a job site?","A GFCI","Another extension cord","The closest light fixture","It shuts off if current starts leaking through a person."],
+["Which one is allowed for an extension cord?","Laid flat and protected in a doorway","Stapled along a stud","Run through a hole in the wall","A cord is temporary. It can't take the place of permanent wiring."]],
 "n-anchor":[
 ["What's the best thing to screw into?","A stud","Drywall","A ceiling tile","Hit the framing whenever you can."],
 ["What does a toggle bolt do?","Opens behind the drywall and spreads the load","Cuts its own threads in concrete","Holds two studs together","It's for hollow walls."],
@@ -86,11 +106,26 @@ const CHECKS={
 ["One hot leg to the other is how many volts?","240","120","480","Dryers, ranges and water heaters use both legs."],
 ["You test between two hots and read zero. Are they dead?","Not for sure. Test each one to neutral and ground","Yes, zero means dead","Yes, if the label says so","They could both be on the same leg."],
 ["What kind of power does a battery give?","DC","AC","Both","DC goes one way. AC goes back and forth."]],
+"n-magnet":[
+["What happens when current flows through a coil of wire?","It becomes a magnet","It makes its own power","It turns into a battery","Stop the current and the magnetism stops too."],
+["How do you make a nail magnet stronger?","Add more turns of wire","Use fewer turns","Use a longer nail with no wire","More turns or more current makes a stronger magnet."],
+["The output side of a transformer has half as many turns as the input. What happens to the voltage?","It's cut in half","It doubles","It stays the same","Volts follow the turns."],
+["Which kind of power does a transformer need?","AC","DC from a battery","Either one","The magnetism has to keep changing for the second coil to pick it up."]],
 "n-wire":[
 ["What's the biggest breaker for 14 gauge copper in a house?","15 amps","20 amps","30 amps","14 goes with 15, 12 with 20, 10 with 30."],
 ["Which wire is the thickest?","10 gauge","12 gauge","14 gauge","The smaller the number, the bigger the wire."],
 ["What is a white wire usually?","The neutral","The ground","The switched hot","Usually. In a switch loop it can be hot."],
 ["What proves a wire is dead?","A meter you just checked","Its color","The label on the panel","Color is a clue. The meter is the proof."]],
+"n-drop":[
+["What causes voltage drop?","The resistance of the wire","A breaker that's too small","Too many wire nuts","Every foot of wire uses up a little voltage."],
+["Why is there a 2 in the formula?","Current goes out and back","There are two breakers","The voltage is doubled","A 100 foot run has 200 feet of wire in the path."],
+["How do you fix a run that loses too much voltage?","Use bigger wire","Use a bigger breaker","Use a longer cord","A bigger breaker would leave the wire without protection."],
+["What does the code book suggest for a branch circuit?","About 3 percent or less","About 10 percent or less","No drop at all","It's a suggestion in a note, but it's a good target."]],
+"n-spacing":[
+["Along a bedroom wall, how far can any spot be from a receptacle?","6 feet","10 feet","12 feet","That makes them 12 feet apart at the most."],
+["What's the smallest wall space that needs a receptacle?","2 feet wide","4 feet wide","6 feet wide","Anything 2 feet or wider counts."],
+["How far apart can receptacles be along a kitchen counter?","4 feet","6 feet","12 feet","No spot along the counter can be more than 2 feet away."],
+["How close to the bathroom sink does a receptacle have to be?","Within 3 feet","Within 6 feet","Within 10 feet","It also needs GFCI protection."]],
 "l-boxes":[
 ["How far can any spot along a wall be from a receptacle?","6 feet","12 feet","3 feet","So two receptacles can be up to 12 feet apart."],
 ["The wall gets 1/2 inch drywall. How far does the box stick out past the stud?","1/2 inch","It's even with the stud","1 inch","Then the front sits flush with the finished wall."],
@@ -116,6 +151,16 @@ const CHECKS={
 ["Why do you ground a metal box?","So the breaker trips if a hot wire touches it","To hold it to the wall","So the lights are brighter","Without a ground, the box could sit there live."],
 ["How close to the box is the first support for MC cable?","Within 12 inches","Within 3 feet","Within 6 feet","After that, at least every 6 feet."],
 ["You find a nick in the insulation after the cut. What do you do?","Cut it off and start again","Wrap it in tape","Push it to the back of the box","A nick at the armor edge is where faults start."]],
+"n-inspect":[
+["When does the rough inspection happen?","Before the walls are closed","After the paint","After the customer moves in","Once the drywall is up, nobody can see the work."],
+["In New Jersey, how early do you ask for an inspection?","At least 24 hours ahead","The same morning","A month ahead","Ask in writing. The inspector has three business days to come."],
+["How much cable jacket should show inside a plastic box?","At least 1/4 inch","None","About 3 inches","It protects the wires where they pass through the box."],
+["Something fails. What do you do first?","Ask which rule it is and write it down","Argue that it's fine","Cover it up","Then fix it and ask for another inspection."]],
+"n-oldwork":[
+["What do you trace on the drywall?","The box, not its ears","The cover plate","The stud","If you trace the ears, the hole is too big and the box falls in."],
+["What do you do before you cut a big hole?","Cut a small one and look inside","Turn on the power","Take out a stud","There could be wires or pipes behind the wall."],
+["Why must an old-work box clamp the cable?","You can't staple inside a closed wall","It keeps out dust","It holds the cover on","The clamp is the only thing holding the cable."],
+["When does the cable go into the box?","Before the box goes in the wall","After the box is tight","After the cover is on","You can't reach the clamp once the box is mounted."]],
 "l-recep":[
 ["Which wire goes on the brass screw?","The hot","The neutral","The ground","Black to brass, white to silver, bare to green."],
 ["Which way does the wire wrap around the screw?","Clockwise","Counterclockwise","Either way","Then tightening the screw pulls the wire in."],
@@ -136,6 +181,16 @@ const CHECKS={
 ["One light, four switches. What do you need?","Two three-ways and two four-ways","Four three-ways","Four four-ways","Three-ways at the ends, four-ways for everything between."],
 ["Besides the ground, what lands on a four-way?","Only travelers","The feed and the light","The neutral and the feed","Two travelers in, two travelers out."],
 ["What does a four-way do when you flip it?","Passes the travelers straight through or crosses them","Turns the neutral off","Cuts the voltage in half","Either way, both travelers stay connected."]],
+"n-half":[
+["Which tab do you break to switch half a receptacle?","The one on the brass side","The one on the silver side","Both of them","The brass side is hot. The halves still share a neutral."],
+["You forgot to break the tab. What happens?","Both halves stay on all the time","Neither half works","The breaker trips right away","The tab joins the switched half to the half that's always hot."],
+["In a 14-3 cable from the switch, which wire is usually the switched one?","Red","White","Bare","Black stays hot, white is neutral and red goes through the switch."],
+["Which room still needs a real switched light?","The bathroom","The bedroom","The living room","A switched receptacle can't take the place of a light in a kitchen, bathroom or laundry."]],
+"n-dimmer":[
+["LED lamps flicker on a new dimmer. What's the likely cause?","The lamps and the dimmer don't match","The breaker is too small","The wire is too thick","Both have to be made for LED dimming."],
+["What do most smart switches need that an old switch didn't?","A neutral","A second ground","A bigger breaker","The switch needs a little power for itself, all the time."],
+["Can a regular dimmer control a receptacle?","No","Yes, if it's 20 amps","Yes, for a lamp","Someone could plug in a tool or a heater."],
+["Six 12 watt LED lights are on one dimmer. How many watts is that?","72","18","120","6 × 12 = 72. Check it against the LED rating."]],
 "l-gfci":[
 ["How much leaking current trips a GFCI?","About 5 thousandths of an amp","About 5 amps","15 amps","It trips long before a breaker would."],
 ["Which side do the wires from the panel go on?","LINE","LOAD","Either side","LINE is the feed."],
@@ -146,6 +201,11 @@ const CHECKS={
 ["On a lampholder, which wire goes to the metal screw shell?","The neutral","The hot","The ground","Then nobody touches a hot shell when they change a bulb."],
 ["What does a ceiling fan need?","A box rated for a fan","Any ceiling box","Two toggle bolts","A fan is heavy, and it moves."],
 ["Which wire do you connect first?","The ground","The hot","The neutral","Ground, neutral, hot."]],
+"n-fan":[
+["What must the ceiling box say?","That it's made for fans","That it's waterproof","That it's fire rated for two hours","A light box can shake loose under a fan."],
+["Why is a fan harder on a box than a light of the same weight?","It moves and shakes","It uses more voltage","It gets hotter","It pulls and twists for years."],
+["Which wire do you connect first?","The ground","The hot","The blue one","Ground, then neutral, then the hots."],
+["The fan wobbles. What do you check first?","The blade screws","The breaker","The paint","Loose or uneven blades cause most wobbles."]],
 "n-240":[
 ["On a dryer receptacle, what does hot to hot read?","240 volts","120 volts","0 volts","Each hot to neutral reads 120."],
 ["What breaker does a 30 amp dryer need?","A 30 amp two-pole","A 30 amp single-pole","A 20 amp two-pole","It opens both hots at once. New dryer circuits need GFCI protection too."],
@@ -190,6 +250,21 @@ const CHECKS={
 ["The math says 3.1 circuits. How many do you run?","4","3","2","Always round up."],
 ["Where does a 240 volt load count?","On both legs","On leg A only","On neither leg","It uses both hots."],
 ["Why balance the two legs?","So neither one is overloaded","So the lights match","So the meter runs slower","Keep the two totals close."]],
+"n-ev":[
+["A charger pulls 40 amps. What breaker does it need?","50 amps","40 amps","30 amps","It runs for hours, so multiply by 1.25."],
+["What else can be on the charger's circuit?","Nothing","The garage lights","The door opener","It gets a circuit of its own."],
+["What does a plug-in charger's receptacle need?","GFCI protection","A dimmer","A pull chain","The code requires it for car charging receptacles."],
+["What makes a load continuous?","It stays on for three hours or more","It's over 20 amps","It uses 240 volts","The breaker and wire heat up over time, so they need extra room."]],
+"n-backup":[
+["What is backfeed?","Power going from a house out to the lines","A generator running out of gas","A breaker that won't reset","It can kill someone working on the lines."],
+["What does an interlock do?","Lets only one source be on at a time","Makes the generator quieter","Adds more circuits","The main and the generator breaker can never both be on."],
+["What's the first step when you switch to the generator?","Turn the main breaker off","Turn every load on","Plug in the dryer","Then turn on the generator breaker, and add one load at a time."],
+["Where does a portable generator run?","Outside, at least 20 feet from the house","In the garage with the door open","On the porch","Carbon monoxide has no smell, and it kills."]],
+"n-solar":[
+["When does a solar panel make voltage?","Whenever light hits it","Only when the inverter is on","Only at noon","You can't switch the sun off."],
+["What does the inverter do?","Turns DC into AC","Stores power for the night","Raises the roof voltage","Panels make DC. Houses use AC."],
+["Two panels are wired in series. What happens to the volts?","They add up","They stay the same","They cancel out","It works just like batteries in a flashlight."],
+["What is rapid shutdown for?","Lowering the roof voltage quickly for firefighters","Charging faster","Cleaning the panels","It brings the wires down to a safer voltage within 30 seconds."]],
 "l-stub":[
 ["You need a 12 inch stub and your bender takes up 5. Where's the mark?","7 inches from the end","17 inches from the end","12 inches from the end","Height minus take-up."],
 ["What does most of the bending?","Your foot","Your arms","The weight of the pipe","No weight on the foot makes a kink."],
@@ -205,6 +280,11 @@ const CHECKS={
 ["How big is each outside bend?","22-1/2°","45°","30°","Two of them add up to the center bend."],
 ["The obstacle is 2 inches high. How far are the outside marks from the center?","5 inches","2 inches","10 inches","2-1/2 times the height."],
 ["How many of your 360 degrees does this saddle use?","90","45","180","45 + 22-1/2 + 22-1/2."]],
+"n-strut":[
+["How close to a box must EMT be supported?","Within 3 feet","Within 6 feet","Within 10 feet","After that, at least every 10 feet."],
+["What goes on each rod of a trapeze?","A nut and washer above and below the strut","One nut on the bottom","Tape","The top nut keeps the strut from lifting."],
+["What can you hang a trapeze from?","The building, with the right anchor or clamp","A sprinkler pipe","The ceiling grid wires","Other systems aren't made to hold your pipe."],
+["Why thread a nut on before cutting the rod?","Backing it off cleans up the threads","It keeps the rod cool","It makes the cut square","Otherwise the nut may not start on the cut end."]],
 "n-cfill":[
 ["You're pulling three or more wires. How full can the pipe be?","40 percent","75 percent","100 percent","The rest is room for heat and for pulling."],
 ["How many 12 gauge THHN wires fit in 1/2 inch EMT?","9","16","4","Ten means going up to 3/4 inch."],
@@ -224,11 +304,21 @@ const CHECKS={
 ["How deep does UF cable usually go?","24 inches","6 inches","3 inches","PVC is 18 and rigid steel is 6."],
 ["Besides the circuit wires, what always goes in plastic pipe?","A ground wire","A second neutral","A pull string","Plastic can't carry fault current."],
 ["How do you join PVC pipe?","Cement both pieces, push and twist","Screw it together","Melt it with a torch","Hold it a few seconds so it doesn't push back out."]],
+"n-flex":[
+["Which flexible pipe goes outside to an air conditioner?","Liquidtight","Bare flexible metal","Either one","Its plastic jacket keeps the water out."],
+["Why use flex at a motor?","It soaks up the shaking","It's stronger than pipe","It makes the motor faster","Hard pipe would work loose."],
+["How close to the box do you strap it?","Within 12 inches","Within 3 feet","Within 6 feet","Then every 4-1/2 feet."],
+["What do you always pull through it?","A ground wire","A spare neutral","A string of lights","Don't count on the metal spiral alone."]],
 "n-three":[
 ["How many hot legs does three-phase power have?","Three","Two","One","A house has two."],
 ["Brown, orange and yellow wires. What should you expect to neutral?","277 volts","120 volts","208 volts","And 480 between hots."],
 ["Which colors usually go with 120/208?","Black, red, blue","Brown, orange, yellow","White, gray, green","Read the label and test anyway."],
 ["You open a box and see brown, orange and yellow. What do you do?","Stop and get your lead","Test it yourself","Start splicing","277 and 480 give no second chances."]],
+"n-grid":[
+["What holds a lay-in light to the ceiling?","Clips or screws fastened to the grid","Its own weight","The tiles next to it","If the grid moves, a loose light can fall."],
+["Can cable lie on the ceiling tiles?","No, it needs its own support","Yes, if it's short","Yes, if it's low voltage","The ceiling only holds itself up."],
+["How long can a whip to a ceiling light be without straps?","6 feet","10 feet","25 feet","Longer than that and it needs support."],
+["How long must an exit sign run on its battery?","90 minutes","10 minutes","24 hours","It gets a short test every month and a full test every year."]],
 "n-motor":[
 ["What is a stop button when nobody is touching it?","Closed","Open","Either one","Pressing it opens the circuit and drops the motor out."],
 ["Where does the holding contact go?","Around the start button","Around the stop button","Across the motor","It keeps the coil on after you let go."],
@@ -259,6 +349,11 @@ const CHECKS={
 ["Why test the middle of a circuit first?","One test rules out half of it","It's the easiest to reach","Faults are always in the middle","Then split what's left in half again."],
 ["You fixed it. What's left?","Prove that it works","Nothing","Replace the breaker too","Test it the same way you found it."],
 ["Why write down every reading?","So you don't guess or test the same thing twice","The code says so","To fill up the sheet","It also lets someone else pick up where you stopped."]],
+"n-trip":[
+["A breaker trips the instant you reset it. What's likely?","A short or a ground fault","Too many lamps","A loose cover","An overload usually takes a while."],
+["What do you do before you reset it?","Unplug everything on the circuit","Put in a bigger breaker","Tape it on","Then you can tell the wiring from what's plugged in."],
+["Hot to neutral reads near zero ohms with everything unplugged. What is it?","A short in the wiring","A good circuit","A dead meter","With nothing connected, it should read open."],
+["What's wrong with putting in a bigger breaker?","The wire could overheat and burn","It costs more","It won't fit","The breaker is there to protect the wire."]],
 "n-open":[
 ["Hot to ground reads 120. Hot to neutral reads almost nothing. What's open?","The neutral","The hot","The ground","The hot is fine. The way back is broken."],
 ["What do brown marks and melted plastic tell you?","A loose connection got hot","The device is new","The voltage was too low","Loose means resistance, and resistance makes heat."],
@@ -269,11 +364,21 @@ const CHECKS={
 ["Three receptacles are dead and the breaker is on. What do you check first?","A tripped GFCI that feeds them","The meter outside","The wire in the walls","It could be around the corner or in another room."],
 ["Which two boxes are the likely spots for the fault?","The last one that works and the first dead one","The two closest to the panel","The two farthest apart","The break is somewhere between them."],
 ["What do you do before you leave?","Test it, clean up and explain what you did","Leave the ticket blank","Turn off the breaker","And check the rest of the circuit."]],
+"n-trace":[
+["Which label is best?","Kitchen, counter left of the sink","Baby's room","Misc.","Say where it is and what it feeds."],
+["What do you write next to a breaker that feeds nothing?","Spare","Nothing","Unknown","Then nobody wonders about it later."],
+["What do you do before you turn a breaker off?","Ask what's on it","Take the panel cover off","Turn on the lights","It could be a freezer, a computer or medical equipment."],
+["The list says a circuit is off. Is it safe to touch?","Not until you test it","Yes","Yes, if the light is out","A label is a clue. A meter is proof."]],
 "l-customer":[
 ["What's the best way to explain a repair?","In plain words","In trade terms","As fast as you can","If they can say it back, you did it right."],
 ["What does a quote need?","Labor, parts and a total","Only the parts","Just a rough guess","Your time is part of the price."],
 ["A customer thinks the price is high. What helps most?","Calmly explain what it covers","Argue with them","Cut it in half","Drive time, testing, parts and insurance all cost something."],
 ["How do you know they understood?","Ask if they have questions","Talk louder","Hand them the code book","Then wait. Give them time to think of one."]],
+"n-comm":[
+["Your lead gives you an order. What do you do first?","Repeat it back","Run and get it","Nod","It takes seconds and saves a trip."],
+["Which message is best?","Breaker 12 won't reset. I'm in the east hall. Can you come look?","It's broken","Call me","Say what, where and what you need."],
+["You didn't understand. What do you say?","Can you show me once more?","Got it","Nothing","Guessing costs more than asking."],
+["When do you report a mistake?","Right away","At the end of the week","Only if someone asks","It's cheap to fix while the wall is open."]],
 "n-osha":[
 ["What is the OSHA 10 card?","Proof of safety training","An electrical license","A job offer","It doesn't let you work alone."],
 ["Which is one of the four biggest killers in construction?","Falls","Sunburn","Loud noise","Falls, struck-by, electrocution and caught-in."],

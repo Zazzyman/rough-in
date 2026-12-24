@@ -1,4 +1,4 @@
-/* The quick check and review game on the projector, and the code students scan. Uses the helpers in index.html. */
+/* The quick check and review game on the projector, and the code students scan. Uses the helpers in app.js and kit.js. */
 let G=null; // the questions on the projector right now
 const asked=new Set(); // so the same question doesn't come back the same day
 function quizStart(list,o={}){
@@ -15,7 +15,7 @@ function drawQuiz(b){
   const body=x?`<p class="qq">${esc(x.q)}</p><ol class="ch">${x.o.map((c,i)=>`<li class="${g.show?(c===x.r?"right":"off"):""}"><i>${i+1}</i><span>${esc(c)}${g.show&&c===x.r?" ✓":""}</span></li>`).join("")}</ol><p class="why" role="status">${g.show?esc(x.why||""):n?`Team ${g.i%n+1}, you're up.`:"Hold up one, two or three fingers."}</p>`
     :`<p class="qq">${n?(win.length>1?"It's a tie between teams "+win.join(" and ")+".":`Team ${win[0]} wins.`):"That's all of them."}</p><p class="why">Which one fooled the most people? Go over it once more.</p>`;
   b.hidden=false;
-  b.innerHTML=`<div class="bh"><h2 style="font-size:clamp(26px,3.4vw,50px)">${x?`Question ${g.i+1} of ${g.list.length}`:"Finished"}</h2>${R?`<div class="bt" style="font-size:clamp(34px,5vw,76px)" data-clock></div>`:""}</div><div class="bb quiz">${body}</div><div class="stack">${teams}<div class="row">${x?`<button class="btn go" data-a="qnext" data-k="qnext">${g.show?(g.i<g.list.length-1?"Next question":"Finish"):"Show the answer"}</button>`:g.again?`<button class="btn go" data-a="qagain" data-k="qnext">Play again</button>`:""}<button class="btn" data-a="pickboard">Pick a name</button><b id="bp" style="font-size:26px">${esc(V.pick)}</b><span style="flex:1"></span><button class="btn" data-a="qstop">Close</button></div></div>`;
+  b.innerHTML=`<div class="bh ask"><h2>${x?`Question ${g.i+1} of ${g.list.length}`:"Finished"}</h2>${R?`<div class="bt" data-clock></div>`:""}</div><div class="bb quiz">${body}</div><div class="stack">${teams}<div class="row">${x?`<button class="btn go" data-a="qnext" data-k="qnext">${g.show?(g.i<g.list.length-1?"Next question":"Finish"):"Show the answer"}</button>`:g.again?`<button class="btn go" data-a="qagain" data-k="qnext">Play again</button>`:""}<button class="btn" data-a="pickboard">Pick a name</button><b id="bp">${esc(V.pick)}</b><span style="flex:1"></span><button class="btn" data-a="qstop">Close</button></div></div>`;
   const f=b.querySelector('[data-k="qnext"]');if(f&&!dlg.open)f.focus({preventScroll:true});tick()}
 function reviewList(n,scope){ // questions from lessons this class has had. Ones marked for review come up more
   const c=S.ready?cls():null,shaky=l=>c&&state(c.id,baseId(l.id))==="shaky";

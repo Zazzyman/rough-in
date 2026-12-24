@@ -1,5 +1,5 @@
 /* Scenes 21 to 28: protection, pipe, prints, troubleshooting and the first day */
-function bubble(x,y,t,o={}){const z=o.size||44;g.font=`700 ${z}px ${DISP}`;const L=t.split("\n"),w=Math.max(...L.map(l=>g.measureText(l).width))+z,h=L.length*z*1.12+z*.7,d=o.tail||-60;poly([[x+d-16,y+h/2-3],[x+d*1.5,y+h/2+38],[x+d+16,y+h/2-3]],C.door,C.ink,4);rr(x-w/2,y-h/2,w,h,18,C.door,C.ink,4);poly([[x+d-13,y+h/2-3],[x+d+13,y+h/2-3]],null,C.door,7,1);tx(t,x,y+1,z)}
+function bubble(x,y,t,o={}){const z=o.size||44;F(z);const L=t.split("\n"),w=Math.max(...L.map(l=>g.measureText(l).width))+z,h=L.length*z*1.12+z*.7,d=o.tail||-60;poly([[x+d-16,y+h/2-3],[x+d*1.5,y+h/2+38],[x+d+16,y+h/2-3]],C.door,C.ink,4);rr(x-w/2,y-h/2,w,h,18,C.door,C.ink,4);poly([[x+d-13,y+h/2-3],[x+d+13,y+h/2-3]],null,C.door,7,1);tx(t,x,y+1,z)}
 function clock(x,y,s,hr,min){at(x,y,s,()=>{circ(0,0,80,C.door,C.ink,7);for(let i=0;i<12;i++){const a=i*Math.PI/6;poly([[Math.cos(a)*64,Math.sin(a)*64],[Math.cos(a)*72,Math.sin(a)*72]],null,C.ink,4,1)}const a=(hr+min/60)*Math.PI/6-Math.PI/2,b=min*Math.PI/30-Math.PI/2;poly([[0,0],[Math.cos(a)*38,Math.sin(a)*38]],null,C.ink,9,1);poly([[0,0],[Math.cos(b)*58,Math.sin(b)*58]],null,C.bad,6,1);circ(0,0,7,C.ink)})}
 
 VID.breaker=()=>{

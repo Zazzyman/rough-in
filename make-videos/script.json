@@ -1,569 +1,87 @@
 {
- "shock": {
-  "title": "What a shock does",
-  "poster": 3,
-  "lines": [
-   "Electricity only flows when it has a complete path.",
-   "Touch one wire and nothing else, like a bird, and there's no path through you.",
-   "Touch a hot wire while your feet are on the ground, and you become the path.",
-   "The worst path goes hand to hand, because it crosses your heart.",
-   "It takes very little. At about 10 milliamps, your muscles can lock so you can't let go.",
-   "Around 100 milliamps can kill you.",
-   "A 15 amp breaker lets through 15,000 milliamps. It protects the wire, not you.",
-   "So turn it off, lock it, and test it before you touch it.",
-   "Never be the path."
-  ]
- },
- "dead": {
-  "title": "Live, dead, live",
-  "poster": 4,
-  "lines": [
-   "The label says kitchen. Is the kitchen dead? You don't know until you test.",
-   "Step one. Tell people the power is going off, and turn off the breaker.",
-   "Step two. Put on your own lock and tag. The key stays in your pocket.",
-   "Step three. Test your meter on something you know is live. It reads 120.",
-   "Now test the circuit. Hot to neutral: zero.",
-   "Hot to ground: zero. Neutral to ground: zero.",
-   "Step four. Test the live source again. Still 120, so your meter still works.",
-   "Live, dead, live. Now it's safe to touch.",
-   "Skip that last test, and a broken meter can fool you."
-  ]
- },
- "ladder": {
-  "title": "Set up a ladder",
-  "poster": 3,
-  "lines": [
-   "Falls are one of the biggest dangers on any job. A safe climb starts with a good setup.",
-   "Check it first. A bent rung, a missing foot or a broken lock means it gets tagged and taken out.",
-   "Set the feet one foot out for every four feet up.",
-   "If it touches the wall 12 feet up, the feet go 3 feet out.",
-   "Stepping off onto a roof? The ladder sticks up 3 feet past the edge.",
-   "Face the ladder. Keep three points touching: two feet and a hand, or two hands and a foot.",
-   "Keep your belt buckle between the rails. Can't reach? Climb down and move the ladder.",
-   "Near electricity, use fiberglass. Aluminum carries current."
-  ]
- },
- "tape": {
-  "title": "Read a tape measure",
-  "poster": 4,
-  "lines": [
-   "A tape looks confusing until you see the pattern. Longer lines are bigger fractions.",
-   "Halfway across the inch is one half.",
-   "Split each half, and you get quarters.",
-   "Split again for eighths.",
-   "And once more for sixteenths. Those are the shortest lines.",
-   "To read a mark, find the closest big line, then count over.",
-   "This mark is one sixteenth past the half. That's 9/16.",
-   "This one is 3 inches, plus three of the eighth lines. That's 3-3/8.",
-   "Studs are usually 16 inches apart, center to center, so many tapes mark every 16."
-  ]
- },
- "volts": {
-  "title": "Volts, amps and ohms",
-  "poster": 3,
-  "lines": [
-   "Think of water in a pipe.",
-   "Voltage is the pressure. It's the push.",
-   "Current is how much flows. We measure it in amps.",
-   "Resistance is whatever slows it down. We measure it in ohms.",
-   "More push means more flow.",
-   "More resistance means less flow.",
-   "Here's the rule. Volts equal amps times ohms.",
-   "So amps equal volts divided by ohms. 12 volts and 6 ohms gives 2 amps.",
-   "Double the ohms, and the amps drop in half."
-  ]
- },
- "circuit": {
-  "title": "Open, closed and short",
-  "poster": 1,
-  "lines": [
-   "Every circuit is a loop. Power leaves the source, goes through the load, and comes back.",
-   "When the loop is complete, it's closed. The light is on.",
-   "Open the switch, and there's a gap. Nothing flows.",
-   "A broken wire or a loose connection does the same thing. That's an open circuit too.",
-   "Now the dangerous one. If the wires touch before the light, current skips the light.",
-   "That's a short. There's almost nothing to slow it down, so the current shoots up.",
-   "The breaker trips and opens the loop. That's its job.",
-   "Light won't come on? Think open. Breaker trips right away? Think short."
-  ]
- },
- "series": {
-  "title": "Series and parallel",
-  "poster": 4,
-  "lines": [
-   "Two lights, one path. This is a series circuit.",
-   "They share the voltage. Each one gets 60 volts, so both are dim.",
-   "Take one out, and the path is broken. Both go dark.",
-   "Now give each light its own path. This is parallel.",
-   "Each one gets the full 120 volts. Both are bright.",
-   "Take one out, and the other stays on.",
-   "Lights and receptacles in a building are wired in parallel.",
-   "Switches and breakers go in series, so they can shut off everything after them."
-  ]
- },
- "meter": {
-  "title": "Use a meter",
-  "poster": 3,
-  "lines": [
-   "Black lead in COM. Red lead in the jack marked V.",
-   "Pick the setting before the leads touch anything.",
-   "V with a wavy line is AC, the power in a building. V with a straight line is DC, like a battery.",
-   "Testing a battery? Set it to DC. A good 9 volt battery reads about 9.",
-   "For ohms or continuity, the power has to be off.",
-   "Continuity: if there's a path, the meter beeps.",
-   "If there's no path, you'll see OL. That means open.",
-   "Never leave the red lead in the amps jack. On a live circuit, that's a short."
-  ]
- },
- "watts": {
-  "title": "Will it trip the breaker?",
-  "poster": 4,
-  "lines": [
-   "Every circuit has a limit. This one is 15 amps.",
-   "To find amps, divide watts by volts.",
-   "A space heater is 1,500 watts. Divide by 120, and that's 12.5 amps.",
-   "A microwave is 1,000 watts. That's about 8.3 amps.",
-   "Put both on one circuit, and you're at 20.8 amps. The breaker trips.",
-   "The breaker isn't bad. It's keeping the wire from overheating.",
-   "The fix is a second circuit, not a bigger breaker.",
-   "For anything that runs three hours or more, stay at 80 percent. That's 12 amps here."
-  ]
- },
- "split": {
-  "title": "Where 120 and 240 come from",
-  "poster": 4,
-  "lines": [
-   "The power company's transformer feeds a house with three wires.",
-   "Two of them are hot. We call them legs.",
-   "The third comes from the middle of the transformer. That's the neutral.",
-   "From either hot to neutral, you get 120 volts. That runs lights and receptacles.",
-   "From one hot to the other, you get 240 volts. That runs dryers, ranges and water heaters.",
-   "A single-pole breaker uses one leg. A two-pole breaker uses both.",
-   "Here's a trap. Two wires on the same leg read zero between them, but both are still hot.",
-   "So test every wire to neutral and to ground."
-  ]
- },
- "wire": {
-  "title": "Wire sizes and colors",
-  "poster": 2,
-  "lines": [
-   "Wire size works backwards. The smaller the number, the thicker the wire.",
-   "14 gauge copper goes on a 15 amp breaker.",
-   "12 gauge goes on 20 amps, and 10 gauge goes on 30.",
-   "Put a thin wire on a big breaker, and the wire can overheat before the breaker trips.",
-   "Now colors. Black and red are usually hot.",
-   "White or gray is usually neutral. Green or bare is ground.",
-   "On commercial jobs, brown, orange and yellow often mean 277 and 480 volts. Stop and get your lead.",
-   "Color is a clue. The meter is the proof."
-  ]
- },
- "boxes": {
-  "title": "Where the boxes go",
-  "poster": 2,
-  "lines": [
-   "Before any wire goes in, you lay out the boxes from the floor plan.",
-   "Along a wall, no spot can be more than 6 feet from a receptacle.",
-   "So the first one goes within 6 feet of the door, and the next no more than 12 feet after that.",
-   "Any wall space 2 feet wide or more needs one too.",
-   "Switches go on the handle side of the door, where you can reach them as you walk in.",
-   "Mark the same height on every stud, and measure every box to the same point.",
-   "The box sticks out past the stud by the thickness of the drywall.",
-   "Then it sits flush with the finished wall."
-  ]
- },
- "nm": {
-  "title": "Run cable through studs",
-  "poster": 5,
-  "lines": [
-   "Read the cable first. 14-2 means 14 gauge, with two insulated wires plus a ground.",
-   "White jackets are usually 14 gauge, yellow is 12, and orange is 10.",
-   "Drill the center of the stud. Stay at least 1-1/4 inches from the edge.",
-   "Closer than that? Add a steel plate, so a drywall screw can't hit the cable.",
-   "Pull it flat, with no kinks.",
-   "Put a staple within 8 inches of a single-gang plastic box, then at least every 4-1/2 feet.",
-   "Snug, never crushed.",
-   "Leave at least 6 inches of free wire in every box."
-  ]
- },
- "makeup": {
-  "title": "Make up a box",
-  "poster": 3,
-  "lines": [
-   "Making up a box means joining the wires so a device goes in easily.",
-   "Strip each wire to the length on the connector's package.",
-   "Grounds first. Join them with one short extra wire. That's a pigtail.",
-   "Then the neutrals. Then the hots.",
-   "Hold the ends even, twist the connector on, and tug every wire.",
-   "If you can see bare copper below the connector, do it again.",
-   "Fold them in order. Grounds to the back, then neutrals, hots last.",
-   "With pigtails, the rest of the circuit keeps working even if this device fails."
-  ]
- },
- "fill": {
-  "title": "Is the box big enough?",
-  "poster": 4,
-  "lines": [
-   "Every box holds only so much. Plastic boxes have the size, in cubic inches, marked inside.",
-   "Count the wires coming in. Each hot and each neutral is one.",
-   "The grounds all together count as one, up to four of them.",
-   "Each device counts as two.",
-   "Here are two 12-2 cables and a receptacle. Four, plus one, plus two is seven.",
-   "12 gauge needs 2.25 cubic inches each. Seven times 2.25 is 15.75.",
-   "So an 18 cubic inch box works. A 14 cubic inch box doesn't.",
-   "For 14 gauge, use 2. And pigtails that stay in the box don't count."
-  ]
- },
- "recep": {
-  "title": "Wire a receptacle",
-  "poster": 4,
-  "lines": [
-   "The power is off, locked and tested. Always start there.",
-   "Look at the screws. Brass is for hot, silver is for neutral, green is for ground.",
-   "Bend a hook in each wire, and put it on clockwise. Tightening the screw pulls it in.",
-   "The bare ground goes to green.",
-   "White goes to silver. Black goes to brass.",
-   "Tighten each one to the torque the maker gives. A loose screw gets hot.",
-   "Fold the wires in and set it straight.",
-   "When your teacher turns it on, it should read 120, 120 and 0."
-  ]
- },
- "switch": {
-  "title": "Switch a light",
-  "poster": 4,
-  "lines": [
-   "A switch opens and closes the hot wire. Let's build the loop.",
-   "Black comes from the panel and goes to the switch.",
-   "From the switch, this red wire goes to the light. It's called the switched hot.",
-   "White goes from the light back to the panel. It doesn't connect to the switch.",
-   "Switch on. The loop is closed, and the light comes on.",
-   "Switch off. The light goes out, and there's no power waiting at the light.",
-   "If you switch the white wire instead, the light still goes out, but it stays hot inside.",
-   "That's how someone gets shocked changing a bulb. Always switch the hot."
-  ]
- },
- "threeway": {
-  "title": "Three-way switches",
-  "poster": 5,
-  "lines": [
-   "To run one light from the top and the bottom of the stairs, you need two three-way switches.",
-   "Each one has a dark screw, called the common, and two lighter screws for the travelers.",
-   "The hot from the panel goes to the common on the first switch.",
-   "Two travelers run between the switches.",
-   "The common on the second switch goes to the light. White goes back to the panel.",
-   "When both switches touch the same traveler, the light is on.",
-   "Flip either one, and the path breaks. Flip the other, and it's back.",
-   "If the light only works sometimes, a traveler and a common are probably swapped."
-  ]
- },
- "gfci": {
-  "title": "How a GFCI saves you",
-  "poster": 2,
-  "lines": [
-   "A GFCI compares two wires. What goes out on the hot should come back on the neutral.",
-   "When they match, everything is fine.",
-   "If some of it leaks away, maybe through a person, they don't match.",
-   "At about 5 thousandths of an amp, it shuts off in a fraction of a second.",
-   "A regular breaker wouldn't even notice.",
-   "On the back, LINE is the feed from the panel. LOAD protects whatever comes after it.",
-   "You'll find them near water and outside: kitchens, baths, garages, basements.",
-   "Press TEST once a month. If it doesn't trip, replace it."
-  ]
- },
- "service": {
-  "title": "From the pole to the panel",
-  "poster": 5,
-  "lines": [
-   "Here's the path power takes to your house.",
-   "A transformer brings high voltage down to 120 and 240.",
-   "The meter counts how much you use.",
-   "The main breaker can shut off the whole panel.",
-   "It feeds two metal bars. Each branch breaker clips onto one or both of them.",
-   "From there, circuits run out to lights and receptacles, and back.",
-   "Turn the main off, and the branch circuits go dead. The wires coming in do not.",
-   "They stay live until the power is shut off ahead of them. Never reach into a panel.",
-   "New houses also have an emergency disconnect outside. What feeds it is still live."
-  ]
- },
- "breaker": {
-  "title": "Why breakers trip",
-  "poster": 2,
-  "lines": [
-   "A breaker is there to protect the wire. Here's what makes one trip.",
-   "An overload is too much plugged in. The breaker heats up and trips after a while.",
-   "A short is a hot wire touching neutral or ground. It trips right away.",
-   "A GFCI protects people. It trips on a tiny leak.",
-   "An AFCI helps prevent fires. It trips when it senses arcing.",
-   "To reset a breaker, push it all the way off, then on.",
-   "Do it once. If it trips again, find out why.",
-   "Never put in a bigger breaker to stop the tripping. The wire could overheat first."
-  ]
- },
- "ground": {
-  "title": "What the ground wire does",
-  "poster": 4,
-  "lines": [
-   "On a normal day, the ground wire does nothing. It's there for the bad day.",
-   "Say a hot wire comes loose and touches the metal case of a washer.",
-   "With no ground, the case is live, and it waits for someone to touch it.",
-   "With a ground wire, current has an easy path back to the panel.",
-   "So much flows that the breaker trips right away. Now the case is dead.",
-   "A ground rod can't do that job. Dirt lets too little current through to trip a breaker.",
-   "The rod is there for lightning and surges.",
-   "Neutral and ground join in one place only: the main service."
-  ]
- },
- "stub": {
-  "title": "Bend a 90",
-  "poster": 6,
-  "lines": [
-   "You need a pipe that turns up exactly 10 inches.",
-   "The bend uses up some length. That's called take-up, and it's marked on the bender.",
-   "For 1/2 inch EMT, it's usually 5 inches. So 10 minus 5 is 5.",
-   "Mark the pipe 5 inches from the end.",
-   "Line up the arrow with your mark. The hook faces the end you measured from.",
-   "Step down hard and pull steadily. Your foot does the work.",
-   "Stop at 90 degrees, and check it with a level.",
-   "Measure it: 10 inches. Then ream the ends, so they can't cut the wire."
-  ]
- },
- "offset": {
-  "title": "Bend an offset",
-  "poster": 5,
-  "lines": [
-   "When something is in the way, an offset moves the pipe over and keeps it going.",
-   "Say you need to move over 4 inches, using two 30 degree bends.",
-   "For 30 degrees, multiply by 2. The marks go 8 inches apart.",
-   "The run gets shorter by 1/4 inch for each inch of offset. Here, that's 1 inch.",
-   "Make the first bend at the first mark.",
-   "Slide to the second mark, turn the pipe over, and bend again.",
-   "Look down the pipe. If the bends don't line up, that's a dogleg.",
-   "And keep it to 360 degrees of bends, or less, between pull points."
-  ]
- },
- "pull": {
-  "title": "Pull wire through pipe",
-  "poster": 3,
-  "lines": [
-   "Before you pull, the pipe is finished, strapped and reamed, and both ends are dead.",
-   "Push the fish tape through from the easier end.",
-   "Hook the wires to the tape, stagger them, and wrap it smooth. A thin head won't catch.",
-   "One person feeds. One person pulls. Keep talking.",
-   "Go slow and steady, and add lubricant as the wire goes in.",
-   "If it stops, don't yank. Back up a little and try again.",
-   "Leave a good tail at both ends.",
-   "Then label every wire, and prove it with a meter."
-  ]
- },
- "print": {
-  "title": "Read a floor plan",
-  "poster": 6,
-  "lines": [
-   "A floor plan is a building seen from above.",
-   "Start with the title block. Right sheet, right date, right scale.",
-   "A circle with two lines is a receptacle.",
-   "An S is a switch. S with a 3 is a three-way switch.",
-   "This circle is a light. Symbols change, so check the legend.",
-   "The curved lines show what's wired together.",
-   "The arrow is the home run, back to the panel. The number is the circuit.",
-   "At 1/4 inch to the foot, 3 inches on paper is 12 feet in real life."
-  ]
- },
- "fault": {
-  "title": "Find the fault",
-  "poster": 5,
-  "lines": [
-   "Four receptacles in a row. The last two are dead. Where's the problem?",
-   "Don't guess. Ask what changed, and look before you test.",
-   "Check the easy things first: a tripped breaker, or a GFCI that needs a reset.",
-   "Then test near the middle. This one is good, so everything before it is good too.",
-   "One test ruled out half the circuit.",
-   "The next one is dead. So the fault is between these two.",
-   "Power off, locked and tested. Now open both boxes.",
-   "There it is: a loose splice. Fix it, tug it, and test again.",
-   "Then write down what you found."
-  ]
- },
- "first": {
-  "title": "Your first day on the job",
-  "poster": 1,
-  "lines": [
-   "Nobody expects you to know everything on day one. They're watching how you work.",
-   "Be there 15 minutes early, boots on, tools ready.",
-   "Put your phone away. Keep a small notebook in your pocket.",
-   "When someone gives you instructions, say them back.",
-   "You'll carry, dig, drill, pull and clean. Do it well, and you'll get more to do.",
-   "Finished? Don't stand around. Clean up, or ask what's next.",
-   "If you haven't been trained on something, say so. Ask: can you show me?",
-   "And if it isn't safe, stop. A good boss will thank you."
-  ]
- },
- "emerg": {
-  "title": "The first minute",
-  "poster": 5,
-  "lines": [
-   "Someone is being shocked. Don't touch them.",
-   "Turn off the power first. If you grab them, the current can go through you too.",
-   "Then call 911, and say exactly where you are.",
-   "Even if they feel fine afterward, they need to get checked.",
-   "On an electrical fire, never use water. Use an extinguisher with a C on the label.",
-   "Pull the pin. Aim low, at the base. Squeeze the handle. Sweep side to side.",
-   "Only fight a small fire, with the exit behind you. If it grows, get out.",
-   "A bad cut? Press hard with a clean cloth. A burn? Cool running water, and no ice.",
-   "Then report it, even if it seems small."
-  ]
- },
- "belt": {
-  "title": "The tools on your belt",
-  "poster": 0,
-  "lines": [
-   "These tools will be on your belt the first day of work. Here's what each one does.",
-   "Lineman's pliers twist wires together, cut them, and pull them.",
-   "Diagonal cutters cut close and get into tight spots.",
-   "Strippers take off insulation. Match the hole to the wire size, and check for nicks.",
-   "The screwdriver tip has to fill the slot. The wrong one slips and ruins the screw.",
-   "Pump pliers grip locknuts and connectors. Nut drivers turn hex screws.",
-   "On a level, the bubble goes in the middle.",
-   "With a knife, always cut away from yourself.",
-   "Rubber grips don't protect you from shock. Only tools marked 1000 V are made for that."
-  ]
- },
- "math": {
-  "title": "Shop math",
-  "poster": 7,
-  "lines": [
-   "Four kinds of math come up all the time on a job.",
-   "Adding fractions? Make the bottoms match first. One quarter is the same as two eighths.",
-   "Now add the tops. Three eighths plus two eighths is five eighths.",
-   "To cut a fraction in half, double the bottom. Half of 5/8 is 5/16.",
-   "Feet to inches: multiply by 12, then add the extra. 7 feet 4 inches is 88 inches.",
-   "Careful with decimals. Half a foot is 0.5, and that's 6 inches, not 5.",
-   "Three lights along a 12 foot wall? 12 divided by 3 is 4 feet apart.",
-   "The first and last ones sit half a space from the ends. That's 2 feet."
-  ]
- },
- "parts": {
-  "title": "Know your parts",
-  "poster": 5,
-  "lines": [
-   "Your boss sends you to the van for parts. Here's how to come back with the right ones.",
-   "A single-gang box holds one device. A two-gang box holds two.",
-   "A four square metal box is good for splices. An octagon box holds a light.",
-   "NM cable is for houses. MC has metal armor, for commercial jobs. UF goes in the ground.",
-   "EMT is thin steel pipe. Rigid is thick steel. PVC is plastic. Flex bends by hand.",
-   "A connector joins pipe to a box. A coupling joins pipe to pipe. A strap holds it up.",
-   "Set-screw fittings are for indoors. Outside, use raintight compression fittings.",
-   "Not sure which one? Ask two things. What size, and what's it going into?"
-  ]
- },
- "power": {
-  "title": "Power tools",
-  "poster": 2,
-  "lines": [
-   "You'll use a drill almost every day. Check the battery, the trigger and the bit before you start.",
-   "Take the battery out before you change a bit.",
-   "An auger bit is for wood. A step bit is for metal boxes. A masonry bit is for block.",
-   "Find out what's behind the wall. It could be water, gas or a live wire.",
-   "Brace your feet and hold the side handle. If the bit grabs, the drill tries to twist you.",
-   "Keep gloves, loose sleeves and long hair away from a spinning bit.",
-   "Go slow in steel, with a drop of oil. Go faster in wood.",
-   "Using a tool with a cord? Plug it into a GFCI.",
-   "And wear your safety glasses, every time."
-  ]
- },
- "anchor": {
-  "title": "Make it stay up",
-  "poster": 3,
-  "lines": [
-   "Everything you hang has to stay up. How you fasten it depends on what's behind it.",
-   "A wood stud is always the first choice. Drive the screw straight in.",
-   "Drywall alone won't hold weight. The screw pulls right out.",
-   "For hollow drywall, use a toggle bolt. The wings open behind the wall and spread the load.",
-   "For steel, a self-drilling screw makes its own hole. Go slow and steady.",
-   "For block, drill the size printed on the package, a little deeper than the anchor.",
-   "Clean out the dust, or the anchor won't grip.",
-   "Then pull on it, hard. If it moves, it isn't done."
-  ]
- },
- "mc": {
-  "title": "MC cable",
-  "poster": 5,
-  "lines": [
-   "MC cable has metal armor around the wires. You'll see it on a lot of commercial jobs.",
-   "Set the cutter so it cuts the armor and never touches the wires.",
-   "Cut it, twist it, and slide the armor off. Then look for nicks.",
-   "Slip a plastic bushing between the wires and the sharp edge of the armor.",
-   "Tighten the connector, put it through the box, and tighten the locknut inside.",
-   "Every metal box gets grounded, with a green screw or a clip.",
-   "Support the cable within 12 inches of the box, then at least every 6 feet."
-  ]
- },
- "light": {
-  "title": "Hang a light",
-  "poster": 3,
-  "lines": [
-   "Before you hang a light, turn it off, lock it, and test it.",
-   "The box holds the weight. The wires never do.",
-   "Fasten the bracket to the box, tight and level.",
-   "Hang the light from its hook, or have a partner hold it.",
-   "Now connect it. Ground first, then neutral, then hot.",
-   "The neutral goes to the screw shell. That way, the part you can touch isn't hot.",
-   "Fold the wires up, mount the light, and put in the lamp.",
-   "Hanging a fan? You need a box marked for fans."
-  ]
- },
- "panel": {
-  "title": "Inside the panel",
-  "poster": 5,
-  "lines": [
-   "This is a practice panel with no power. Let's look inside.",
-   "Power comes in at the main breaker and feeds two metal bars. Each bar is one leg.",
-   "Breakers across from each other are on the same leg. One row down is the other leg.",
-   "Now land a circuit. The bare wire goes to the ground bar.",
-   "The white wire goes to the neutral bar, with only one neutral under each screw.",
-   "The black wire goes to the breaker. 14 gauge gets 15 amps, and 12 gauge gets 20.",
-   "Tighten every screw to the number on the label. Then write down what the circuit feeds.",
-   "In a real panel, the wires coming in stay live even with the main off. New helpers stay out."
-  ]
- },
- "three": {
-  "title": "Commercial power",
-  "poster": 5,
-  "lines": [
-   "A house has two hot wires coming in. Bigger buildings often have three.",
-   "Any hot to neutral is one voltage. Any two hots together is a higher one.",
-   "In a lot of schools and offices, that's 120 and 208.",
-   "The usual colors are black, red and blue, with a white neutral.",
-   "Big buildings also use 277 and 480, for lights and large motors.",
-   "Those are usually brown, orange and yellow, with a gray neutral.",
-   "But colors are only a custom. Read the label, then test.",
-   "See brown, orange or yellow? Stop, and get your lead."
-  ]
- },
- "pvc": {
-  "title": "PVC and going underground",
-  "poster": 4,
-  "lines": [
-   "Going to dig? Call 811 at least three business days before. They mark what's buried, and it's free.",
-   "Cut the pipe square, and clean off the burrs inside and out.",
-   "Put cement on both pieces. Push, give it a quarter turn, and hold.",
-   "Plastic can't be the ground, so a ground wire always goes in the pipe.",
-   "How deep? UF cable goes 24 inches down. PVC, 18 inches. Rigid steel, 6 inches.",
-   "Pipe underground gets wet inside. Use wire rated for wet places.",
-   "Need a bend? Use a factory elbow or a heating box. Never use a flame."
-  ]
- },
- "outlet": {
-  "title": "The dead outlet call",
-  "poster": 4,
-  "lines": [
-   "An outlet is dead. Ask questions before you touch a tool. When did it stop? What else is out?",
-   "Check the easy things. Did a GFCI trip? Does a switch control it?",
-   "Did a breaker trip? It can look like it's still on. Push it all the way off, then on.",
-   "Still dead? Find the last outlet that works, and the first one that doesn't.",
-   "The problem is probably in one of those two boxes.",
-   "Turn it off, lock it, and test it. Then open the box.",
-   "Look for a loose or burned wire. Cut it back, make a new splice, and tug on it.",
-   "Turn it on and test it. Then clean up, and tell the customer what you found."
-  ]
- }
+"shock":{"title": "What a shock does", "poster": 3, "lines": ["Electricity only flows when it has a complete path.", "Touch one wire and nothing else, like a bird, and there's no path through you.", "Touch a hot wire while your feet are on the ground, and you become the path.", "The worst path goes hand to hand, because it crosses your heart.", "It takes very little. At about 10 milliamps, your muscles can lock so you can't let go.", "Around 100 milliamps can kill you.", "A 15 amp breaker lets through 15,000 milliamps. It protects the wire, not you.", "So turn it off, lock it, and test it before you touch it.", "Never be the path."]},
+"dead":{"title": "Live, dead, live", "poster": 4, "lines": ["The label says kitchen. Is the kitchen dead? You don't know until you test.", "Step one. Tell people the power is going off, and turn off the breaker.", "Step two. Put on your own lock and tag. The key stays in your pocket.", "Step three. Test your meter on something you know is live. It reads 120.", "Now test the circuit. Hot to neutral: zero.", "Hot to ground: zero. Neutral to ground: zero.", "Step four. Test the live source again. Still 120, so your meter still works.", "Live, dead, live. Now it's safe to touch.", "Skip that last test, and a broken meter can fool you."]},
+"ladder":{"title": "Set up a ladder", "poster": 3, "lines": ["Falls are one of the biggest dangers on any job. A safe climb starts with a good setup.", "Check it first. A bent rung, a missing foot or a broken lock means it gets tagged and taken out.", "Set the feet one foot out for every four feet up.", "If it touches the wall 12 feet up, the feet go 3 feet out.", "Stepping off onto a roof? The ladder sticks up 3 feet past the edge.", "Face the ladder. Keep three points touching: two feet and a hand, or two hands and a foot.", "Keep your belt buckle between the rails. Can't reach? Climb down and move the ladder.", "Near electricity, use fiberglass. Aluminum carries current."]},
+"tape":{"title": "Read a tape measure", "poster": 4, "lines": ["A tape looks confusing until you see the pattern. Longer lines are bigger fractions.", "Halfway across the inch is one half.", "Split each half, and you get quarters.", "Split again for eighths.", "And once more for sixteenths. Those are the shortest lines.", "To read a mark, find the closest big line, then count over.", "This mark is one sixteenth past the half. That's 9/16.", "This one is 3 inches, plus three of the eighth lines. That's 3-3/8.", "Studs are usually 16 inches apart, center to center, so many tapes mark every 16."]},
+"volts":{"title": "Volts, amps and ohms", "poster": 3, "lines": ["Think of water in a pipe.", "Voltage is the pressure. It's the push.", "Current is how much flows. We measure it in amps.", "Resistance is whatever slows it down. We measure it in ohms.", "More push means more flow.", "More resistance means less flow.", "Here's the rule. Volts equal amps times ohms.", "So amps equal volts divided by ohms. 12 volts and 6 ohms gives 2 amps.", "Double the ohms, and the amps drop in half."]},
+"circuit":{"title": "Open, closed and short", "poster": 1, "lines": ["Every circuit is a loop. Power leaves the source, goes through the load, and comes back.", "When the loop is complete, it's closed. The light is on.", "Open the switch, and there's a gap. Nothing flows.", "A broken wire or a loose connection does the same thing. That's an open circuit too.", "Now the dangerous one. If the wires touch before the light, current skips the light.", "That's a short. There's almost nothing to slow it down, so the current shoots up.", "The breaker trips and opens the loop. That's its job.", "Light won't come on? Think open. Breaker trips right away? Think short."]},
+"series":{"title": "Series and parallel", "poster": 4, "lines": ["Two lights, one path. This is a series circuit.", "They share the voltage. Each one gets 60 volts, so both are dim.", "Take one out, and the path is broken. Both go dark.", "Now give each light its own path. This is parallel.", "Each one gets the full 120 volts. Both are bright.", "Take one out, and the other stays on.", "Lights and receptacles in a building are wired in parallel.", "Switches and breakers go in series, so they can shut off everything after them."]},
+"meter":{"title": "Use a meter", "poster": 3, "lines": ["Black lead in COM. Red lead in the jack marked V.", "Pick the setting before the leads touch anything.", "V with a wavy line is AC, the power in a building. V with a straight line is DC, like a battery.", "Testing a battery? Set it to DC. A good 9 volt battery reads about 9.", "For ohms or continuity, the power has to be off.", "Continuity: if there's a path, the meter beeps.", "If there's no path, you'll see OL. That means open.", "Never leave the red lead in the amps jack. On a live circuit, that's a short."]},
+"watts":{"title": "Will it trip the breaker?", "poster": 4, "lines": ["Every circuit has a limit. This one is 15 amps.", "To find amps, divide watts by volts.", "A space heater is 1,500 watts. Divide by 120, and that's 12.5 amps.", "A microwave is 1,000 watts. That's about 8.3 amps.", "Put both on one circuit, and you're at 20.8 amps. The breaker trips.", "The breaker isn't bad. It's keeping the wire from overheating.", "The fix is a second circuit, not a bigger breaker.", "For anything that runs three hours or more, stay at 80 percent. That's 12 amps here."]},
+"split":{"title": "Where 120 and 240 come from", "poster": 4, "lines": ["The power company's transformer feeds a house with three wires.", "Two of them are hot. We call them legs.", "The third comes from the middle of the transformer. That's the neutral.", "From either hot to neutral, you get 120 volts. That runs lights and receptacles.", "From one hot to the other, you get 240 volts. That runs dryers, ranges and water heaters.", "A single-pole breaker uses one leg. A two-pole breaker uses both.", "Here's a trap. Two wires on the same leg read zero between them, but both are still hot.", "So test every wire to neutral and to ground."]},
+"wire":{"title": "Wire sizes and colors", "poster": 2, "lines": ["Wire size works backwards. The smaller the number, the thicker the wire.", "14 gauge copper goes on a 15 amp breaker.", "12 gauge goes on 20 amps, and 10 gauge goes on 30.", "Put a thin wire on a big breaker, and the wire can overheat before the breaker trips.", "Now colors. Black and red are usually hot.", "White or gray is usually neutral. Green or bare is ground.", "On commercial jobs, brown, orange and yellow often mean 277 and 480 volts. Stop and get your lead.", "Color is a clue. The meter is the proof."]},
+"boxes":{"title": "Where the boxes go", "poster": 2, "lines": ["Before any wire goes in, you lay out the boxes from the floor plan.", "Along a wall, no spot can be more than 6 feet from a receptacle.", "So the first one goes within 6 feet of the door, and the next no more than 12 feet after that.", "Any wall space 2 feet wide or more needs one too.", "Switches go on the handle side of the door, where you can reach them as you walk in.", "Mark the same height on every stud, and measure every box to the same point.", "The box sticks out past the stud by the thickness of the drywall.", "Then it sits flush with the finished wall."]},
+"nm":{"title": "Run cable through studs", "poster": 5, "lines": ["Read the cable first. 14-2 means 14 gauge, with two insulated wires plus a ground.", "White jackets are usually 14 gauge, yellow is 12, and orange is 10.", "Drill the center of the stud. Stay at least 1-1/4 inches from the edge.", "Closer than that? Add a steel plate, so a drywall screw can't hit the cable.", "Pull it flat, with no kinks.", "Put a staple within 8 inches of a single-gang plastic box, then at least every 4-1/2 feet.", "Snug, never crushed.", "Leave at least 6 inches of free wire in every box."]},
+"makeup":{"title": "Make up a box", "poster": 3, "lines": ["Making up a box means joining the wires so a device goes in easily.", "Strip each wire to the length on the connector's package.", "Grounds first. Join them with one short extra wire. That's a pigtail.", "Then the neutrals. Then the hots.", "Hold the ends even, twist the connector on, and tug every wire.", "If you can see bare copper below the connector, do it again.", "Fold them in order. Grounds to the back, then neutrals, hots last.", "With pigtails, the rest of the circuit keeps working even if this device fails."]},
+"fill":{"title": "Is the box big enough?", "poster": 4, "lines": ["Every box holds only so much. Plastic boxes have the size, in cubic inches, marked inside.", "Count the wires coming in. Each hot and each neutral is one.", "The grounds all together count as one, up to four of them.", "Each device counts as two.", "Here are two 12-2 cables and a receptacle. Four, plus one, plus two is seven.", "12 gauge needs 2.25 cubic inches each. Seven times 2.25 is 15.75.", "So an 18 cubic inch box works. A 14 cubic inch box doesn't.", "For 14 gauge, use 2. And pigtails that stay in the box don't count."]},
+"recep":{"title": "Wire a receptacle", "poster": 4, "lines": ["The power is off, locked and tested. Always start there.", "Look at the screws. Brass is for hot, silver is for neutral, green is for ground.", "Bend a hook in each wire, and put it on clockwise. Tightening the screw pulls it in.", "The bare ground goes to green.", "White goes to silver. Black goes to brass.", "Tighten each one to the torque the maker gives. A loose screw gets hot.", "Fold the wires in and set it straight.", "When your teacher turns it on, it should read 120, 120 and 0."]},
+"switch":{"title": "Switch a light", "poster": 4, "lines": ["A switch opens and closes the hot wire. Let's build the loop.", "Black comes from the panel and goes to the switch.", "From the switch, this red wire goes to the light. It's called the switched hot.", "White goes from the light back to the panel. It doesn't connect to the switch.", "Switch on. The loop is closed, and the light comes on.", "Switch off. The light goes out, and there's no power waiting at the light.", "If you switch the white wire instead, the light still goes out, but it stays hot inside.", "That's how someone gets shocked changing a bulb. Always switch the hot."]},
+"threeway":{"title": "Three-way switches", "poster": 5, "lines": ["To run one light from the top and the bottom of the stairs, you need two three-way switches.", "Each one has a dark screw, called the common, and two lighter screws for the travelers.", "The hot from the panel goes to the common on the first switch.", "Two travelers run between the switches.", "The common on the second switch goes to the light. White goes back to the panel.", "When both switches touch the same traveler, the light is on.", "Flip either one, and the path breaks. Flip the other, and it's back.", "If the light only works sometimes, a traveler and a common are probably swapped."]},
+"gfci":{"title": "How a GFCI saves you", "poster": 2, "lines": ["A GFCI compares two wires. What goes out on the hot should come back on the neutral.", "When they match, everything is fine.", "If some of it leaks away, maybe through a person, they don't match.", "At about 5 thousandths of an amp, it shuts off in a fraction of a second.", "A regular breaker wouldn't even notice.", "On the back, LINE is the feed from the panel. LOAD protects whatever comes after it.", "You'll find them near water and outside: kitchens, baths, garages, basements.", "Press TEST once a month. If it doesn't trip, replace it."]},
+"service":{"title": "From the pole to the panel", "poster": 5, "lines": ["Here's the path power takes to your house.", "A transformer brings high voltage down to 120 and 240.", "The meter counts how much you use.", "The main breaker can shut off the whole panel.", "It feeds two metal bars. Each branch breaker clips onto one or both of them.", "From there, circuits run out to lights and receptacles, and back.", "Turn the main off, and the branch circuits go dead. The wires coming in do not.", "They stay live until the power is shut off ahead of them. Never reach into a panel.", "New houses also have an emergency disconnect outside. What feeds it is still live."]},
+"breaker":{"title": "Why breakers trip", "poster": 2, "lines": ["A breaker is there to protect the wire. Here's what makes one trip.", "An overload is too much plugged in. The breaker heats up and trips after a while.", "A short is a hot wire touching neutral or ground. It trips right away.", "A GFCI protects people. It trips on a tiny leak.", "An AFCI helps prevent fires. It trips when it senses arcing.", "To reset a breaker, push it all the way off, then on.", "Do it once. If it trips again, find out why.", "Never put in a bigger breaker to stop the tripping. The wire could overheat first."]},
+"ground":{"title": "What the ground wire does", "poster": 4, "lines": ["On a normal day, the ground wire does nothing. It's there for the bad day.", "Say a hot wire comes loose and touches the metal case of a washer.", "With no ground, the case is live, and it waits for someone to touch it.", "With a ground wire, current has an easy path back to the panel.", "So much flows that the breaker trips right away. Now the case is dead.", "A ground rod can't do that job. Dirt lets too little current through to trip a breaker.", "The rod is there for lightning and surges.", "Neutral and ground join in one place only: the main service."]},
+"stub":{"title": "Bend a 90", "poster": 6, "lines": ["You need a pipe that turns up exactly 10 inches.", "The bend uses up some length. That's called take-up, and it's marked on the bender.", "For 1/2 inch EMT, it's usually 5 inches. So 10 minus 5 is 5.", "Mark the pipe 5 inches from the end.", "Line up the arrow with your mark. The hook faces the end you measured from.", "Step down hard and pull steadily. Your foot does the work.", "Stop at 90 degrees, and check it with a level.", "Measure it: 10 inches. Then ream the ends, so they can't cut the wire."]},
+"offset":{"title": "Bend an offset", "poster": 5, "lines": ["When something is in the way, an offset moves the pipe over and keeps it going.", "Say you need to move over 4 inches, using two 30 degree bends.", "For 30 degrees, multiply by 2. The marks go 8 inches apart.", "The run gets shorter by 1/4 inch for each inch of offset. Here, that's 1 inch.", "Make the first bend at the first mark.", "Slide to the second mark, turn the pipe over, and bend again.", "Look down the pipe. If the bends don't line up, that's a dogleg.", "And keep it to 360 degrees of bends, or less, between pull points."]},
+"pull":{"title": "Pull wire through pipe", "poster": 3, "lines": ["Before you pull, the pipe is finished, strapped and reamed, and both ends are dead.", "Push the fish tape through from the easier end.", "Hook the wires to the tape, stagger them, and wrap it smooth. A thin head won't catch.", "One person feeds. One person pulls. Keep talking.", "Go slow and steady, and add lubricant as the wire goes in.", "If it stops, don't yank. Back up a little and try again.", "Leave a good tail at both ends.", "Then label every wire, and prove it with a meter."]},
+"print":{"title": "Read a floor plan", "poster": 6, "lines": ["A floor plan is a building seen from above.", "Start with the title block. Right sheet, right date, right scale.", "A circle with two lines is a receptacle.", "An S is a switch. S with a 3 is a three-way switch.", "This circle is a light. Symbols change, so check the legend.", "The curved lines show what's wired together.", "The arrow is the home run, back to the panel. The number is the circuit.", "At 1/4 inch to the foot, 3 inches on paper is 12 feet in real life."]},
+"fault":{"title": "Find the fault", "poster": 5, "lines": ["Four receptacles in a row. The last two are dead. Where's the problem?", "Don't guess. Ask what changed, and look before you test.", "Check the easy things first: a tripped breaker, or a GFCI that needs a reset.", "Then test near the middle. This one is good, so everything before it is good too.", "One test ruled out half the circuit.", "The next one is dead. So the fault is between these two.", "Power off, locked and tested. Now open both boxes.", "There it is: a loose splice. Fix it, tug it, and test again.", "Then write down what you found."]},
+"first":{"title": "Your first day on the job", "poster": 1, "lines": ["Nobody expects you to know everything on day one. They're watching how you work.", "Be there 15 minutes early, boots on, tools ready.", "Put your phone away. Keep a small notebook in your pocket.", "When someone gives you instructions, say them back.", "You'll carry, dig, drill, pull and clean. Do it well, and you'll get more to do.", "Finished? Don't stand around. Clean up, or ask what's next.", "If you haven't been trained on something, say so. Ask: can you show me?", "And if it isn't safe, stop. A good boss will thank you."]},
+"emerg":{"title": "The first minute", "poster": 5, "lines": ["Someone is being shocked. Don't touch them.", "Turn off the power first. If you grab them, the current can go through you too.", "Then call 911, and say exactly where you are.", "Even if they feel fine afterward, they need to get checked.", "On an electrical fire, never use water. Use an extinguisher with a C on the label.", "Pull the pin. Aim low, at the base. Squeeze the handle. Sweep side to side.", "Only fight a small fire, with the exit behind you. If it grows, get out.", "A bad cut? Press hard with a clean cloth. A burn? Cool running water, and no ice.", "Then report it, even if it seems small."]},
+"belt":{"title": "The tools on your belt", "poster": 0, "lines": ["These tools will be on your belt the first day of work. Here's what each one does.", "Lineman's pliers twist wires together, cut them, and pull them.", "Diagonal cutters cut close and get into tight spots.", "Strippers take off insulation. Match the hole to the wire size, and check for nicks.", "The screwdriver tip has to fill the slot. The wrong one slips and ruins the screw.", "Pump pliers grip locknuts and connectors. Nut drivers turn hex screws.", "On a level, the bubble goes in the middle.", "With a knife, always cut away from yourself.", "Rubber grips don't protect you from shock. Only tools marked 1000 V are made for that."]},
+"math":{"title": "Shop math", "poster": 7, "lines": ["Four kinds of math come up all the time on a job.", "Adding fractions? Make the bottoms match first. One quarter is the same as two eighths.", "Now add the tops. Three eighths plus two eighths is five eighths.", "To cut a fraction in half, double the bottom. Half of 5/8 is 5/16.", "Feet to inches: multiply by 12, then add the extra. 7 feet 4 inches is 88 inches.", "Careful with decimals. Half a foot is 0.5, and that's 6 inches, not 5.", "Three lights along a 12 foot wall? 12 divided by 3 is 4 feet apart.", "The first and last ones sit half a space from the ends. That's 2 feet."]},
+"parts":{"title": "Know your parts", "poster": 5, "lines": ["Your boss sends you to the van for parts. Here's how to come back with the right ones.", "A single-gang box holds one device. A two-gang box holds two.", "A four square metal box is good for splices. An octagon box holds a light.", "NM cable is for houses. MC has metal armor, for commercial jobs. UF goes in the ground.", "EMT is thin steel pipe. Rigid is thick steel. PVC is plastic. Flex bends by hand.", "A connector joins pipe to a box. A coupling joins pipe to pipe. A strap holds it up.", "Set-screw fittings are for indoors. Outside, use raintight compression fittings.", "Not sure which one? Ask two things. What size, and what's it going into?"]},
+"power":{"title": "Power tools", "poster": 2, "lines": ["You'll use a drill almost every day. Check the battery, the trigger and the bit before you start.", "Take the battery out before you change a bit.", "An auger bit is for wood. A step bit is for metal boxes. A masonry bit is for block.", "Find out what's behind the wall. It could be water, gas or a live wire.", "Brace your feet and hold the side handle. If the bit grabs, the drill tries to twist you.", "Keep gloves, loose sleeves and long hair away from a spinning bit.", "Go slow in steel, with a drop of oil. Go faster in wood.", "Using a tool with a cord? Plug it into a GFCI.", "And wear your safety glasses, every time."]},
+"anchor":{"title": "Make it stay up", "poster": 3, "lines": ["Everything you hang has to stay up. How you fasten it depends on what's behind it.", "A wood stud is always the first choice. Drive the screw straight in.", "Drywall alone won't hold weight. The screw pulls right out.", "For hollow drywall, use a toggle bolt. The wings open behind the wall and spread the load.", "For steel, a self-drilling screw makes its own hole. Go slow and steady.", "For block, drill the size printed on the package, a little deeper than the anchor.", "Clean out the dust, or the anchor won't grip.", "Then pull on it, hard. If it moves, it isn't done."]},
+"mc":{"title": "MC cable", "poster": 5, "lines": ["MC cable has metal armor around the wires. You'll see it on a lot of commercial jobs.", "Set the cutter so it cuts the armor and never touches the wires.", "Cut it, twist it, and slide the armor off. Then look for nicks.", "Slip a plastic bushing between the wires and the sharp edge of the armor.", "Tighten the connector, put it through the box, and tighten the locknut inside.", "Every metal box gets grounded, with a green screw or a clip.", "Support the cable within 12 inches of the box, then at least every 6 feet."]},
+"light":{"title": "Hang a light", "poster": 3, "lines": ["Before you hang a light, turn it off, lock it, and test it.", "The box holds the weight. The wires never do.", "Fasten the bracket to the box, tight and level.", "Hang the light from its hook, or have a partner hold it.", "Now connect it. Ground first, then neutral, then hot.", "The neutral goes to the screw shell. That way, the part you can touch isn't hot.", "Fold the wires up, mount the light, and put in the lamp.", "Hanging a fan? You need a box marked for fans."]},
+"panel":{"title": "Inside the panel", "poster": 5, "lines": ["This is a practice panel with no power. Let's look inside.", "Power comes in at the main breaker and feeds two metal bars. Each bar is one leg.", "Breakers across from each other are on the same leg. One row down is the other leg.", "Now land a circuit. The bare wire goes to the ground bar.", "The white wire goes to the neutral bar, with only one neutral under each screw.", "The black wire goes to the breaker. 14 gauge gets 15 amps, and 12 gauge gets 20.", "Tighten every screw to the number on the label. Then write down what the circuit feeds.", "In a real panel, the wires coming in stay live even with the main off. New helpers stay out."]},
+"three":{"title": "Commercial power", "poster": 5, "lines": ["A house has two hot wires coming in. Bigger buildings often have three.", "Any hot to neutral is one voltage. Any two hots together is a higher one.", "In a lot of schools and offices, that's 120 and 208.", "The usual colors are black, red and blue, with a white neutral.", "Big buildings also use 277 and 480, for lights and large motors.", "Those are usually brown, orange and yellow, with a gray neutral.", "But colors are only a custom. Read the label, then test.", "See brown, orange or yellow? Stop, and get your lead."]},
+"pvc":{"title": "PVC and going underground", "poster": 4, "lines": ["Going to dig? Call 811 at least three business days before. They mark what's buried, and it's free.", "Cut the pipe square, and clean off the burrs inside and out.", "Put cement on both pieces. Push, give it a quarter turn, and hold.", "Plastic can't be the ground, so a ground wire always goes in the pipe.", "How deep? UF cable goes 24 inches down. PVC, 18 inches. Rigid steel, 6 inches.", "Pipe underground gets wet inside. Use wire rated for wet places.", "Need a bend? Use a factory elbow or a heating box. Never use a flame."]},
+"outlet":{"title": "The dead outlet call", "poster": 4, "lines": ["An outlet is dead. Ask questions before you touch a tool. When did it stop? What else is out?", "Check the easy things. Did a GFCI trip? Does a switch control it?", "Did a breaker trip? It can look like it's still on. Push it all the way off, then on.", "Still dead? Find the last outlet that works, and the first one that doesn't.", "The problem is probably in one of those two boxes.", "Turn it off, lock it, and test it. Then open the box.", "Look for a loose or burned wire. Cut it back, make a new splice, and tug on it.", "Turn it on and test it. Then clean up, and tell the customer what you found."]},
+"walk":{"title": "Shop walk", "poster": 0, "lines": ["Before anything else, learn the room. Find the panel, the exits, the extinguisher and the first aid kit.", "This is the shop disconnect. It shuts off everything at once.", "Someone is being shocked? Don't touch them. Turn the power off first. Then call for help.", "When you hear the stop signal, freeze. Everyone, right where you are.", "These rules exist because someone got hurt."]},
+"ppe":{"title": "Dressed for the job", "poster": 2, "lines": ["Your gear is the last thing between you and getting hurt. Check it before you wear it.", "Safety glasses should say Z87. That means they passed an impact test.", "Hard hats have a class. E and G are tested for shock. C gives you no protection.", "Leather gloves stop cuts, not shocks. Only rubber gloves tested for the voltage do that.", "Metal carries current. Rings, watches and chains stay in the truck.", "Cracked, cut or worn out? Don't wear it. Get a new one."]},
+"lift":{"title": "Lift and carry", "poster": 2, "lines": ["Test it first. Tip up one corner to feel the weight.", "Clear the path, and know where you're going to set it down.", "Feet apart, load close, knees bent. Let your legs do the work.", "Turn with your feet. Never twist while you're holding something.", "Two people carry long pipe or a ladder. Same side, same speed.", "Even a perfect lift tops out around 51 pounds. Most lifts aren't perfect."]},
+"level":{"title": "Level, plumb and straight", "poster": 0, "lines": ["Level means flat, side to side. Plumb means straight up and down.", "Check your level first. Turn it end for end on the same spot.", "Hold a small level along the edge of the box, and turn it until the bubble is centered.", "Floors slope. For a row that has to line up, carry one level line across the wall.", "Snapping a chalk line? Pull it tight, lift it straight out, and let go once.", "If the bubble moved when you turned the level around, the level is wrong."]},
+"cords":{"title": "Cords and temporary power", "poster": 4, "lines": ["A 12 gauge cord is thicker than a 16 gauge cord. Big tools need the thick one.", "Read the jacket. 12/3 means 12 gauge with three wires. S or SJ means hard use.", "Run the whole cord through your hands. Look for cuts, burns and tape.", "Look at the plug too. A missing ground pin means the cord is done.", "Start at a GFCI and test it. Then the cord. Then the tool.", "A cord is temporary. Never staple it, hang it on a nail, run it through a wall or chain two together."]},
+"magnet":{"title": "Magnets, motors and transformers", "poster": 4, "lines": ["Wrap wire around a nail and send current through it. The nail becomes a magnet.", "More turns make a stronger magnet.", "A motor uses that push, over and over, to spin a shaft.", "A transformer is two coils on one iron core. The magnetism carries the power across.", "The turns set the voltage. Half the turns gives you half the volts.", "It only works with AC, because the magnetism has to keep changing."]},
+"drop":{"title": "Long runs and voltage drop", "poster": 0, "lines": ["The breaker is fine and the splices are tight, but the light is dim. The run is too long for the wire.", "Every foot of wire has a little resistance. It turns some of the voltage into heat.", "Volts lost: 2 times feet, times amps, times ohms per 1,000 feet. Divide by 1,000.", "Try 100 feet of 12 gauge at 10 amps. You lose about 4 volts.", "The code book suggests 3 percent or less. 10 gauge gets you there.", "Fix it with bigger wire. A bigger breaker doesn't help, and it isn't safe."]},
+"spacing":{"title": "Where the receptacles go", "poster": 1, "lines": ["Most lamp cords are about 6 feet long. The rule makes sure one always reaches.", "Start at a door. The first one goes within 6 feet. After that, 12 feet apart at most.", "Any wall 2 feet or wider needs one, even a short piece between two doors.", "Kitchen counters are tighter. No more than 4 feet apart, on their own 20 amp circuits.", "Then the places the code lists by name.", "If any spot on the wall is more than 6 feet from a receptacle, you missed one."]},
+"inspect":{"title": "Ready for the inspector", "poster": 3, "lines": ["The inspector comes while the walls are open. Nothing gets covered until it passes.", "In New Jersey the job needs a permit. Ask for the inspection in writing, at least 24 hours ahead.", "Check your own work first. Go the same way every time, so you don't skip anything.", "At each box, look for these four things.", "Then follow the cable. Look for staples, and for nail plates where a hole is close to the edge.", "If something fails, don't argue. Find out which rule it is, and fix it."]},
+"oldwork":{"title": "Wire a finished wall", "poster": 4, "lines": ["Turn the power off. Then find the studs, and pick a space between two of them.", "Trace around the box, not its ears. Too big a hole and the box falls in.", "Cut a small hole and look inside. Then cut on the line, shallow and slow.", "Drill up from the basement or down from the attic. Fish the cable to your hole.", "Put the cable in the box first. Then push the box in and tighten the ears.", "You can't staple a cable in a closed wall, so the box has to clamp it."]},
+"half":{"title": "Switch half a receptacle", "poster": 3, "lines": ["A small brass tab joins the top and bottom of a receptacle.", "Bend it back and forth with pliers until it breaks off. Leave the silver side alone.", "Run 14-3 from the switch. Black is always hot. Red comes from the switch.", "Black on one brass screw, red on the other. White on silver, ground on green.", "Flip the switch. One half stays on, and the other follows the switch.", "The code lets this take the place of a ceiling light in some rooms, but not in a kitchen or bathroom."]},
+"dimmer":{"title": "Dimmers and smart switches", "poster": 0, "lines": ["A dimmer changes how much power reaches the light.", "The lamp has to say it's dimmable. If it doesn't, it can flicker or buzz.", "Add up the watts. Then check the LED number on the dimmer, not the big one.", "Most smart switches need a neutral. Check the box before you buy one.", "A dimmer is only for lights. It never controls a receptacle, and a fan needs its own kind of control.", "A sensor can turn on a room's light. It also has to have a way to do it by hand."]},
+"fan":{"title": "Hang a ceiling fan", "poster": 4, "lines": ["A fan is heavy and it moves. The box has to say it's made for fans.", "In a finished ceiling, a brace goes in through the hole and tightens between the joists.", "Hang the motor on its hook, so both hands are free for the wires.", "Ground first. Then neutral. Then the hots, one for the motor and one for the light.", "Put on the blades. Most fans need them at least 7 feet above the floor.", "Try it on low, then on high. A wobble usually means a loose blade."]},
+"ev":{"title": "Charge a car", "poster": 0, "lines": ["A car charger pulls its full current for hours. That's why it gets a special rule.", "Take the charger's amps and multiply by 1.25. That's the breaker.", "Here are the three you'll see the most.", "It gets a circuit of its own. Nothing else goes on it.", "Match the wire to the breaker. If the charger plugs in, the receptacle needs GFCI protection.", "Before you start, make sure the house has room for it."]},
+"backup":{"title": "Generators and backup power", "poster": 0, "lines": ["Plug a generator into an outlet, and power goes back out to the street. It can kill someone.", "A transfer switch or an interlock fixes that. Only one source can be on at a time.", "The parts are an inlet box outside, a cord, a breaker and the interlock.", "The order matters. The main goes off first.", "Run it outside, at least 20 feet away, exhaust pointed away. You can't smell carbon monoxide.", "When the power comes back, go in reverse."]},
+"solar":{"title": "Solar basics", "poster": 0, "lines": ["Light hits the panel, and the panel makes DC.", "You can't switch off the sun. If there's light on the panel, treat the wires as live.", "Panels in series work like batteries. The volts add up.", "An inverter turns the DC into AC, and it goes to the panel in the house.", "A rapid shutdown switch lowers the voltage on the roof, so firefighters can work.", "When the power company goes out, a basic solar system turns itself off too."]},
+"strut":{"title": "Strut, rod and hangers", "poster": 3, "lines": ["Strut is a steel channel. A spring nut drops into the slot, turns and locks.", "Cut it square, then file the edge. A fresh cut is as sharp as a knife.", "Run a nut onto the rod before you cut it. Backing it off cleans up the threads.", "Two rods and one strut make a trapeze. Put a nut and washer above and below.", "Hang it from the building. Never from other pipe, ducts or ceiling wires.", "Then strap the pipe, within 3 feet of each box and every 10 feet after that."]},
+"flex":{"title": "Flexible pipe", "poster": 0, "lines": ["Bare flexible metal conduit is for dry places. Liquidtight has a jacket, for wet places and machines.", "Cut it square and clean the end. Each kind of pipe has its own fitting.", "Strap it within 12 inches of the box, then every 4-1/2 feet.", "A light in a ceiling you can open can hang on up to 6 feet with no straps.", "Pull a ground wire every time. If the machine shakes, the code requires it.", "Flex isn't for the whole run. It's for the last few feet, where things move."]},
+"grid":{"title": "Lights in a drop ceiling", "poster": 4, "lines": ["Lift the light in at an angle, then set it down flat in the opening.", "The grid isn't enough by itself. Fasten the light to it with clips or screws.", "Your cable gets its own support wires, painted or tagged so everyone knows they're yours.", "Nothing lies on the tiles, and nothing hangs from the ceiling's own wires.", "A short whip feeds the light. 6 feet is the most.", "Exit signs have a battery. Somebody has to test it, every month and every year."]},
+"trip":{"title": "The breaker that keeps tripping", "poster": 1, "lines": ["A breaker that trips is telling you something. Start by asking questions.", "When it trips tells you a lot.", "Turn it off and unplug everything on the circuit. Then look and smell.", "Reset it one time. Push it all the way off, then on, standing to the side.", "If it holds, plug things back in one at a time until you find the bad one.", "If it still trips, the trouble is in the wiring. Lock it out and cut the problem in half."]},
+"trace":{"title": "Trace and label circuits", "poster": 3, "lines": ["Start with a sketch. Number every outlet, switch and light.", "Plug in the sender, then run the wand down the breakers until it beeps.", "Before you turn anything off, ask what's on it.", "Write where it is and what it feeds. Don't use names, because people move.", "Then check your list. Turn one off and see what went dead.", "A label is only a clue. Test with a meter before you touch anything."]},
+"comm":{"title": "Talk like a pro on the job", "poster": 0, "lines": ["When someone tells you what they need, say it back.", "When you need help, say three things.", "Don't trust your memory. Write down the date, who said it, and what they said.", "A photo says a lot. Send it with a line or two.", "If you didn't understand, say so. Nobody minds the question.", "Made a mistake? Say it right away. It's cheap to fix while the wall is open."]},
+"fourway":{"title": "Four-way switches", "poster": 1, "lines": ["Three doors, three switches, one light. That takes a four-way.", "The three-ways go at the ends. The four-way goes in the middle, on the two travelers.", "A four-way does one thing. It sends the travelers straight through, or it crosses them.", "Flip any one of the three, and the light changes.", "The screws come in pairs. One pair is for the travelers coming in, and one is for going out.", "One more place to switch from? Add one more four-way."]},
+"v240":{"title": "Dryers, ranges and 240 volts", "poster": 0, "lines": ["The holes are different on purpose, so a dryer can't plug into a range outlet.", "Read the number. Type 14, 30 amps, receptacle.", "There are four connections: two hots, a neutral and a ground.", "Match the wire to the amps.", "Check it with a meter before you plug anything in.", "New dryer and range circuits need GFCI protection. It's usually in the breaker."]},
+"low":{"title": "Smoke alarms and data", "poster": 0, "lines": ["Smoke alarms go in every bedroom, outside the bedrooms, and on every level.", "They're tied together. When one sounds, they all sound.", "Keep them 10 feet from the stove and 3 feet from the bathroom door, so steam and cooking don't set them off.", "Carbon monoxide has no smell. Some houses need an alarm for that too.", "Data cable is low voltage. It never shares a box with power.", "Data has a color order. Use the same one on both ends."]},
+"room":{"title": "Wire a small room", "poster": 0, "lines": ["This is the goal. Three receptacles, one of them a GFCI, a switch and a light.", "Read the plan and mark every box on the studs.", "Boxes first. Then run the cable, and staple it as you go.", "Strip it and join it, the same order every time.", "Now stop. The rough-in has to pass before any device goes in.", "Then devices, covers, and test every one."]},
+"shared":{"title": "Shared neutrals", "poster": 1, "lines": ["Two circuits can share one neutral, but only if the hots are on opposite legs.", "On opposite legs they cancel. The neutral only carries the difference.", "Put both on the same leg by mistake, and they add up. The neutral gets hot.", "Lose the neutral, and the two loads split 240 volts between them. One gets far too much.", "Both breakers have to open together, so nobody opens the box with one still on.", "Join the neutral with a pigtail. Never run it through a device."]},
+"load":{"title": "Balance the load", "poster": 4, "lines": ["Start with the lights. Square feet times 3 gives you the volt-amps for a house.", "Divide by 120 volts to get amps.", "Divide by 15 amps for each circuit, then round up.", "Now add the 20 amp circuits the code asks for by name.", "Split them between the two legs, and keep the legs close.", "A 240 volt load uses both legs at once."]},
+"saddle":{"title": "Three-point saddles", "poster": 0, "lines": ["Something's in the way and you can't go around it. A saddle goes over it.", "Measure how high it is, and mark where its center is.", "The outside marks are 2-1/2 times the height away from the center mark.", "The pipe gets shorter when you bend it, so move the center mark ahead a little.", "Bend the center first. Flip the pipe, then do the two outside bends.", "Add up your degrees. This one uses 90."]},
+"cfill":{"title": "How many wires fit in a pipe", "poster": 2, "lines": ["Wires need room in a pipe, so they can cool off and pull without getting hurt.", "With three or more wires, they can fill 40 percent of the space.", "If they're all the same size, skip the math and use the table.", "The ground wire takes up room too, so count it.", "Wires heat each other up. More than three carrying current means each one gets fewer amps.", "Every kind of pipe has its own table. Make sure you're reading the right one."]},
+"runpipe":{"title": "Run pipe between two boxes", "poster": 3, "lines": ["Sketch it first, and add up the degrees. You get 360 between boxes.", "Bend the hardest piece first. Leave it long, and trim it to fit.", "Put a level on each piece before you strap it.", "Strap it within 3 feet of each box, then at least every 10 feet.", "Now pull the wire. A hard pull tells you something about your bends.", "Good pipe work looks good and pulls easy."]},
+"motor":{"title": "Start and stop a motor", "poster": 3, "lines": ["Two buttons run this motor. Here's how they do it.", "Stop is normally closed, so power can get through. Start is normally open.", "Push start, and the coil gets power. It pulls in the contactor.", "Let go, and it keeps running. A small contact around the start button holds it in.", "Push stop, or lose the power, and it drops out. It won't start again by itself.", "A motor can start while you're working on it. Lock it out."]},
+"count":{"title": "Count the material", "poster": 0, "lines": ["Count one kind of symbol at a time, and highlight each one as you go.", "Every device needs other parts. List what goes with it.", "Measure the cable along the walls, and don't forget the ups and downs.", "Then add 10 to 15 percent.", "Order the way the store sells it.", "Have someone else check your count before you buy."]},
+"code":{"title": "Find it in the code book", "poster": 0, "lines": ["The code book is big, but it's in order. Chapters 1 to 4 cover almost everything.", "Start in the index. Use the book's word, not slang.", "Learn a few articles by number. These five come up all the time.", "Read the whole section, then the exceptions under it.", "Then check New Jersey's own changes. The state posts them online.", "When the book says shall, you have to. Now say the rule in your own words."]},
+"sched":{"title": "Panel schedules and one-lines", "poster": 0, "lines": ["Every panel should have a list that says what each breaker feeds. That's the panel schedule.", "One row tells you four things.", "Odd numbers go down the left and evens go down the right. Each row shares a leg.", "A one-line drawing shows the whole system with single lines. It tells you what feeds what.", "To find what feeds a light, start there and go backward.", "The list can be wrong, because people move things. Always test."]},
+"open":{"title": "Bad connections", "poster": 0, "lines": ["A loose connection makes heat. Look at it, and smell it.", "Lights that flicker when something big starts? That points to a loose connection.", "Hot to ground reads 120, but hot to neutral doesn't. The neutral is open somewhere.", "Some lights too bright and others dim, all over the house? The main neutral may be loose.", "Here's where to look first.", "Test all three. This is what a good receptacle reads."]},
+"customer":{"title": "Walk the customer through it", "poster": 1, "lines": ["You fixed it. Now you have to explain it, and mumbling doesn't help.", "Say four things, in this order.", "Use words your customer would use.", "Then stop, and let them ask.", "A quote has labor, parts and a total. Write it down, so nobody's surprised."]},
+"osha":{"title": "The OSHA 10 card", "poster": 1, "lines": ["Many contractors want to see this card before you start.", "The course starts with the four things that kill the most people on a building site.", "Only an authorized trainer can give you the card. Check before you pay anyone.", "It can't be done in one day.", "Keep the card somewhere safe, and take a photo of it."]},
+"resume":{"title": "Your résumé", "poster": 0, "lines": ["Put your name, skills, school, work and references on one page.", "List skills you can prove, in plain words.", "Add anything that shows you turn up and do the work.", "Ask people before you list them as a reference.", "Take photos of your best work."]},
+"talk":{"title": "The interview", "poster": 1, "lines": ["Get there early, in clean clothes, with your phone off.", "Look at the person, say hello, and say your name.", "When they ask what you can do, tell them something real.", "Don't know something? Say so.", "Have two questions ready for them.", "Send a short thank-you that same day."]},
+"paths":{"title": "Where you can go from here", "poster": 0, "lines": ["In New Jersey you need a state license to do electrical work for pay, even as a beginner. There are two ways in.", "The first way is a Class B wireman license.", "The second is an apprenticeship. You work and go to class for about four years, and you get paid.", "To move up to journeyman, New Jersey counts your hours.", "Most apprenticeships ask for these. Some take applications only once a year.", "Write down every hour you work. You'll need the proof later."]},
+"etest":{"title": "The entrance test", "poster": 2, "lines": ["Many union programs give a test. It has two parts.", "It's timed, so keep an eye on the clock.", "Solve for x. Do the same thing to both sides.", "Some questions show a graph or a pattern. Look for the rule.", "For the reading part, work backward from the questions.", "Ohm's law is algebra. You already know how to do this."]},
+"pay":{"title": "Your first paycheck", "poster": 2, "lines": ["Hours times your rate gives you gross pay.", "Overtime usually pays time and a half.", "Then taxes come out. Social Security is 6.2 percent, and Medicare is 1.45 percent.", "On your first day you fill out two forms. Bring your ID.", "Keep every pay stub. It proves your hours."]},
+"mock":{"title": "Mock work day", "poster": 0, "lines": ["Today the shop is a job site, and your crew has a job to finish.", "Read the work order and make a plan first.", "This is how your crew gets scored.", "The inspection has a time. Work backward from it.", "Before you leave, clean up and write down what's left."]},
+"final":{"title": "The skills test", "poster": 4, "lines": ["One receptacle, one switch and one light. You wire it all on your own.", "This is how it's scored, and the order matters.", "Do it the way you always do.", "Take your time.", "Now flip the switch."]}
 }

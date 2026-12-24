@@ -3,14 +3,14 @@
 
 const PAPERCSS=`
 .paper{background:#fff;color:#111;color-scheme:light;width:100%;max-width:8.5in;margin:0 auto;padding:.5in;font:400 12pt/1.42 "Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;border-radius:4px}
-.paper h1,.paper h2,.paper h3{font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;line-height:1.12;margin:0;color:#111;break-after:avoid}
-.paper h1{font-size:23pt;font-weight:700}.paper h2{font-size:15.5pt;font-weight:700;margin:17pt 0 6pt}.paper h3{font-size:13pt;font-weight:700;margin:12pt 0 4pt}
-.paper p{margin:0 0 7pt;max-width:none}.paper ul,.paper ol{margin:0 0 9pt;padding-left:18pt}.paper ol{padding-left:25pt}.paper li{margin:0 0 4pt}.paper li+li{margin-top:0}
+.paper h1,.paper h2,.paper h3{font-family:"Mona Sans","Segoe UI",Arial,sans-serif;font-stretch:108%;letter-spacing:-.02em;line-height:1.16;margin:0;color:#111;break-after:avoid}
+.paper h1{font-size:19pt;font-weight:760}.paper h2{font-size:13pt;font-weight:720;margin:16pt 0 6pt}.paper h3{font-size:11.5pt;font-weight:700;margin:12pt 0 4pt}
+.paper p{margin:0 0 7pt;max-width:none}.paper ul,.paper ol{margin:0 0 9pt;padding-left:18pt}.paper ol{padding-left:25pt}.paper li{margin:0 0 4pt}.paper li::marker{color:#111}.paper li+li{margin-top:0}
 .paper .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16pt;border-bottom:2.5pt solid #111;padding-bottom:7pt;margin-bottom:11pt}
 .paper .hd span{font-size:10pt;text-align:right}
 .paper .f{display:flex;flex-wrap:wrap;gap:9pt 16pt;margin:0 0 12pt}.paper .f span{flex:1 1 150pt;display:flex;gap:6pt;align-items:flex-end;min-height:20pt}.paper .f span::after{content:"";flex:1;border-bottom:1pt solid #111}
 .paper .ln{border-bottom:1pt solid #888;height:22pt}.paper .lns{margin:0 0 11pt}
-.paper ol.q>li{margin-bottom:11pt;break-inside:avoid;padding-left:3pt}.paper ol.q>li>p{margin-bottom:3pt}
+.paper ol.q>li{margin-bottom:11pt;break-inside:avoid;padding-left:3pt}.paper ol.q>li>p{margin-bottom:3pt}.paper ol.mc{font-size:11.4pt}.paper ol.mc>li{margin-bottom:8.5pt}
 .paper ol.mc{columns:2;column-gap:28pt}
 .paper .draw{border:1pt solid #888;border-radius:3pt;margin:3pt 0 7pt}
 .paper .tw{overflow-x:auto;margin:0 0 12pt}

@@ -1,5 +1,5 @@
 /* Drawing tools for the Rough-In videos. Everything is drawn on a 1280 by 720 canvas.
-   The stage runs from y 70 to y 596. The title sits above it and the caption below. */
+   The stage runs from y 70 to y 596. The title sits above it and the words below. The videos have no sound. */
 const W=1280,H=720,FPS=24;
 const C={ink:"#14191b",soft:"#58646a",bg:"#e4e8e8",door:"#fbfcfc",seam:"#aab4b8",well:"#cfd6d8",hot:"#1b2022",red:"#cf2b20",neu:"#ffffff",gnd:"#2f9e5c",cu:"#c07a3a",
   yel:"#f4c20d",blue:"#1c67a6",ok:"#1b7547",bad:"#b9231a",steel:"#93a0a6",wood:"#d9b67c",wood2:"#b98f52",brass:"#d2a336",silver:"#c3cbcf",skin:"#d8a37b"};
@@ -8,17 +8,19 @@ const lerp=(a,b,p)=>a+(b-a)*p,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=
 /* time helpers: a(i) runs 0 to 1 from the start of line i, on(i,j) fades something in at line i and out after line j */
 function clockFor(times,t){
   const at=times.at,n=at.length;let i=0;while(i<n-1&&t>=at[i+1][0])i++;
-  return{t,i,n,s:k=>t-at[k][0],a:(k,delay=0,dur=.6)=>k<0?1:ease((t-at[k][0]-delay)/dur),len:k=>(k<n-1?at[k+1][0]:times.len)-at[k][0],
+  return{t,i,n,s:k=>Math.max(0,t-at[k][0]),a:(k,delay=0,dur=.6)=>k<0?1:ease((t-at[k][0]-delay)/dur),len:k=>(k<n-1?at[k+1][0]:times.len)-at[k][0],
     on:(k,j=n-1)=>Math.min(k<=0?1:clamp((t-at[k][0]+.05)/.35),j>=n-1?1:clamp((at[j+1][0]-t)/.3)),is:(k,j=k)=>i>=k&&i<=j}}
 const fade=(p,f)=>{if(p<=.004)return;g.save();g.globalAlpha*=clamp(p);f();g.restore()};
 const at=(x,y,s,f,rot=0)=>{g.save();g.translate(x,y);if(rot)g.rotate(rot);g.scale(s,s);f();g.restore()};
 const grow=(p,x,y,f)=>{if(p<=.004)return;g.save();g.globalAlpha*=clamp(p*2);g.translate(x,y);const s=pop(p);g.scale(s,s);g.translate(-x,-y);f();g.restore()};
 /* text */
-const DISP='"Saira Condensed","Arial Narrow",sans-serif',BODY='"Atkinson Hyperlegible","Segoe UI",sans-serif';
-function tx(t,x,y,size=30,o={}){g.font=`${o.w||(o.body?400:700)} ${size}px ${o.body?BODY:DISP}`;g.textAlign=o.a||"center";g.textBaseline="middle";g.fillStyle=o.c||C.ink;
+const SANS='"Mona Sans","Segoe UI",sans-serif';
+/* pick the lettering: narrow and heavy for labels, regular width for sentences */
+function F(z,w=720,wide){g.font=`${w} ${wide?z:Math.round(z*.88)}px ${SANS}`;g.fontStretch=wide?"normal":"condensed";g.letterSpacing=wide?"0px":"-.3px"}
+function tx(t,x,y,size=30,o={}){F(size,o.w||(o.body?480:720),o.body);g.textAlign=o.a||"center";g.textBaseline="middle";g.fillStyle=o.c||C.ink;
   String(t).split("\n").forEach((l,i,a)=>g.fillText(l,x,y+(i-(a.length-1)/2)*size*1.12))}
-function tag(t,x,y,o={}){const z=o.size||28;g.font=`700 ${z}px ${DISP}`;const L=String(t).split("\n"),w=Math.max(...L.map(l=>g.measureText(l).width))+z*.9,h=L.length*z*1.12+z*.5,x0=o.a==="left"?x:o.a==="right"?x-w:x-w/2;
-  rr(x0,y-h/2,w,h,6,o.bg||C.door,o.line===0?null:o.edge||C.ink,o.lw||2.5);tx(t,x0+w/2,y+1,z,{c:o.c||C.ink})}
+function tag(t,x,y,o={}){const z=o.size||28;F(z);const L=String(t).split("\n"),w=Math.max(...L.map(l=>g.measureText(l).width))+z*.9,h=L.length*z*1.12+z*.5,x0=o.a==="left"?x:o.a==="right"?x-w:x-w/2;
+  rr(x0,y-h/2,w,h,Math.min(14,h*.24),o.bg||C.door,o.line===0?null:o.edge||C.ink,o.lw||2.5);tx(t,x0+w/2,y+1,z,{c:o.c||C.ink})}
 /* shapes */
 function rr(x,y,w,h,r,fill,stroke,lw=3){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
 function circ(x,y,r,fill,stroke,lw=3){g.beginPath();g.arc(x,y,Math.max(0,r),0,7);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
@@ -80,18 +82,27 @@ function drill(x,y,s=1,rot=0){at(x,y,s,()=>{poly([[10,-6],[30,-3],[92,-3],[96,0]
 function gapSwitch(x1,x2,y,shut,col=C.hot){circ(x1,y,8,C.door,C.ink,3.5);circ(x2,y,8,C.door,C.ink,3.5);const a=lerp(-.62,0,shut),L=x2-x1;g.save();g.lineCap="round";g.strokeStyle=C.ink;g.lineWidth=13;g.beginPath();g.moveTo(x1,y);g.lineTo(x1+Math.cos(a)*L,y+Math.sin(a)*L);g.stroke();g.strokeStyle=col===C.hot?"#6a777c":col;g.lineWidth=8;g.stroke();g.restore()}
 /* frame around a scene */
 const title=(t,y=108)=>tx(t,W/2,y,40);
-function wrapLines(t,max,font){g.font=font;const o=[];let l="";for(const w of t.split(" ")){const n=l?l+" "+w:w;if(g.measureText(n).width>max&&l){o.push(l);l=w}else l=n}o.push(l);
+function wrapLines(t,max){const o=[];let l="";for(const w of t.split(" ")){const n=l?l+" "+w:w;if(g.measureText(n).width>max&&l){o.push(l);l=w}else l=n}o.push(l);
   if(o.length===2){ // even the two lines out
     const ws=t.split(" ");let best=o,b=1e9;for(let i=1;i<ws.length;i++){const a=ws.slice(0,i).join(" "),c=ws.slice(i).join(" "),m=Math.max(g.measureText(a).width,g.measureText(c).width);if(m<=max&&m<b){b=m;best=[a,c]}}return best}return o}
 const VID={};
-let SCRIPT,TIMES,cv;
-async function setup(){SCRIPT=await(await fetch("script.json")).json();TIMES=await(await fetch("/work/times.json")).json();cv=document.querySelector("canvas");cv.width=W;cv.height=H;g=cv.getContext("2d");
-  await Promise.all([`700 40px ${DISP}`,`600 40px ${DISP}`,`400 40px ${BODY}`,`700 40px ${BODY}`].map(f=>document.fonts.load(f,"Aa1Ω")));return[...document.fonts].filter(f=>f.status==="loaded").length}
+let SCRIPT,TIMES,cv,main,scene;
+async function setup(){SCRIPT=await(await fetch("script.json")).json();TIMES=await(await fetch("/work/times.json")).json();cv=document.querySelector("canvas");cv.width=W;cv.height=H;main=cv.getContext("2d");
+  const o=document.createElement("canvas");o.width=W;o.height=H;scene=o.getContext("2d");g=main;
+  await Promise.all(["condensed 720 40px","condensed 600 40px","480 40px","600 40px"].map(f=>document.fonts.load(f.replace(/(condensed) (\d+)/,"$2 $1")+" "+SANS,"Aa1Ω")));return[...document.fonts].filter(f=>f.status==="loaded").length}
+/* the room behind every scene: soft light in the middle and faint studs */
+function room(){const q=main.createRadialGradient(W/2,300,80,W/2,330,820);q.addColorStop(0,"#fbfdfc");q.addColorStop(.55,"#e9eeed");q.addColorStop(1,"#cbd4d5");main.fillStyle=q;main.fillRect(0,0,W,H);main.fillStyle="rgba(20,40,48,.022)";for(let x=54;x<W;x+=196)main.fillRect(x,0,34,H)}
 function frame(id,t,poster){
-  const S=SCRIPT[id];T=clockFor(TIMES[id],t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle=C.bg;g.fillRect(0,0,W,H);
-  g.save();VID[id]();g.restore();g.globalAlpha=1;
-  g.fillStyle=C.hot;g.fillRect(0,0,W,58);tx(S.title,30,31,34,{a:"left",c:"#fff"});tx("ROUGH-IN",W-30,31,24,{a:"right",c:"#aeb9bc"});
-  g.fillStyle="#3a4448";g.fillRect(0,58,W,6);g.fillStyle=C.yel;g.fillRect(0,58,poster?W:W*clamp(t/TIMES[id].len),6);
-  g.fillStyle=C.hot;g.fillRect(0,604,W,116);
-  if(poster){tx(S.title,W/2,664,66,{c:C.yel});return}
-  const L=TIMES[id].at,i=T.i,f=`400 35px ${BODY}`,ls=wrapLines(S.lines[i],1160,f),a=i===0?clamp((t-.15)/.3):1;fade(a,()=>ls.forEach((l,k)=>tx(l,W/2,663+(k-(ls.length-1)/2)*43,35,{body:1,c:"#fff"})))}
+  const S=SCRIPT[id],L=TIMES[id].at;T=clockFor(TIMES[id],t);
+  g=scene;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);g.save();VID[id]();g.restore();
+  g=main;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;room();
+  // the scene is drawn on its own sheet, so everything in it casts one soft shadow
+  g.save();g.shadowColor="rgba(8,24,32,.26)";g.shadowBlur=18;g.shadowOffsetY=8;if(poster){g.beginPath();g.rect(0,0,W,H);g.clip();g.drawImage(scene.canvas,0,64,W,540,-W*.025,(H-540*1.05)/2,W*1.05,540*1.05)}else g.drawImage(scene.canvas,0,0);g.restore();
+  if(poster)return;
+  let q=g.createLinearGradient(0,0,0,58);q.addColorStop(0,"#1b2529");q.addColorStop(1,"#11181b");g.fillStyle=q;g.fillRect(0,0,W,64);
+  circ(40,31,11,"#ffcf4a");g.save();g.shadowColor="rgba(255,200,40,.9)";g.shadowBlur=22;circ(40,31,9,"#ffe08a");g.restore();rr(35,41,10,7,2,"#c98a3a");
+  tx(S.title,66,31,31,{a:"left",c:"#fff"});tx("Rough-In",W-30,31,23,{a:"right",c:"#8fa0a5"});
+  // one piece of the bar for every line
+  const n=L.length,w=(W-(n-1)*5)/n;for(let i=0;i<n;i++){const a=L[i][0],b=i<n-1?L[i+1][0]:TIMES[id].len,p=i===0&&t<a?0:clamp((t-a)/(b-a));g.fillStyle="#354146";g.fillRect(i*(w+5),58,w,6);g.fillStyle="#ffc21f";g.fillRect(i*(w+5),58,w*p,6)}
+  q=g.createLinearGradient(0,604,0,720);q.addColorStop(0,"#151d20");q.addColorStop(1,"#0b1012");g.fillStyle=q;g.fillRect(0,604,W,116);
+  const i=T.i,a=ease(T.s(i)/.38);F(37,520,1);const ls=wrapLines(S.lines[i],1170);fade(a,()=>ls.forEach((l,k)=>tx(l,W/2,662+(k-(ls.length-1)/2)*46+(1-a)*10,37,{body:1,w:520,c:"#fff"})))}

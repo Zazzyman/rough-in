@@ -1,0 +1,65 @@
+/* The student page: lessons, videos, key points, practice questions, words, flashcards and calculators.
+   What a student has practiced stays on their own device and has no name in it. */
+"use strict";
+const $=document.getElementById("app"),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),ic=KIT.ic,mmss=KIT.mmss,low=KIT.low;
+const LIST=STEPS.flatMap(s=>LESSONS.filter(l=>l.unit===s.name)),byId=id=>LIST.find(l=>l.id===id);
+const mix=a=>{const o=[...a];for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
+let P={};try{P=JSON.parse(localStorage.getItem("roughin.student"))||{}}catch{}
+P={seen:[],best:{},last:"",...P};
+const keep=()=>{try{localStorage.setItem("roughin.student",JSON.stringify(P))}catch{}};
+const inStep=i=>LIST.filter(l=>l.unit===STEPS[i].name),qn=l=>(CHECKS[l.id]||[]).length;
+// a lamp comes on when every lesson in the step that a first job expects has been practiced
+const lit=i=>{const a=inStep(i);return a.some(l=>P.best[l.id])?a.every(l=>!l.core||!qn(l)||P.best[l.id])?2:1:0};
+const qs=l=>(CHECKS[l.id]||[]).map(([q,r,a,b,why])=>({q,r,o:mix([r,a,b]),why}));
+let Q=null; // the questions on the page now
+const quiz=(a,again)=>{Q={a,left:a.length,right:0,again};return a.map((x,i)=>`<fieldset class="q" data-i="${i}"><legend>${i+1}. ${esc(x.q)}</legend>${x.o.map((c,j)=>`<button class="opt" data-o="${j}"><span>${esc(c)}</span><i></i></button>`).join("")}<p class="soft" role="status"></p></fieldset>`).join("")+`<div id="score" role="status"></div>`};
+const back=(t="All lessons")=>`<div><a class="btn bare back" href="#">${ic("back")}${t}</a></div>`;
+const wordLink=x=>`<a href="#${x.id}">${esc(byId(x.id).title)}</a>`;
+const vid=l=>l.vid&&VIDEOS[l.vid]?l.vid:"";
+function home(){
+  document.title="Rough-In for students";
+  const n=LIST.filter(l=>P.best[l.id]).length,lt=byId(P.last),open=(lt||LIST[0]).unit,tile=(h,i,t,s)=>`<a class="tile" href="#${h}">${ic(i)}<b>${t}</b><span>${s}</span></a>`;
+  const card=l=>{const v=vid(l),b=P.best[l.id];return`<li><a class="les" href="#${l.id}"><span class="pic">${v?`<img src="videos/${v}.jpg" alt="" loading="lazy"><i>${mmss(VIDEOS[v])}</i>`:ic(KIT.STEPIC[STEPS.findIndex(s=>s.name===l.unit)])}${b?ic("check","tick"):""}</span><span><b>${esc(l.title)}</b><span class="g">${esc(l.goal)}</span>${b?`<span class="tags"><span class="pill done">Best: ${b} of ${qn(l)}</span></span>`:""}</span></a></li>`};
+  $.innerHTML=`<section class="stage warm"><div class="hero">${lt?`<p class="soft">Pick up where you left off</p><h1>${esc(lt.title)}</h1><p class="lead">${esc(lt.goal)}</p><div class="row"><a class="btn go big" href="#${lt.id}">Keep going</a>${n>1?`<a class="btn big" href="#mix">Practice what you've done</a>`:""}</div>`
+    :`<h1>From zero to a first job</h1><p class="lead">Watch a short video, learn the words, then check yourself. Use it before class, or to catch up on one you missed.</p><div class="row"><a class="btn go big" href="#${LIST[0].id}">Start with lesson one</a></div>`}
+    <p class="small soft">${n?`You've practiced ${n} of ${LIST.length} lessons. `:""}Finish a step's practice and its lamp comes on. Your progress stays on this device.</p></div>
+    ${KIT.lamps(STEPS.map((s,i)=>({n:s.name,lit:lit(i),now:s.name===open,at:`href="#step-${i+1}"`,tip:["Not started.","Partway through.","Done."][lit(i)]})),"a")}</section>
+  <div class="tiles">${tile("words","words","Word list","What every word means")}${tile("cards","cards","Flashcards","Quiz yourself on the words")}${tile("calc","calc","Calculators","Check your math, step by step")}${tile("videos","film","Videos",Object.keys(VIDEOS).length+" short ones, no sound")}</div>
+  ${STEPS.map((s,i)=>{const a=inStep(i),d=a.filter(l=>P.best[l.id]).length;
+    return`<details class="step" id="step-${i+1}"${s.name===open?" open":""}><summary><span class="stepno${d===a.length?" full":""}" style="--p:${Math.round(d/a.length*100)}">${i+1}</span><span><h2>${esc(s.name)}</h2><span class="small soft can">${esc(s.can)}</span></span><span class="count"><span class="c">${d?d+" of "+a.length+" practiced":a.length+" lessons"}</span>${ic("chev","chev")}</span></summary><ul class="lessons">${a.map(card).join("")}</ul><div class="row stepmore"><a class="btn" href="#mix-${i+1}">Practice this whole step</a></div></details>`}).join("")}`}
+function one(l){
+  const i=LIST.indexOf(l),b=LIST[i-1],n=LIST[i+1],v=vid(l),no=STEPS.findIndex(s=>s.name===l.unit)+1,ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;document.title=l.title+" | Rough-In";P.last=l.id;keep();
+  const practice=(CHECKS[l.id]||[]).length?`<section class="stack" id="practice"><h2>Check yourself</h2>${quiz(qs(l),()=>{one(l);document.getElementById("practice").scrollIntoView()})}</section>`:"";
+  $.innerHTML=`<div class="stack" style="margin-bottom:24px">${back()}<h1>${esc(l.title)}</h1><p class="lead">By the end you can: ${esc(low(l.goal))}</p><div class="tags"><span class="tag">Step ${no}: ${esc(l.unit)}</span>${P.best[l.id]?`<span class="pill done">Best: ${P.best[l.id]} of ${qn(l)}</span>`:""}</div></div>
+  ${v?`<div style="margin-bottom:26px">${KIT.theater(v,l.title)}</div>`:""}
+  <div class="detail"><div class="stack" style="gap:22px">${practice}
+    <section class="card stack tight"><h2>In the shop</h2><p>${esc(l.task)}</p>${l.done&&l.done.length?`<p style="margin-top:6px"><b>What your teacher checks</b></p>${ul(l.done)}`:""}<p class="small soft" style="margin-top:8px">Only do electrical work with your teacher there. Nothing on this page is a reason to open anything at home.</p></section></div>
+  <div class="side">${(l.know||[]).length?`<section class="card know"><h3>Key points</h3>${ul(l.know)}</section>`:""}${(l.words||[]).length?`<section class="card"><h3>Words to know</h3><dl class="words">${l.words.map(x=>`<div><dt>${esc(x.w)}</dt><dd>${esc(x.d||"")}</dd></div>`).join("")}</dl></section>`:""}</div></div>
+  <nav class="pager" aria-label="Lessons">${b?`<a class="btn" href="#${b.id}">${ic("back")}${esc(b.title)}</a>`:"<span></span>"}${n?`<a class="btn" href="#${n.id}">${esc(n.title)}${ic("right")}</a>`:""}</nav>`;
+  if(Q)Q.id=l.id;const e=$.querySelector("video");if(e)e.addEventListener("ended",()=>{if(!P.seen.includes(l.id)){P.seen.push(l.id);keep()}})}
+function mixed(i){ // ten questions from one step, or from everything they've practiced
+  const s=STEPS[i-1],a=LIST.filter(l=>s?l.unit===s.name:P.best[l.id]),t=s?"Step "+i+": "+s.name:"Everything you've done",pick=mix((a.length?a:LIST.slice(0,5)).flatMap(qs)).slice(0,10);document.title=t+" | Rough-In";
+  $.innerHTML=`<div class="narrow"><div class="stack" style="margin-bottom:22px">${back()}<h1>${esc(t)}</h1><p>${pick.length} questions, different every time.</p></div><section class="stack">${quiz(pick,()=>mixed(i))}</section></div>`}
+const PAGES={
+  words(){document.title="Word list | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:22px">${back()}<h1>Word list</h1><div><a class="btn go" href="#cards">${ic("cards")}Flashcards</a></div><label class="search">${ic("search")}<input type="search" id="wfind" placeholder="Find a word" aria-label="Find a word" autocomplete="off"></label>${KIT.letters()}</div><div class="card" id="gloss">${KIT.glossary("",wordLink)}</div>`},
+  cards(){document.title="Flashcards | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:22px">${back()}<h1>Flashcards</h1><p>Say the meaning out loud, then turn the card over.</p></div>${KIT.cards()}`},
+  calc(){document.title="Calculators | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:24px">${back()}<h1>Calculators</h1><p>Do the math yourself first. Then check your steps against these.</p></div>${KIT.calc()}`},
+  videos(){document.title="Videos | Rough-In";$.innerHTML=`<div class="stack">${back()}<h1>Videos</h1><p class="lead">About a minute each. There's no sound, so you can watch anywhere. Read along on the screen.</p></div>${STEPS.map((s,i)=>{const a=inStep(i).filter(vid);return a.length?`<section class="unit"><h2>${i+1}. ${esc(s.name)}</h2><div class="vids">${a.map(l=>`<figure class="vid">${KIT.player(l.vid,l.title)}<figcaption><b>${esc(l.title)}</b>${mmss(VIDEOS[l.vid])}, <a href="#${l.id}">open the lesson</a></figcaption></figure>`).join("")}</div></section>`:""}).join("")}`}};
+$.addEventListener("click",e=>{
+  const b=e.target.closest(".opt"),again=e.target.closest("[data-again]");if(again){const g=Q.again;scrollTo(0,0);g();$.focus({preventScroll:true});return}
+  if(!b||b.disabled)return;const f=b.closest(".q"),x=Q.a[+f.dataset.i],ok=x.o[+b.dataset.o]===x.r;
+  f.querySelectorAll(".opt").forEach((o,j)=>{o.disabled=true;if(x.o[j]===x.r){o.classList.add("right");o.lastChild.textContent="Right"}});if(!ok){b.classList.add("wrong");b.lastChild.textContent="Not this one"}
+  f.querySelector("p").textContent=x.why;Q.left--;if(ok)Q.right++;
+  if(!Q.left){const n=Q.a.length,all=Q.right===n,l=Q.id&&byId(Q.id),i=l?STEPS.findIndex(s=>s.name===l.unit):-1,was=STEPS.map((s,j)=>lit(j)===2);
+    if(l&&Q.right>=(P.best[l.id]||0)){P.best[l.id]=Math.max(1,Q.right);keep()}
+    document.getElementById("score").innerHTML=`<div class="stage warm" style="margin:0"><div class="stack"><p class="dsp" style="font-size:44px;font-weight:720;line-height:1">${Q.right} of ${n}</p><p>${all?"All right on the first try. If your teacher asked for this, show them this screen.":Q.right>=n*.7?"Close. Read the ones you missed, then try again.":"Go back over the key points, then try again."}</p><div><button class="btn go" data-again>Try again</button></div></div></div>`;
+    if(i>=0&&!was[i]&&lit(i)===2){const every=STEPS.every((s,j)=>lit(j)===2);setTimeout(()=>Show.step({i,lit:was,title:every?"All ten lamps on":"Step "+(i+1)+" practiced",text:every?"You've practiced every step. Now go show your teacher.":"Next, show your teacher you can "+low(STEPS[i].can)}),900)}}});
+document.addEventListener("input",e=>{if(e.target.id==="wfind")document.getElementById("gloss").innerHTML=KIT.glossary(e.target.value,wordLink)});
+function go(first){
+  const h=decodeURIComponent(location.hash.slice(1)),m=/^mix(?:-(\d+))?$/.exec(h),s=/^step-(\d+)$/.exec(h),l=LIST.find(x=>x.id===h||(h&&x.vid===h));Q=null;
+  $.classList.remove("enter");void $.offsetWidth;$.classList.add("enter");
+  m?mixed(+m[1]||0):l?one(l):Object.hasOwn(PAGES,h)?PAGES[h]():home();
+  if(s){const e=document.getElementById(h);if(e){e.open=true;e.scrollIntoView()}}else if(first!==true){scrollTo(0,0);$.focus({preventScroll:true})}}
+document.querySelectorAll("[data-mark]").forEach(e=>{e.outerHTML=KIT.mark});
+if(location.protocol==="https:"&&window.self===window.top&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+addEventListener("hashchange",()=>go());go(true);
