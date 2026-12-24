@@ -2,7 +2,7 @@
 
 Lessons and a class planner for high school electrical shop teachers. The goal is to take students from knowing nothing to being ready for a first job as a helper.
 
-- **Lessons:** ten steps, from the first day in the shop to getting hired. Each lesson has what to bring, what to show, the job for students and how to check it. There are 85, each with a short video, and most have a worksheet with an answer key. Search finds a lesson by any word in it.
+- **Lessons:** ten steps, from the first day in the shop to getting hired. Each lesson has what to bring, what to show, the job for students and how to check it. There are 85, each with a short video, and most have a worksheet with an answer key. Find looks through every word in them.
 - **Today:** a timed plan for each class, attendance, crews and a projector view.
 - **Year:** mark what you've taught and get a dated plan for the rest of the year. Start from the beginning or partway through.
 - **Sign-offs:** safety clearance and shop skills for every student.

@@ -44,7 +44,7 @@ let stepOn=get("roughin.step",false),loop=0;
 const segHtml=v=>{const a=L()[v]||[[0,""]];return a.map((x,i)=>`<i style="--w:${Math.max(.4,(i<a.length-1?a[i+1][0]:len(v))-x[0]).toFixed(2)}"></i>`).join("")};
 const player=(v,title,o={})=>`<div class="player" data-vid="${v}"><video playsinline muted preload="${o.pre||"none"}" poster="videos/${v}.jpg" src="videos/${v}.mp4" aria-label="Video: ${esc(title)}. It has no sound. The words are on the screen."></video><button class="hit" data-p="play" aria-label="Play the video: ${esc(title)}"><span>${ic("play")}</span></button><div class="ctl"><div class="segs" data-p="seek" aria-hidden="true">${segHtml(v)}</div><div class="r"><button data-p="prev" aria-label="Back one line">${ic("prev")}</button><button data-p="play" aria-label="Play or pause">${ic("play","pp")}</button><button data-p="next" aria-label="Forward one line">${ic("next")}</button><span class="tm">0:00 / ${mmss(len(v))}</span><span class="sp"></span><button data-p="step" aria-pressed="${stepOn}" aria-label="Stop after each line">${ic("step")}<span class="lbl">Stop after each line</span></button><button data-p="full" aria-label="Full screen">${ic("full")}</button></div></div></div>`;
 const lines=v=>{const a=L()[v];return a?`<ol>${a.map((x,i)=>`<li style="margin:0"><button class="line" data-p="line" data-i="${i}"><span class="n">${i+1}</span><span>${esc(x[1])}</span></button></li>`).join("")}</ol>`:""};
-const theater=(v,title)=>`<div class="theater">${player(v,title,{pre:"metadata"})}<div class="lines" role="group" aria-label="The words in this video">${lines(v)}</div></div>`;
+const theater=(v,title)=>`<div class="theater">${player(v,title,{pre:"metadata"})}<button class="readb" data-p="words" aria-expanded="false">${ic("list")}Read the words</button><div class="lines" role="group" aria-label="The words in this video">${lines(v)}</div></div>`;
 const at=(v,t)=>{const a=L()[v]||[[0]];let i=a.length-1;while(i>0&&a[i][0]>t+.02)i--;return i};
 const vOf=p=>p.querySelector("video");
 function paint(p){
@@ -65,13 +65,13 @@ function toLine(p,i){const v=vOf(p),a=L()[p.dataset.vid]||[[0]];i=Math.max(0,Mat
 function hop(p,d){const v=vOf(p),id=p.dataset.vid,i=at(id,v.currentTime);toLine(p,d>0?i+1:v.currentTime-(L()[id]||[[0]])[i][0]>1.4&&!p._ended?i:i-1)}
 function full(p){const v=vOf(p),on=document.fullscreenElement===p;try{if(on)document.exitFullscreen();else if(p.requestFullscreen)p.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}catch{}}
 document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-p]");if(!b||(b.dataset.p!=="line"&&!b.closest(".player")))return; // the app uses data-p on its own buttons too
+  const b=e.target.closest("[data-p]");if(!b||(b.dataset.p!=="line"&&b.dataset.p!=="words"&&!b.closest(".player")))return; // the app uses data-p on its own buttons too
   const box=b.closest(".theater"),p=b.closest(".player")||(box&&box.querySelector(".player"));if(!p)return;const v=vOf(p),k=b.dataset.p;
   if(k==="play")v.paused||v.ended?play(p):v.pause();
   if(k==="prev")hop(p,-1);if(k==="next")hop(p,1);
   if(k==="line"){toLine(p,+b.dataset.i);const r=p.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)p.scrollIntoView({block:"nearest",behavior:"smooth"})}
   if(k==="step"){stepOn=!stepOn;set("roughin.step",stepOn);document.querySelectorAll('.player [data-p="step"]').forEach(x=>x.setAttribute("aria-pressed",stepOn));arm(p,at(p.dataset.vid,v.currentTime))}
-  if(k==="full")full(p);
+  if(k==="full")full(p);if(k==="words"&&box)b.setAttribute("aria-expanded",box.classList.toggle("words"));
   if(k==="seek"){const s=[...p.querySelectorAll(".segs i")];const i=s.findIndex(x=>e.clientX<=x.getBoundingClientRect().right+2);toLine(p,i<0?s.length-1:i)}});
 for(const n of["play","pause","ended","seeked"])document.addEventListener(n,e=>{const p=e.target.closest&&e.target.closest(".player");if(p){paint(p);if(n==="play"){document.querySelectorAll(".player video").forEach(v=>{if(v!==e.target&&!v.paused)v.pause()});run()}}},true);
 // a video that can't load says so
@@ -86,7 +86,7 @@ function words(){if(WL)return WL;const m=new Map();
 const letter=w=>/^[a-z]/i.test(w)?w[0].toUpperCase():"#";
 function glossary(find,link){
   const q=String(find||"").trim().toLowerCase(),a=words().filter(x=>!q||x.w.toLowerCase().includes(q)||x.d.toLowerCase().includes(q));let last="";
-  return a.length?`<dl class="gloss">${a.map(x=>{const c=letter(x.w),id=c!==last?` id="w-${c==="#"?"num":c}"`:"";last=c;return`<div${id}><dt>${esc(x.w)}</dt><dd>${esc(x.d.charAt(0).toUpperCase()+x.d.slice(1).replace(/([^.!?])$/,"$1."))} ${link(x)}</dd></div>`}).join("")}</dl>`:`<p class="soft">No words match. Try a shorter one.</p>`}
+  return a.length?`<dl class="gloss">${a.map(x=>{const c=letter(x.w),id=c!==last?` id="w-${c==="#"?"num":c}"`:"";last=c;return`<div${id}><dt>${link(x)}</dt><dd>${esc(x.d.charAt(0).toUpperCase()+x.d.slice(1).replace(/([^.!?])$/,"$1."))}</dd></div>`}).join("")}</dl>`:`<p class="soft">No words match. Try a shorter one.</p>`}
 const letters=()=>`<nav class="abc" aria-label="Jump to a letter">${[...new Set(words().map(x=>letter(x.w)))].map(c=>`<a href="#w-${c==="#"?"num":c}" data-f="jump" data-id="w-${c==="#"?"num":c}">${c}</a>`).join("")}</nav>`;
 
 /* ---------------- flashcards ---------------- */

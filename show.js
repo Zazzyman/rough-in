@@ -129,7 +129,7 @@ function first(o){
 const kept=new Map();let warmed=false,eye=null;
 function wall(el,quiet){
   const W=el.clientWidth,H=el.clientHeight;if(W<60||H<40)return;
-  const r0=el.getBoundingClientRect(),L=[...el.querySelectorAll(".lamps li")].map(li=>{const s=li.querySelector(".spot"),b=s.getBoundingClientRect(),q=li.getBoundingClientRect();return{x:Math.round(b.left+b.width/2-r0.left),y:Math.round(b.top+b.height*.66-r0.top),top:Math.round(q.top-r0.top),v:li.querySelector(".lit")?1:li.querySelector(".half")?.4:0}});
+  const r0=el.getBoundingClientRect(),L=[...el.querySelectorAll(".lamps li")].filter(li=>li.getClientRects().length).map(li=>{const s=li.querySelector(".spot"),b=s.getBoundingClientRect(),q=li.getBoundingClientRect();return{x:Math.round(b.left+b.width/2-r0.left),y:Math.round(b.top+b.height*.66-r0.top),top:Math.round(q.top-r0.top),v:li.querySelector(".lit")?1:li.querySelector(".half")?.4:0}});
   const sig=[W,H,...L.map(l=>[l.x,l.y,l.v])].join();let c=kept.get(sig);
   const put=n=>{const o=el.querySelector(":scope>canvas.wall");if(o===n)return;if(o)o.remove();el.prepend(n)};
   if(c){put(c);return}

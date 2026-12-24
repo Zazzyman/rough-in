@@ -24,15 +24,15 @@ const svSeg=()=>`<div class="seg" role="group" aria-label="What to show">${SVIEW
 function vScores(c,ss){
   const ms=marks(c.id);
   if(!ms.length)return`<section class="card stack" style="max-width:640px"><h2>No scores yet</h2><p>Add a test, a worksheet or a grade for shop work. Type down the list of names, and the averages fill in.</p><div><button class="btn go" data-a="scores" data-k="sc0">${ic("plus")}Add scores</button></div></section>`;
-  return`<div class="row" style="margin-bottom:14px"><button class="btn go" data-a="scores" data-k="sc0">${ic("plus")}Add scores</button><button class="btn" data-a="copyscores" data-k="scc">Copy for your gradebook</button></div>
+  return`<div class="row" style="margin-bottom:14px"><button class="btn go" data-a="scores" data-k="sc0">${ic("plus")}Add scores</button><button class="btn" data-a="copyscores" data-k="scc">Copy for gradebook</button></div>
   <div class="scroll"><table class="marks"><thead><tr><th scope="col">Student</th><th scope="col" class="av">Average</th>${ms.map(m=>`<th scope="col"><button data-a="scores" data-id="${esc(m.id)}" data-k="mk${esc(m.id)}" aria-label="Change ${esc(m.name)}"><b>${esc(m.name)}</b><span>${fmt(m.date)}, out of ${m.out}</span></button></th>`).join("")}</tr></thead>
   <tbody>${ss.map(s=>{const v=stuAvg(s);return`<tr><th scope="row"><button data-a="openstu" data-id="${esc(s.id)}">${esc(s.name)}</button></th><td class="av"><b${v!==null&&v<65?' class="lowmark"':""}>${showPct(v)}</b></td>${ms.map(m=>`<td>${m.got[s.id]===undefined?'<span class="soft">–</span>':m.got[s.id]}</td>`).join("")}</tr>`}).join("")}</tbody>
   <tfoot><tr><th scope="row">Class</th><td class="av">${showPct(avgOf(ss.map(stuAvg)))}</td>${ms.map(m=>`<td>${showPct(avgOf(ss.map(s=>pct(m,s.id))))}</td>`).join("")}</tr></tfoot></table></div>
-  <p class="small soft" style="margin-top:12px">Everything counts the same here, and a blank doesn't count. Your school's gradebook does the official math.</p>`}
+  <p class="small soft" style="margin-top:12px">Every score counts the same. Blanks don't count.</p>`}
 function vDays(c,ss){
   const ds=metDays(c.id).slice(0,30),W={A:"absent",L:"late","":"here"};
   if(!ds.length)return`<section class="card stack" style="max-width:640px"><h2>No classes yet</h2><p>Mark who's here on the Today page. Each class you teach shows up here.</p><div><button class="btn go" data-a="look">Open Today</button></div></section>`;
-  return`<p class="small soft" style="margin-bottom:12px">Tap a square to fix it: here, absent, late. This is your own record. Take official attendance in your school's system.</p>
+  return`<p class="small soft" style="margin-bottom:12px">Tap a square to change it: here, absent or late. Your school's system has the official record.</p>
   <div class="scroll"><table class="marks att"><thead><tr><th scope="col">Student</th><th scope="col" class="av">Absent</th><th scope="col" class="av2">Late</th>${ds.map(d=>`<th scope="col"><span class="dd">${pd(d.date).toLocaleDateString("en-US",{weekday:"short"})}<b>${pd(d.date).getMonth()+1}/${pd(d.date).getDate()}</b></span></th>`).join("")}</tr></thead>
   <tbody>${ss.map(s=>{const a=attOf(s);return`<tr><th scope="row"><button data-a="openstu" data-id="${esc(s.id)}">${esc(s.name)}</button></th><td class="av">${a.gone.length||""}</td><td class="av2">${a.late.length||""}</td>${ds.map(d=>{const w=wasAt(d,s.id);return`<td><button class="at${w}" data-a="setday" data-id="${esc(s.id)}" data-d="${esc(d.id)}" data-k="at${esc(s.id+d.date)}" aria-label="${esc(s.name)}, ${fmt(d.date)}: ${W[w]}">${w}</button></td>`}).join("")}</tr>`}).join("")}</tbody></table></div>`}
 function recCards(s){ // the scores and attendance parts of one student's page
