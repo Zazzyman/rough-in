@@ -6,15 +6,17 @@ Lessons and a class planner for high school electrical shop teachers. The goal i
 - **Today:** a timed plan for each class, attendance, crews and a projector view.
 - **Year:** mark what you've taught and get a dated plan for the rest of the year. Start from the beginning or partway through.
 - **Sign-offs:** safety clearance and shop skills for every student.
-- **Students:** notes on each student, messages home, a catch-up list of what each one missed, and a skills list to print for job applications.
-- **To print:** worksheets and keys, quick checks and step tests in three versions, a safety test and agreement, a check-off sheet for your clipboard, a list of what to have ready, and a plan for a substitute that keeps the shop closed.
+- **Wiring bench:** wire a receptacle, pigtails, a switch, three-ways, a GFCI and a dryer on screen, turn on the breaker and see what happens. It can also hide a fault for students to find.
+- **Students:** notes on each student, scores, attendance, messages home, a catch-up list of what each one missed, and certificates and a skills list to print.
+- **To print:** worksheets and keys, quick checks and step tests in three versions, a safety test and agreement, a check-off sheet for your clipboard, a list of what to have ready, a weekly plan to turn in with New Jersey's career standards on it, and a plan for a substitute that keeps the shop closed.
 - **For the projector:** the plan with a timer, the videos, a warm-up review from past lessons and a team game.
 - **Calculators:** volts, amps, ohms and watts, breaker and wire size, box fill, pipe bends, pipe fill, voltage drop, and what something costs to run. Each one shows its steps.
 - **Word list:** what every word means, with flashcards.
+- **Find:** one box that finds any lesson, student, word, calculator or paper. Press Ctrl+K, or the magnifying glass.
 
 ## For students
 
-`student.html` has all the lessons in student form: key points, words to know, the videos, flashcards, the calculators, and practice questions that show the right answer and why. Finishing the practice for a step turns on its lamp. It's safe to share. It shows no class or student information, and a student's scores stay on their own device.
+`student.html` has all the lessons in student form: key points, words to know, the videos, the wiring bench, flashcards, the calculators, and practice questions that show the right answer and why. Finishing the practice for a step turns on its lamp. It's safe to share. It shows no class or student information, and a student's scores stay on their own device.
 
 The worksheet keys and tests are in this repository too, so a curious student could find them. Change the numbers, or write your own questions, for anything that counts toward a grade.
 
@@ -34,6 +36,9 @@ Follow your school's rules on student records. The lessons, worksheets, answer k
 
 - `index.html` and `app.js`: the app
 - `student.html` and `student.js`: the student page
+- `setup.js`: the guided set-up for a first class, and the Find box
+- `records.js`: scores, attendance, certificates and the weekly plan to turn in
+- `bench.js`: the wiring bench, on both pages
 - `kit.js`: the video player, word list, calculators and drawings both pages use
 - `look.css`: how everything looks
 - `show.js`: the opening scene and the ones that play when a step is finished

@@ -24,7 +24,7 @@ function home(){
     :`<h1>From zero to a first job</h1><p class="lead">Watch a short video, learn the words, then check yourself. Use it before class, or to catch up on one you missed.</p><div class="row"><a class="btn go big" href="#${LIST[0].id}">Start with lesson one</a></div>`}
     <p class="small soft">${n?`You've practiced ${n} of ${LIST.length} lessons. `:""}Finish a step's practice and its lamp comes on. Your progress stays on this device.</p></div>
     ${KIT.lamps(STEPS.map((s,i)=>({n:s.name,lit:lit(i),now:s.name===open,at:`href="#step-${i+1}"`,tip:["Not started.","Partway through.","Done."][lit(i)]})),"a")}</section>
-  <div class="tiles">${tile("words","words","Word list","What every word means")}${tile("cards","cards","Flashcards","Quiz yourself on the words")}${tile("calc","calc","Calculators","Check your math, step by step")}${tile("videos","film","Videos",Object.keys(VIDEOS).length+" short ones, no sound")}</div>
+  <div class="tiles">${tile("bench","bolt","Wiring bench",BENCH.done()?BENCH.done()+" of "+BENCH.jobs.length+" jobs done":"Wire it, then turn it on")}${tile("words","words","Word list","What every word means")}${tile("cards","cards","Flashcards","Quiz yourself on the words")}${tile("calc","calc","Calculators","Check your math, step by step")}${tile("videos","film","Videos",Object.keys(VIDEOS).length+" short ones, no sound")}</div>
   ${STEPS.map((s,i)=>{const a=inStep(i),d=a.filter(l=>P.best[l.id]).length;
     return`<details class="step" id="step-${i+1}"${s.name===open?" open":""}><summary><span class="stepno${d===a.length?" full":""}" style="--p:${Math.round(d/a.length*100)}">${i+1}</span><span><h2>${esc(s.name)}</h2><span class="small soft can">${esc(s.can)}</span></span><span class="count"><span class="c">${d?d+" of "+a.length+" practiced":a.length+" lessons"}</span>${ic("chev","chev")}</span></summary><ul class="lessons">${a.map(card).join("")}</ul><div class="row stepmore"><a class="btn" href="#mix-${i+1}">Practice this whole step</a></div></details>`}).join("")}`}
 function one(l){
@@ -32,7 +32,7 @@ function one(l){
   const practice=(CHECKS[l.id]||[]).length?`<section class="stack" id="practice"><h2>Check yourself</h2>${quiz(qs(l),()=>{one(l);document.getElementById("practice").scrollIntoView()})}</section>`:"";
   $.innerHTML=`<div class="stack" style="margin-bottom:24px">${back()}<h1>${esc(l.title)}</h1><p class="lead">By the end you can: ${esc(low(l.goal))}</p><div class="tags"><span class="tag">Step ${no}: ${esc(l.unit)}</span>${P.best[l.id]?`<span class="pill done">Best: ${P.best[l.id]} of ${qn(l)}</span>`:""}</div></div>
   ${v?`<div style="margin-bottom:26px">${KIT.theater(v,l.title)}</div>`:""}
-  <div class="detail"><div class="stack" style="gap:22px">${practice}
+  <div class="detail"><div class="stack" style="gap:22px">${BENCH.of(l.id)?`<a class="tile" href="#bench-${BENCH.of(l.id)}">${ic("bolt")}<b>Wire it on screen</b><span>Connect the wires, turn on the breaker, and see if you got it right.</span></a>`:""}${practice}
     <section class="card stack tight"><h2>In the shop</h2><p>${esc(l.task)}</p>${l.done&&l.done.length?`<p style="margin-top:6px"><b>What your teacher checks</b></p>${ul(l.done)}`:""}<p class="small soft" style="margin-top:8px">Only do electrical work with your teacher there. Nothing on this page is a reason to open anything at home.</p></section></div>
   <div class="side">${(l.know||[]).length?`<section class="card know"><h3>Key points</h3>${ul(l.know)}</section>`:""}${(l.words||[]).length?`<section class="card"><h3>Words to know</h3><dl class="words">${l.words.map(x=>`<div><dt>${esc(x.w)}</dt><dd>${esc(x.d||"")}</dd></div>`).join("")}</dl></section>`:""}</div></div>
   <nav class="pager" aria-label="Lessons">${b?`<a class="btn" href="#${b.id}">${ic("back")}${esc(b.title)}</a>`:"<span></span>"}${n?`<a class="btn" href="#${n.id}">${esc(n.title)}${ic("right")}</a>`:""}</nav>`;
@@ -43,6 +43,7 @@ function mixed(i){ // ten questions from one step, or from everything they've pr
 const PAGES={
   words(){document.title="Word list | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:22px">${back()}<h1>Word list</h1><div><a class="btn go" href="#cards">${ic("cards")}Flashcards</a></div><label class="search">${ic("search")}<input type="search" id="wfind" placeholder="Find a word" aria-label="Find a word" autocomplete="off"></label>${KIT.letters()}</div><div class="card" id="gloss">${KIT.glossary("",wordLink)}</div>`},
   cards(){document.title="Flashcards | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:22px">${back()}<h1>Flashcards</h1><p>Say the meaning out loud, then turn the card over.</p></div>${KIT.cards()}`},
+  bench(){document.title="Wiring bench | Rough-In";$.innerHTML=`<div class="benchtop">${back()}<h1>Wiring bench</h1><p>Tap a wire, then tap where it goes. Turn on the breaker and see what happens. You can't break anything here.</p></div>${BENCH.html()}`},
   calc(){document.title="Calculators | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:24px">${back()}<h1>Calculators</h1><p>Do the math yourself first. Then check your steps against these.</p></div>${KIT.calc()}`},
   videos(){document.title="Videos | Rough-In";$.innerHTML=`<div class="stack">${back()}<h1>Videos</h1><p class="lead">About a minute each. There's no sound, so you can watch anywhere. Read along on the screen.</p></div>${STEPS.map((s,i)=>{const a=inStep(i).filter(vid);return a.length?`<section class="unit"><h2>${i+1}. ${esc(s.name)}</h2><div class="vids">${a.map(l=>`<figure class="vid">${KIT.player(l.vid,l.title)}<figcaption><b>${esc(l.title)}</b>${mmss(VIDEOS[l.vid])}, <a href="#${l.id}">open the lesson</a></figcaption></figure>`).join("")}</div></section>`:""}).join("")}`}};
 $.addEventListener("click",e=>{
@@ -52,13 +53,14 @@ $.addEventListener("click",e=>{
   f.querySelector("p").textContent=x.why;Q.left--;if(ok)Q.right++;
   if(!Q.left){const n=Q.a.length,all=Q.right===n,l=Q.id&&byId(Q.id),i=l?STEPS.findIndex(s=>s.name===l.unit):-1,was=STEPS.map((s,j)=>lit(j)===2);
     if(l&&Q.right>=(P.best[l.id]||0)){P.best[l.id]=Math.max(1,Q.right);keep()}
-    document.getElementById("score").innerHTML=`<div class="stage warm" style="margin:0"><div class="stack"><p class="dsp" style="font-size:44px;font-weight:720;line-height:1">${Q.right} of ${n}</p><p>${all?"All right on the first try. If your teacher asked for this, show them this screen.":Q.right>=n*.7?"Close. Read the ones you missed, then try again.":"Go back over the key points, then try again."}</p><div><button class="btn go" data-again>Try again</button></div></div></div>`;
+    document.getElementById("score").innerHTML=`<div class="stage warm" style="margin:0"><div class="stack"><p class="dsp" style="font-size:44px;font-weight:720;line-height:1">${Q.right} of ${n}</p><p>${all?"All right on the first try. If your teacher asked for this, show them this screen.":Q.right>=n*.7?"Close. Read the ones you missed, then try again.":"Go back over the key points, then try again."}</p><div><button class="btn go" data-again>Try again</button></div></div></div>`;Show.walls();
     if(i>=0&&!was[i]&&lit(i)===2){const every=STEPS.every((s,j)=>lit(j)===2);setTimeout(()=>Show.step({i,lit:was,title:every?"All ten lamps on":"Step "+(i+1)+" practiced",text:every?"You've practiced every step. Now go show your teacher.":"Next, show your teacher you can "+low(STEPS[i].can)}),900)}}});
 document.addEventListener("input",e=>{if(e.target.id==="wfind")document.getElementById("gloss").innerHTML=KIT.glossary(e.target.value,wordLink)});
 function go(first){
-  const h=decodeURIComponent(location.hash.slice(1)),m=/^mix(?:-(\d+))?$/.exec(h),s=/^step-(\d+)$/.exec(h),l=LIST.find(x=>x.id===h||(h&&x.vid===h));Q=null;
+  const h=decodeURIComponent(location.hash.slice(1)),m=/^mix(?:-(\d+))?$/.exec(h),s=/^step-(\d+)$/.exec(h),w=/^bench-(\w+)$/.exec(h),l=LIST.find(x=>x.id===h||(h&&x.vid===h));Q=null;
   $.classList.remove("enter");void $.offsetWidth;$.classList.add("enter");
-  m?mixed(+m[1]||0):l?one(l):Object.hasOwn(PAGES,h)?PAGES[h]():home();
+  if(w)BENCH.pick(w[1]);
+  m?mixed(+m[1]||0):w?PAGES.bench():l?one(l):Object.hasOwn(PAGES,h)?PAGES[h]():home();Show.walls();
   if(s){const e=document.getElementById(h);if(e){e.open=true;e.scrollIntoView()}}else if(first!==true){scrollTo(0,0);$.focus({preventScroll:true})}}
 document.querySelectorAll("[data-mark]").forEach(e=>{e.outerHTML=KIT.mark});
 if(location.protocol==="https:"&&window.self===window.top&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

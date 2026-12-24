@@ -4,7 +4,7 @@
 const KIT=(()=>{
 "use strict";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const mmss=n=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0"),low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const mmss=n=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0"),low=s=>/^[A-Z][A-Z0-9]/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1);
 const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch{return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 
 /* ---------------- icons ---------------- */
@@ -32,9 +32,9 @@ const STEPIC=["shield","tool","bolt","hammer","bulb","panel","pipe","plan","prob
 const mark=`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a353a"/><stop offset="1" stop-color="#0b1012"/></linearGradient><radialGradient id="mg"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="url(#mk)"/><circle cx="35" cy="38" r="25" fill="url(#mg)"/><path d="M0 15h29a6 6 0 0 1 6 6v3" fill="none" stroke="#ffc21f" stroke-width="5"/><g class="bulb"><path d="M29.500 23.500h11v5h-11z" fill="#d9a94f"/><path d="M30.500 28.500c0 3-6.500 5-6.500 12a11 11 0 0 0 22 0c0-7-6.500-9-6.500-12z" fill="#ffe59c"/><path d="M31.500 41l2-4 2.500 4 2.500-4" fill="none" stroke="#b86b00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 
 /* ---------------- ten lamps ---------------- */
-const bulb=`<svg viewBox="0 0 56 88" aria-hidden="true"><defs><radialGradient id="kh"><stop offset="0" stop-color="#ffd569" stop-opacity=".8"/><stop offset=".45" stop-color="#ffb52e" stop-opacity=".26"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="28" cy="60" r="46" fill="url(#kh)"/><path d="M28 0v31" stroke="#0a0d0e" stroke-width="3.400"/><path d="M28 0v31" stroke="#4d595e" stroke-width="1.600"/><rect x="21.500" y="29" width="13" height="10" rx="2" fill="#b98f45"/><path d="M21.500 32.500h13M21.500 35.800h13" stroke="#6b4d18" stroke-width="1"/><path class="glass" d="M22.500 39c0 4.500-9.500 7.500-9.500 18.500a15 15 0 0 0 30 0C43 46.500 33.500 43.500 33.500 39z"/><path class="fil" d="M25 39l-2 16 2.600 4 2.400-4 2.400 4 2.600-4-2-16"/></svg>`;
+// The wood, the cable and the lamps themselves are drawn behind this by Show.wall. These are the buttons over them.
 // a: [{n:name, lit:0 off / 1 part way / 2 on, now, at:attributes, tip}]
-const lamps=(a,el="button")=>`<ol class="lamps">${a.map((x,i)=>`<li class="${x.lit===2?"fed":""}"><${el} ${x.at} class="${["","half","lit"][x.lit]}${x.now?" now":""}" aria-label="Step ${i+1}, ${esc(x.n)}. ${esc(x.tip||"")}">${bulb}<span>${esc(x.n)}</span><b>${i+1}</b></${el}></li>`).join("")}</ol>`;
+const lamps=(a,el="button")=>`<ol class="lamps">${a.map((x,i)=>`<li class="${x.lit===2?"fed":""}"><${el} ${x.at} class="${["","half","lit"][x.lit]}${x.now?" now":""}" aria-label="Step ${i+1}, ${esc(x.n)}. ${esc(x.tip||"")}"><i class="spot"></i><span>${esc(x.n)}</span><b>${i+1}</b></${el}></li>`).join("")}</ol>`;
 
 /* ---------------- video player ---------------- */
 // One line of words at a time: skip back and forward by line, or stop after each one to talk about it.

@@ -124,4 +124,44 @@ function first(o){
   const k=o.key||"open",d=new Date(),t=d.toDateString(),day=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(s.off||s[k]===t||(run&&run.date===day))return;
   try{localStorage.setItem("roughin.show",JSON.stringify({...s,[k]:t}))}catch{return}
   open({short:!!s[k],sub:o.sub})}
-return{open,step,card,first,still}})();
+/* The stud wall behind the dark sections. Any .stage gets one. If it holds the ten lamps, each hangs in its own bay
+   and lights the wood around it. The picture is kept and reused until the size or a lamp changes. */
+const kept=new Map();let warmed=false,eye=null;
+function wall(el,quiet){
+  const W=el.clientWidth,H=el.clientHeight;if(W<60||H<40)return;
+  const r0=el.getBoundingClientRect(),L=[...el.querySelectorAll(".lamps li")].map(li=>{const s=li.querySelector(".spot"),b=s.getBoundingClientRect(),q=li.getBoundingClientRect();return{x:Math.round(b.left+b.width/2-r0.left),y:Math.round(b.top+b.height*.66-r0.top),top:Math.round(q.top-r0.top),v:li.querySelector(".lit")?1:li.querySelector(".half")?.4:0}});
+  const sig=[W,H,...L.map(l=>[l.x,l.y,l.v])].join();let c=kept.get(sig);
+  const put=n=>{const o=el.querySelector(":scope>canvas.wall");if(o===n)return;if(o)o.remove();el.prepend(n)};
+  if(c){put(c);return}
+  c=document.createElement("canvas");c.className="wall";c.setAttribute("aria-hidden","true");
+  const k=Math.min(Math.max(1,devicePixelRatio||1),2,Math.sqrt(3.4e6/(W*H))),w=c.width=Math.round(W*k),h=c.height=Math.round(H*k),g=c.getContext("2d"),X=textures();
+  // one bay for each lamp, or an even spread
+  const rows=[...new Set(L.map(l=>l.top))],row=L.filter(l=>l.top===rows[0]),pitch=(row.length>1?(row[row.length-1].x-row[0].x)/(row.length-1):W/Math.max(3,Math.round(W/118)))*k,x0=(row.length?row[0].x*k:0)-pitch/2,s=pitch/PITCH,sw=SW*s*(row.length&&pitch/k<80?.8:1),cx=w*.5;
+  const base=cv(w,h),b=base.getContext("2d"),tw=570*s,th=900*s,dep=x=>(cx-x)*.055; // dep: how far a stud's side shows
+  for(let y=0;y<h;y+=th)for(let x=x0%tw-tw;x<w;x+=tw)b.drawImage(X.back,x,y,tw+1,th+1);
+  const runs=rows.length?rows.map(t=>t*k):[];
+  const studs=[];for(let x=x0-Math.ceil((x0+pitch)/pitch)*pitch;x<w+pitch;x+=pitch)studs.push(x);
+  studs.forEach(x=>{b.fillStyle="rgba(8,4,1,.42)";b.fillRect(x-sw/2-7*s,0,sw+22*s,h)});
+  runs.forEach(y=>{const run=(n,col,dy)=>{b.fillStyle=col;b.fillRect(0,y+dy*s-n*s/2,w,n*s)};run(26,"rgba(0,0,0,.4)",13);run(19,"#8a6400",0);run(15.5,"#f0b90f",0);run(4,"rgba(255,246,196,.7)",-3.4)});
+  studs.forEach((x,i)=>{const d=dep(x),e=d>0?x+sw/2:x-sw/2;b.fillStyle="#5f4122";b.fillRect(Math.min(e,e+d),0,Math.abs(d),h);b.drawImage(X.studs[((i%3)+3)%3],0,0,SW,Math.min(776,h/s),x-sw/2,0,sw,h);
+    runs.forEach(y=>{b.fillStyle="#2c1a0a";b.beginPath();b.ellipse(x,y,14*s,15*s,0,0,7);b.fill();b.fillStyle="#c18f08";b.beginPath();b.ellipse(x,y,9*s,10*s,0,0,7);b.fill();b.fillStyle="#f6c832";b.fillRect(x-8.5*s,y-7.5*s,17*s,15*s)})});
+  const lm=cv(320,Math.max(20,Math.round(320*h/w))),q=lm.getContext("2d"),lw=320/w,big=Math.max(w,h*1.4),R=Math.min(17,pitch/k*.2)*k;
+  function paint(on){
+    g.globalCompositeOperation="source-over";g.drawImage(base,0,0);
+    q.globalCompositeOperation="source-over";q.fillStyle="rgb(35,43,52)";q.fillRect(0,0,320,lm.height);q.globalCompositeOperation="lighter";
+    const spot=(x,y,r,a,col)=>{if(a<=.004)return;const z=q.createRadialGradient(x*lw,y*lw,0,x*lw,y*lw,r*lw);for(const[p,f]of[[0,1],[.2,.8],[.45,.42],[.72,.14],[1,0]])z.addColorStop(p,`rgba(${col},${(f*a).toFixed(3)})`);q.fillStyle=z;q.fillRect(0,0,320,lm.height)};
+    spot(w*.9,-h*.12,big*.72,.58,"255,190,112"); // a work light up in the corner
+    L.forEach((l,i)=>spot(l.x*k,l.y*k,pitch*2.1,l.v*on(i)*.62,"255,196,112"));
+    g.globalCompositeOperation="multiply";g.imageSmoothingQuality="high";g.drawImage(lm,0,0,w,h);g.globalCompositeOperation="source-over";
+    const sh=g.createLinearGradient(0,0,w,0);sh.addColorStop(0,"rgba(7,11,13,.62)");sh.addColorStop(.5,"rgba(7,11,13,.34)");sh.addColorStop(1,"rgba(7,11,13,0)");g.fillStyle=sh;g.fillRect(0,0,w,h);
+    g.globalCompositeOperation="lighter";const glow=(x,y,r,st,col)=>{const z=g.createRadialGradient(x,y,0,x,y,r);st.forEach(([a,o])=>z.addColorStop(a,`rgba(${col},${o})`));g.fillStyle=z;g.fillRect(x-r,y-r,r*2,r*2)};
+    L.forEach((l,i)=>{g.globalCompositeOperation="source-over";cord(g,l.x*k,l.top*k,l.y*k,R/46,46);g.globalCompositeOperation="lighter";bulb(g,l.x*k,l.y*k,R,l.v*on(i),(x,y,r,st,col)=>glow(x,y,Math.min(r,R*5.4),st,col));
+      if(!l.v){g.globalCompositeOperation="source-over";g.strokeStyle="rgba(196,212,220,.34)";g.lineWidth=1.1*k;g.beginPath();g.arc(l.x*k,l.y*k+R*.05,R*.98,-.35,Math.PI+.35);g.stroke()}})}
+  put(c);kept.set(sig,c);if(kept.size>8)kept.delete(kept.keys().next().value);
+  const lit=L.some(l=>l.v);
+  if(!lit||warmed||quiet||still()){paint(()=>1);return}
+  warmed=true;const n=L.filter(l=>l.v).length,gap=Math.min(.16,1.3/n);let t0=0;paint(()=>0);
+  const go=now=>{if(!t0)t0=now;const t=(now-t0)/1000-.25;paint(i=>warm(t,i*gap));if(t<n*gap+1.2&&c.isConnected)requestAnimationFrame(go);else paint(()=>1)};
+  if(document.getElementById("show")){const w8=setInterval(()=>{const o=document.getElementById("show");if(!o||o.classList.contains("out")){clearInterval(w8);requestAnimationFrame(go)}},120)}else requestAnimationFrame(go)}
+const walls=()=>{if(!eye&&typeof ResizeObserver!=="undefined")eye=new ResizeObserver(a=>a.forEach(e=>{if(e.target.isConnected)wall(e.target,true);else eye.unobserve(e.target)}));document.querySelectorAll(".stage").forEach(e=>{try{wall(e);if(eye&&!e._w){e._w=1;eye.observe(e)}}catch{}})};
+return{open,step,card,first,still,wall,walls}})();

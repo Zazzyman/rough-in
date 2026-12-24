@@ -68,7 +68,7 @@ const mc=(list,seed,key)=>`<ol class="q mc">${list.map(x=>{const o=mix([x.r,...x
 
 const head=(t,side="")=>`<div class="hd"><h1>${esc(t)}</h1><span>${side}</span></div>`;
 const VER=["A","B","C"];
-const low=s=>s.charAt(0).toLowerCase()+s.slice(1),dot=s=>/[.!?]$/.test(s)?s:s+".",quo=s=>`“${dot(s)}”`;
+const low=s=>/^[A-Z][A-Z0-9]/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1),dot=s=>/[.!?]$/.test(s)?s:s+".",quo=s=>`“${dot(s)}”`;
 
 /* ---- what can print. Each returns {t: title, use: a note for the teacher, key: true if there's an answer key, h: the page} ---- */
 const PAPER={
@@ -127,7 +127,8 @@ function vPaper(){
   const p=V.paper,x=PAPER[p.k](p,!!p.key),pr=standalone(),sv=!pr&&S.downloads,seg=(k,a,cur)=>`<div class="seg" role="group" aria-label="${k==="ver"?"Version":"Which lessons"}">${a.map(([v,t])=>`<button data-a="pset" data-n="${k}" data-v="${v}" data-k="ps${k}${v}" aria-pressed="${v===cur}">${t}</button>`).join("")}</div>`;
   return`<div class="stack noprint" style="margin-bottom:24px"><div><button class="btn bare" data-a="unpaper" data-k="unpaper" style="padding-left:0">Back</button></div><h1>${esc(x.t)}</h1><p>${esc(x.use||"")}</p>
   <div class="row">${pr?`<button class="btn go" data-a="print" data-k="print">Print</button>`:sv?`<button class="btn go" data-a="saveprint" data-k="print">Save to print</button>`:""}${x.key?`<button class="btn" data-a="pkey" data-k="pkey" aria-pressed="${!!p.key}">${p.key?"Hide the answers":"Show the answers"}</button>`:""}<button class="btn" data-a="pcopy" data-k="pcopy">Copy</button>${x.also?`<button class="btn" data-a="paper" data-p="${x.also[0]}" data-id="${esc(p.id)}">${x.also[1]}</button>`:""}
-    ${x.ver?seg("ver",VER.map((v,i)=>[i,"Version "+v]),p.ver||0):""}${x.part?seg("whole",[[0,"Taught so far"],[1,"Whole step"]],p.whole||0):""}</div>
+    ${x.ver?seg("ver",VER.map((v,i)=>[i,"Version "+v]),p.ver||0):""}${x.part?seg("whole",[[0,"Taught so far"],[1,"Whole step"]],p.whole||0):""}${x.week?`<button class="btn" data-a="pset" data-n="wk" data-v="${x.week[0]-1}" data-k="wk0">${ic("back")}Week before</button><button class="btn" data-a="pset" data-n="wk" data-v="${x.week[0]+1}" data-k="wk1">Week after${ic("right")}</button>`:""}</div>
+  ${x.pick&&x.pick.length>1?`<div class="chips" role="group" aria-label="Which one">${x.pick.map(([v,t])=>`<button class="chip cls" data-a="pset" data-n="what" data-v="${v}" data-k="pw${v}" aria-pressed="${v===x.cur}">${esc(t)}</button>`).join("")}</div>`:""}
   ${x.key?`<p class="small soft">${p.key?"This is the answer key. Hide the answers to print the student copy.":"This is the student copy. Show the answers to print a key."}</p>`:""}${sv?`<p class="small soft">Saves a page you can open in any browser and print.</p>`:""}</div>
   <article class="paper" id="paper" aria-label="${esc(x.t)}">${x.h}</article>`}
 async function savePrint(){
