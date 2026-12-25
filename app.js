@@ -739,7 +739,7 @@ const A={
     if(standalone()){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);ok();toast("Backup saved to your downloads");return 0}
     toast(await copy(t)?"Backup copied. Paste it into a file or note.":"Couldn't make a backup here");return 0}
 };
-Object.assign(DLG,RECDLG,COURSEDLG);Object.assign(A,RECA,COURSEA,SETA); // the parts in records.js, course.js and setup.js
+Object.assign(DLG,RECDLG,COURSEDLG,SHOPDLG);Object.assign(A,RECA,COURSEA,SHOPA,SETA); // the parts in records.js, course.js, shop.js and setup.js
 document.addEventListener("click",async e=>{const el=e.target.closest("[data-a]");if(!el)return;const f=A[el.dataset.a];if(!f)return;const r=f(el.dataset,el);if(r instanceof Promise)await r;else if(r!==0)render()});
 document.addEventListener("change",async e=>{const el=e.target,c=el.dataset?el.dataset.c:"";
   if(c==="skill"){V.skill=el.value;render()}
