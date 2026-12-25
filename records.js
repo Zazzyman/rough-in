@@ -12,12 +12,12 @@ const stuAvg=s=>avgOf(marks(s.cls).map(m=>pct(m,s.id)));
 const showPct=v=>v===null?"–":v+"%";
 
 /* ---- attendance: days this class was taught in the app, newest first ---- */
-const metDays=c=>all("day").filter(d=>d.cls===c&&d.lesson&&d.date>=since(c)&&(d.date<today()||d.date===today())).sort((a,b)=>b.date.localeCompare(a.date));
+const metDays=c=>all("day").filter(d=>d.cls===c&&(d.lesson||(d.absent||[]).length||(d.late||[]).length)&&(!d.plan||d.date<today()&&taught(d))&&d.date>=since(c)&&d.date<=today()).sort((a,b)=>b.date.localeCompare(a.date));
 const wasAt=(d,id)=>(d.absent||[]).includes(id)?"A":(d.late||[]).includes(id)?"L":"";
 function turnAt(d,id){ // here, then absent, then late, then here again
   const w=wasAt(d,id),no=a=>(a||[]).filter(x=>x!==id);
   return{absent:w===""?[...no(d.absent),id]:no(d.absent),late:w==="A"?[...no(d.late),id]:no(d.late)}}
-function attOf(s){const a=metDays(s.cls);return{n:a.length,gone:a.filter(d=>wasAt(d,s.id)==="A"),late:a.filter(d=>wasAt(d,s.id)==="L")}}
+function attOf(s){const a=metDays(s.cls).filter(d=>d.date>=(s.since||""));return{n:a.length,gone:a.filter(d=>wasAt(d,s.id)==="A"),late:a.filter(d=>wasAt(d,s.id)==="L")}}
 
 const SVIEWS=[["","Everyone"],["scores","Scores"],["days","Attendance"]];
 const svSeg=()=>`<div class="seg" role="group" aria-label="What to show">${SVIEWS.map(([v,t])=>`<button data-a="sview" data-v="${v}" data-k="sv${v}" aria-pressed="${(V.sv||"")===v}">${t}</button>`).join("")}</div>`;
@@ -34,19 +34,20 @@ function vDays(c,ss){
   if(!ds.length)return`<section class="card stack" style="max-width:640px"><h2>No classes yet</h2><p>Mark who's here on the Today page. Each class you teach shows up here.</p><div><button class="btn go" data-a="look">Open Today</button></div></section>`;
   return`<p class="small soft" style="margin-bottom:12px">Tap a square to change it: here, absent or late. Your school's system has the official record.</p>
   <div class="scroll"><table class="marks att"><thead><tr><th scope="col">Student</th><th scope="col" class="av">Absent</th><th scope="col" class="av2">Late</th>${ds.map(d=>`<th scope="col"><span class="dd">${pd(d.date).toLocaleDateString("en-US",{weekday:"short"})}<b>${pd(d.date).getMonth()+1}/${pd(d.date).getDate()}</b></span></th>`).join("")}</tr></thead>
-  <tbody>${ss.map(s=>{const a=attOf(s);return`<tr><th scope="row"><button data-a="openstu" data-id="${esc(s.id)}">${esc(s.name)}</button></th><td class="av">${a.gone.length||""}</td><td class="av2">${a.late.length||""}</td>${ds.map(d=>{const w=wasAt(d,s.id);return`<td><button class="at${w}" data-a="setday" data-id="${esc(s.id)}" data-d="${esc(d.id)}" data-k="at${esc(s.id+d.date)}" aria-label="${esc(s.name)}, ${fmt(d.date)}: ${W[w]}">${w}</button></td>`}).join("")}</tr>`}).join("")}</tbody></table></div>`}
+  <tbody>${ss.map(s=>{const a=attOf(s);return`<tr><th scope="row"><button data-a="openstu" data-id="${esc(s.id)}">${esc(s.name)}</button></th><td class="av">${a.gone.length||""}</td><td class="av2">${a.late.length||""}</td>${ds.map(d=>{const w=wasAt(d,s.id);return d.date<(s.since||"")?`<td><span class="soft" aria-label="Not in the class yet">–</span></td>`:`<td><button class="at${w}" data-a="setday" data-id="${esc(s.id)}" data-d="${esc(d.id)}" data-k="at${esc(s.id+d.date)}" aria-label="${esc(s.name)}, ${fmt(d.date)}: ${W[w]}">${w}</button></td>`}).join("")}</tr>`}).join("")}</tbody></table></div>`}
 function recCards(s){ // the scores and attendance parts of one student's page
   const ms=marks(s.cls).filter(m=>pct(m,s.id)!==null),a=attOf(s),v=stuAvg(s);
   return(ms.length?`<section class="card"><div class="row between"><h3>Scores</h3><b style="font-size:20px">${showPct(v)}</b></div>${ms.slice(0,6).map(m=>`<div class="toolrow"><span>${esc(m.name)}<br><span class="small soft">${fmt(m.date)}</span></span><span class="num">${m.got[s.id]} of ${m.out}</span></div>`).join("")}${ms.length>6?`<p class="small soft">${plural(ms.length-6,"older score")} on the Scores page.</p>`:""}</section>`:"")
   +(a.n?`<section class="card"><h3>Attendance</h3><p>Here for ${a.n-a.gone.length} of ${a.n===1?"1 class":a.n+" classes"}${a.late.length?`, late to ${a.late.length}`:""}.</p>${a.gone.length?`<p class="small soft">Absent ${esc(a.gone.slice(0,8).map(d=>fmt(d.date)).join(", "))}${a.gone.length>8?" and earlier":""}</p>`:""}</section>`:"")}
 
 const RECDLG={
-  scores(a){const c=cls(),m=a.id?get(a.id):null,ss=studs(c.id);return{title:m?"Change scores":"Add scores",go:"Save scores",
+  scores(a){const c=cls(),m=a.id?get(a.id):null,ss=studs(c.id);let extra="";return{title:m?"Change scores":"Add scores",go:"Save scores",
     body:inp("name","What was it?",m?m.name:a.name||"",{ph:"Step 4 test, box layout, daily shop work"})+`<div class="two"><label class="field"><span>Kind</span><select name="kind" id="f-kind" style="width:100%">${KINDS.map(k=>`<option${k===(m?m.kind:a.kind||"Shop work")?" selected":""}>${k}</option>`).join("")}</select></label>${inp("out","Out of",m?m.out:a.out||10,{type:"number"})}</div>${inp("date","Date",m?m.date:today(),{type:"date"})}`
       +(ss.length?`<div class="scorelist"><p class="small soft">Type a score and press Enter to go to the next name. Leave it blank if they didn't do it yet.</p>${ss.map(s=>`<label><span>${esc(s.name)}</span><input type="number" inputmode="decimal" step="any" min="0" class="sc" name="g_${esc(s.id)}" id="f-g_${esc(s.id)}" value="${m&&m.got[s.id]!==undefined?m.got[s.id]:""}" autocomplete="off"></label>`).join("")}</div>`:`<p>Add students to this class first.</p>`),
     extra:m?`<button type="button" class="btn bare danger" data-a="delscores" data-id="${esc(m.id)}">Delete these scores</button>`:"",
-    save(f){const out=+f.out,got={};if(!f.name.trim())return"Say what it was, so you can find it later.";if(!(out>0&&out<=1000))return"“Out of” has to be a number above zero.";if(!f.date)return"Pick a date.";
-      for(const s of ss){const x=String(f["g_"+s.id]||"").trim();if(x==="")continue;const n=+x;if(!(n>=0&&n<=out*2))return`Check the score for ${s.name}. It should be between 0 and ${out}.`;got[s.id]=n}
+    save(f){const out=+f.out,got={},odd=[...dlg.querySelectorAll(".sc")].find(e=>e.validity&&e.validity.badInput),high=[];if(odd){odd.focus();return`The score for ${odd.parentNode.firstChild.textContent} isn't a number.`}if(!f.name.trim())return"Say what it was, so you can find it later.";if(!(out>0&&out<=1000))return"“Out of” has to be a number above zero.";if(!f.date)return"Pick a date.";
+      for(const s of ss){const x=String(f["g_"+s.id]||"").trim();if(x==="")continue;const n=+x;if(!(n>=0&&n<=out*2))return`Check the score for ${s.name}. It should be between 0 and ${out}.`;if(n>out)high.push(s.name+": "+x);got[s.id]=n}
+      if(high.length&&high.join()!==extra){extra=high.join();return`That's more than ${out}. ${high.join(", ")}. If it's extra credit, press Save scores again.`}
       if(!Object.keys(got).length)return"Type at least one score.";
       put(m?m.id:uid("k"),{t:"mark",cls:c.id,name:f.name.trim(),kind:f.kind,date:f.date,out,got:{...Object.fromEntries(Object.entries(m?m.got:{}).filter(([i])=>!ss.some(s=>s.id===i))),...got},at:m?m.at:Date.now()});
       if(V.paper===null&&V.tab==="students"){V.sv="scores"}toast("Scores saved. The class averaged "+showPct(avgOf(ss.map(s=>got[s.id]===undefined?null:got[s.id]/out*100)))+".")}}}
@@ -59,11 +60,11 @@ const RECA={
     const t=[row(["Student","Average",...ms.map(m=>`${m.name} (${fmt(m.date)}, out of ${m.out})`)]),...ss.map(s=>row([s.name,showPct(stuAvg(s)),...ms.map(m=>m.got[s.id]===undefined?"":m.got[s.id])]))].join("\n");
     toast(await copy(t)?"Copied. Paste it into a spreadsheet.":"Couldn't copy it");return 0}
 };
-document.addEventListener("keydown",e=>{ // Enter goes down the list of names, and saves from the last one
-  if(e.key!=="Enter"||!e.target.classList||!e.target.classList.contains("sc"))return;const a=[...document.querySelectorAll(".sc")],n=a[a.indexOf(e.target)+1];if(n){e.preventDefault();n.focus();n.select()}});
+document.addEventListener("keydown",e=>{ // Enter and the arrows move through the list of names. Enter on the last one saves
+  const w={Enter:1,ArrowDown:1,ArrowUp:-1}[e.key];if(!w||!e.target.classList||!e.target.classList.contains("sc"))return;const a=[...document.querySelectorAll(".sc")],n=a[a.indexOf(e.target)+w];if(n||e.key!=="Enter")e.preventDefault();if(n){n.focus();n.select()}});
 
 /* ---- certificates ---- */
-function certsFor(s){const on=k=>s.skills&&s.skills[k.id]&&s.skills[k.id].s===2,o=[];if(!SAFETY.every(on))return o;
+function certsFor(s){const on=k=>s.skills&&s.skills[k.id]&&s.skills[k.id].s===2,o=[],was=(s.before||[]).some(b=>SAFETY.every(k=>b.safety&&b.safety[k.id]&&b.safety[k.id].s===2));if(!SAFETY.every(on)&&!was)return o; // was: passed safety in an earlier year
   o.push({id:"safe",t:"Shop safety",x:"passed the shop safety test, signed the safety agreement, and showed how to lock out a circuit and prove it's dead"});
   STEPS.forEach((st,i)=>{if(!i)return;const a=SKILLS.filter(k=>stepOf(k)===st.name);if(a.length&&a.every(on))o.push({id:String(i),t:st.name,x:"showed these skills in the shop: "+a.map(k=>low(k.name)).join(", ")})});
   const T={1:["Ready for a first job","from hand tools to finding a fault, and is ready to start work as an electrical helper"],2:["Year 2 complete","from locking out as a crew to wiring a motor starter"],3:["Ready for the trade","from leading a safety talk to finding a fault in a control panel"]};
@@ -91,7 +92,9 @@ const monday=s=>{const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ds
 function weekOf(c,wk){ // what the plan has for one week: [{l, days:[dates], from: which day of the lesson the first one is, of, title}]
   const ds=classDays(c),h=hist(c),at=[];
   h.forEach(x=>at.push({date:x.d.date,id:x.id,n:x.n,of:Math.max(x.of,x.n),l:lesson(x.d.lesson)}));
-  let i=0;planItems(c).forEach(it=>{const g=it.going?h[h.length-1].n:0;for(let j=0;j<it.n;j++){const date=ds[i++];if(date&&!at.some(z=>z.date===date))at.push({date,id:it.id,n:g+j+1,of:g+it.n,l:it.lesson?ver(it.id):null,title:it.title})}});
+  const d=day(c),now=d.lesson&&!d.done&&ds[0]===today()&&lesson(d.lesson)?baseId(d.lesson):"";let i=0; // now: the lesson picked for today
+  if(now){const T=todayInfo(c);at.push({date:today(),id:now,n:T.n,of:T.of,l:lesson(d.lesson)});i=1}
+  planItems(c).forEach(it=>{const g=it.going?h[h.length-1].n:0;for(let j=it.id===now?1:0;j<it.n;j++){const date=ds[i++];if(date&&!at.some(z=>z.date===date))at.push({date,id:it.id,n:g+j+1,of:g+it.n,l:it.lesson?ver(it.id):null,title:it.title})}});
   const o=[];at.filter(z=>z.date>=wk&&z.date<plus(wk,7)).sort((a,b)=>a.date.localeCompare(b.date)).forEach(z=>{const p=o[o.length-1];if(p&&p.id===z.id)p.days.push(z);else o.push({id:z.id,l:z.l,title:z.l?z.l.title:z.title,days:[z]})});
   return o}
 const up1=s=>s.charAt(0).toUpperCase()+s.slice(1);

@@ -10,14 +10,14 @@ Lessons and a class planner for high school electrical shop teachers. It covers 
 - **Mixed classes:** give a student their own year, and Today shows a lesson for them next to the class's lesson.
 - **Students:** notes on each student, scores, attendance, messages home, a catch-up list of what each one missed, and certificates and a skills list to print.
 - **To print:** one page has it all. A course outline to hand out, worksheets and keys, quick checks, step tests, a midterm and a final in three versions with answer sheets, a safety test and agreement, a list of what to order sized to the class, an emergency card, a weekly shop check, a tool count, a guide to how shop work is graded, a sheet for writing down an injury, a check-off sheet for your clipboard, a list of what to have ready, a weekly plan to turn in with New Jersey's career standards on it, and a plan for a substitute that keeps the shop closed.
-- **For the projector:** the plan with a timer, the videos, a warm-up review from past lessons and a team game.
+- **For the projector:** the plan with a timer, the videos, a warm-up review from past lessons, a team game, and stations that crews switch between on a timer.
 - **Calculators:** eighteen, sorted by year. Year 1: volts, amps, ohms and watts, breaker and wire size, box fill, pipe bends, pipe fill, voltage drop, and what something costs to run. Year 2: three-phase power, transformer amps, crowded or hot wire, smallest pipe, pull boxes, four-point saddles and house services. Year 3: motor circuits, wire size with every step, fault current and solar strings. Each one shows its steps.
 - **Word list:** what every word means, with flashcards. Both open on the step the class is on.
 - **Find:** one box that finds any lesson, student, word, calculator or paper. Press Ctrl+K, or the magnifying glass.
 
 ## For students
 
-`student.html` has all the lessons in student form: key points, words to know, the videos, the wiring bench, flashcards, the calculators, and practice questions that show the right answer and why. Finishing the practice for a step turns on its lamp. A practice test for each year has 25 questions from all ten steps and shows what to go back over. It's safe to share. It shows no class or student information, and a student's scores stay on their own device.
+`student.html` has all the lessons in student form: key points, words to know, the videos, the wiring bench, flashcards, the calculators, and practice questions that show the right answer and why. Finishing the practice for a step turns on its lamp. A practice test for each year has 25 questions from all ten steps and shows what to go back over. Questions they get wrong wait on a list until they get them right. It's safe to share. It shows no class or student information, and a student's scores stay on their own device.
 
 The worksheet keys and tests are in this repository too, so a curious student could find them. Change the numbers, or write your own questions, for anything that counts toward a grade.
 
@@ -51,8 +51,9 @@ Follow your school's rules on student records. The lessons, worksheets, answer k
 - `sheets.js`, `sheets2.js` and `sheets3.js`: the worksheets and their answers
 - `paper.js`: everything that prints
 - `quiz.js`: the projector review, the team game and QR codes
+- `stations.js`: crews switching between jobs on a timer
 - `videos/` and `captions.js`: the videos, their cover pictures and the words in them
-- `sw.js`, `icons/` and the two `.webmanifest` files: the home screen icons and opening without internet
+- `sw.js`, `icons/` and the two `.webmanifest` files: the home screen icons and opening without internet. After changing any file, raise the number after `?v=` in both pages and `V` in `sw.js` together, so everyone gets the new version as one set
 - `make-videos/`: what makes the videos. To change one, edit the words in `script.json` and follow the notes at the top of `build.py`. It needs Python, ffmpeg and Chrome.
 
 There is nothing to install. Keep the files together and open `index.html` in a browser. Fonts load from Google Fonts, and the pages fall back to system fonts without them.

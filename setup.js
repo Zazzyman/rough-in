@@ -86,6 +86,7 @@ function findAll(q){
   add("Go to","gear","Setup","Classes, backup and your name",()=>openDlg("settings"),"settings backup restore classes school");
   if(online())add("Go to","phone","Student page","A link and a code to scan",()=>openDlg("qr",{id:""}),"qr phones share");
   add("Go to","talk","Team game","Questions on the projector",()=>openDlg("game",{id:""}),"review quiz jeopardy play");
+  if(c)add("Go to","people","Stations","Crews switch jobs on a timer",()=>openDlg("stations"),"rotate rotation centers groups share crews timer projector");
   if(w.length){Object.entries(KIT.calcs).forEach(([k,x])=>add("Calculators","calc",x.t,x.d,()=>{KIT.setCalc(k);at("lessons",{les:"calc"})()},"calculator math"));
     if(c)studs(c.id).forEach(s=>add("Students","people",s.name,signed(s)+" of "+skFor(s).length+" skills",at("students",{stu:s.id}),s.goal));
     if(own)classes().filter(x=>x.id!==c.id).forEach(x=>studs(x.id).forEach(s=>add("Students","people",s.name,x.name,()=>{V.cls=x.id;saveView();at("students",{stu:s.id})()})));

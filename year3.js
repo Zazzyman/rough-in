@@ -684,9 +684,9 @@ LESSONS.push(
 Object.assign(CHECKS,{
 "y3-talk":[
  ["How many hazards belong in one toolbox talk?","One","Five","As many as you can fit","People remember one thing."],
- ["How long should it be?","About five minutes","Half an hour","An hour","Short and about today."],
- ["What makes people listen?","A true story","Reading the whole page","Talking faster","It's easier to remember something that happened."],
- ["How do you end it?","With one thing everyone will do today","With a joke","By reading the date","A talk with no action changes nothing."]],
+ ["How long should a toolbox talk be?","About five minutes","Half an hour","An hour","Short and about today."],
+ ["What makes people listen to a toolbox talk?","A true story","Reading the whole page","Talking faster","It's easier to remember something that happened."],
+ ["How do you end a toolbox talk?","With one thing everyone will do today","With a joke","By reading the date","A talk with no action changes nothing."]],
 "y3-live":[
  ["Which one is a good reason to work live?","Turning it off would make a bigger danger","The store is open","It's faster","Money and hurry aren't on OSHA's list."],
  ["At what voltage does the turn-it-off rule start?","50 volts","120 volts","480 volts","50 volts or more gets turned off first."],
@@ -705,7 +705,7 @@ Object.assign(CHECKS,{
 "y3-pf":[
  ["A motor uses 800 watts and 1,000 VA. What's its power factor?","0.8","1.25","200","Watts divided by VA."],
  ["What does a low power factor do?","Makes more amps for the same work","Makes the motor faster","Lowers the voltage to zero","So the wire and the transformer have to be bigger."],
- ["What fixes it?","A capacitor near the motor","A bigger breaker","A longer wire","It hands the motor the power it borrows."],
+ ["What fixes a low power factor?","A capacitor near the motor","A bigger breaker","A longer wire","It hands the motor the power it borrows."],
  ["What do you do before touching a capacitor?","Let it drain, then test it","Shake it","Nothing, the power's off","It can hold a charge after the power's off."]],
 "y3-wye":[
  ["Each coil is 277 volts in a wye. What's line to line?","480 volts","277 volts","554 volts","277 times 1.732."],
@@ -719,9 +719,9 @@ Object.assign(CHECKS,{
  ["What does a bigger transformer do to the fault current?","Makes it bigger","Makes it smaller","Nothing","More behind it, more in a short."]],
 "y3-sds":[
  ["How many times do you bond a transformer's new neutral?","Once","Twice, to be safe","Never","Two bonds put neutral current on the metal."],
- ["Why does the output side need its own bond?","The transformer makes a new system","It's a nicer color","The main breaker needs it","The old ground path doesn't reach the new coil."],
+ ["Why does a transformer's output side need its own bond?","The transformer makes a new system","It's a nicer color","The main breaker needs it","The old ground path doesn't reach the new coil."],
  ["With no bond, what does a fault to the case do?","Leaves the case live, with no trip","Trips right away","Lowers the voltage","There's no path back to the coil."],
- ["Where can the bond go?","At the transformer or the first breaker after it","At every panel","At the 480 volt breaker","One place only."]],
+ ["Where can a transformer's bond go?","At the transformer or the first breaker after it","At every panel","At the 480 volt breaker","One place only."]],
 "y3-fuse":[
  ["Why does a motor use a time-delay fuse?","Motors pull a lot of current when they start","It costs less","It's brighter","It waits out the start."],
  ["You read voltage across a fuse with the power on. What does it mean?","It's blown","It's good","It's too big","Across a good fuse you read near zero."],
@@ -734,9 +734,9 @@ Object.assign(CHECKS,{
  ["How close is a motor's disconnect?","In sight, within 50 feet","Anywhere in the building","Outside","So nobody can turn it on without you seeing."]],
 "y3-rev":[
  ["How do you reverse a three-phase motor?","Swap any two lines","Swap all three lines","Turn it around","Moving all three over keeps the same direction."],
- ["What happens if both contactors close?","A dead short between lines","The motor goes faster","Nothing","That's why there are two interlocks."],
- ["What are the two interlocks?","A mechanical bar and a normally closed contact","Two fuses","A lock and a tag","If one fails, the other still works."],
- ["What do you do before you reverse it?","Let it stop","Press both buttons","Hold the shaft","Reversing at speed is hard on everything."]],
+ ["On a reversing starter, what happens if both contactors close?","A dead short between lines","The motor goes faster","Nothing","That's why there are two interlocks."],
+ ["What are the two interlocks on a reversing starter?","A mechanical bar and a normally closed contact","Two fuses","A lock and a tag","If one fails, the other still works."],
+ ["What do you do before you reverse a running motor?","Let it stop","Press both buttons","Hold the shaft","Reversing at speed is hard on everything."]],
 "y3-timers":[
  ["A fan keeps running 5 minutes after the light goes off. What kind of timer?","Off-delay","On-delay","No timer","It waits before it turns off."],
  ["Which sensor sees metal but not plastic, without touching it?","A proximity sensor","A limit switch","A photo eye","A photo eye sees both. A limit switch has to be touched."],
@@ -744,9 +744,9 @@ Object.assign(CHECKS,{
  ["You're counting plastic bottles. Which sensor?","A photo eye","A plain proximity sensor","A thermostat","A plain prox only sees metal."]],
 "y3-vfd":[
  ["What does a VFD change to set the speed?","The hertz","The number of wires","The breaker","Half the hertz is about half the speed."],
- ["Where does the motor connect?","T1, T2, T3","L1, L2, L3","The control terminals","Power on the T side ruins the drive."],
+ ["Where does the motor connect on a drive?","T1, T2, T3","L1, L2, L3","The control terminals","Power on the T side ruins the drive."],
  ["What do you do after you shut a drive off?","Wait, then have the DC measured","Open it right away","Spin the motor","It stores high voltage. Measuring it takes a qualified person."],
- ["What do you enter first?","The motor's nameplate","Your name","The date","The drive protects the motor with those numbers."]],
+ ["What do you enter first when you set up a drive?","The motor's nameplate","Your name","The date","The drive protects the motor with those numbers."]],
 "y3-plc":[
  ["What order does a PLC work in?","Inputs, program, outputs","Outputs, inputs, program","Program only","Many times a second."],
  ["Why is a stop button wired normally closed?","So a broken wire stops the machine","It's cheaper","It's easier to push","It fails to the safe side."],
@@ -759,19 +759,19 @@ Object.assign(CHECKS,{
  ["What do you do before testing a real system?","Call the monitoring company and the fire official","Pull the station","Cut the power","Or the fire trucks come."]],
 "y3-data":[
  ["What's the longest cable from the patch panel to the wall?","90 meters","300 meters","30 meters","Patch cords can add 10 more."],
- ["How far from power wiring?","At least 2 inches","Touching is fine","At least 3 feet","And never in the same box or pipe."],
- ["How much can you untwist at the end?","Half an inch or less","3 inches","As much as you like","The twist keeps out noise."],
- ["What holds the cable up?","J-hooks","The ceiling grid","A water pipe","Wide hooks don't crush it."]],
+ ["How far does data cable stay from power wiring?","At least 2 inches","Touching is fine","At least 3 feet","And never in the same box or pipe."],
+ ["How much of a data cable can you untwist at the end?","Half an inch or less","3 inches","As much as you like","The twist keeps out noise."],
+ ["What holds data cable up above a ceiling?","J-hooks","The ceiling grid","A water pipe","Wide hooks don't crush it."]],
 "y3-fiber":[
  ["Why do you never look into a fiber end?","The light is invisible and can burn your eye","It's dusty","It ruins the cable","You'd never know it was on."],
- ["What do you do before every connection?","Clean the end","Bend it","Wet it","One bit of dust can block the light."],
+ ["What do you do before every fiber connection?","Clean the end","Bend it","Wet it","One bit of dust can block the light."],
  ["What color is most single-mode fiber?","Yellow","Aqua","Green","Aqua is multimode."],
- ["Where do glass scraps go?","In a sealed bottle","On the floor","In your pocket","They're hard to see and they get in skin."]],
+ ["Where do scraps of glass fiber go?","In a sealed bottle","On the floor","In your pocket","They're hard to see and they get in skin."]],
 "y3-access":[
  ["What does fail safe mean?","It unlocks when power is lost","It locks when power is lost","It never fails","A magnetic lock works this way."],
  ["What does every locked door need?","A way for people to get out","A camera","Two readers","Always, even with no power."],
  ["When do you measure the voltage at a lock?","While it's pulling","With it off","Before it's wired","The drop only shows under load."],
- ["Which loses less on a long run?","24 volts","12 volts","They're the same","Half the amps for the same power."]],
+ ["Which lock voltage loses less on a long run?","24 volts","12 volts","They're the same","Half the amps for the same power."]],
 "y3-pv":[
  ["When does a solar panel make its highest voltage?","On a cold, bright morning","On a hot afternoon","At night","Cold raises the voltage."],
  ["The math says 12.6 panels. How many?","12","13","12 or 13","One too many can go over the limit."],
@@ -779,14 +779,14 @@ Object.assign(CHECKS,{
  ["A 200 amp panel with a 200 amp main. What's the biggest solar breaker?","40 amps","200 amps","100 amps","120 percent of 200, less the main."]],
 "y3-batt":[
  ["Where can a home battery never go?","In a bedroom","In a garage","On an outside wall","People have to be able to get out."],
- ["How far from a door or window into the house?","3 feet","6 inches","10 feet","So smoke can't get straight in."],
- ["13.5 kWh, running 750 watts. How long?","18 hours","10 hours","75 hours","13.5 divided by 0.75."],
+ ["How far does a home battery stay from a door or window into the house?","3 feet","6 inches","10 feet","So smoke can't get straight in."],
+ ["A 13.5 kWh battery runs 750 watts. How long does it last?","18 hours","10 hours","75 hours","13.5 divided by 0.75."],
  ["A battery is hissing and smoking. What do you do?","Get out and call 911","Open it","Pour water on it yourself","You can't turn it off inside."]],
 "y3-ats":[
  ["How fast does emergency power have to be on?","10 seconds","10 minutes","An hour","Legally required systems get 60 seconds."],
  ["The transfer switch moves the neutral too. Does the generator get its own bond?","Yes, at the generator","No, the service bond covers it","Only if it's outdoors","It's its own system then. The service keeps its bond too."],
  ["What must an ordinary transfer switch never do?","Connect both sources at once","Start a generator","Move back","That could feed the power company's lines. A few special ones overlap for a split second."],
- ["What do you lock out before working on one?","Both sources","The generator only","The lights","Either one can bring it to life."]],
+ ["What do you lock out before working on a transfer switch?","Both sources","The generator only","The lights","Either one can bring it to life."]],
 "y3-fleet":[
  ["A charger pulls 48 amps. What breaker?","60","50","48","Times 1.25."],
  ["What does load management do?","Shares a set number of amps","Makes cars charge faster","Adds a transformer","So the service doesn't have to be huge."],
@@ -800,8 +800,8 @@ Object.assign(CHECKS,{
 "y3-haz":[
  ["What is Class II?","Dust","Gas","Fibers","Class I is gas and Class III is fibers."],
  ["What does an explosionproof box do?","Holds the blast and cools the gas","Keeps all gas out","Puts out fires","Gas does get in."],
- ["How many threads have to be in?","Five","Two","One","Threads cool the hot gas."],
- ["How close is the seal to the box?","Within 18 inches","Within 10 feet","Anywhere","So a blast can't build up in the pipe."]],
+ ["How many threads have to be in on an explosionproof fitting?","Five","Two","One","Threads cool the hot gas."],
+ ["How close is the seal to an explosionproof box?","Within 18 inches","Within 10 feet","Anywhere","So a blast can't build up in the pipe."]],
 "y3-health":[
  ["How many ground paths in a patient room?","Two","One","None","If one fails, the other still works."],
  ["What marks a hospital-grade receptacle?","A green dot","A red stripe","A number","It grips harder and lasts."],
@@ -813,75 +813,75 @@ Object.assign(CHECKS,{
  ["How much space behind a box on a wet wall?","A quarter inch","None","2 inches","So the wall can dry."],
  ["Where should pipe enter an outdoor box?","The side or bottom","The top","It doesn't matter","Water runs down the pipe."]],
 "y3-index":[
- ["Where do you start?","The index, with one key word","Page one","Chapter 9","Then the article, then the section."],
- ["What do you read after the rule?","The exceptions","The cover","The next article","They can change the answer."],
+ ["Where do you start when you look something up in the code?","The index, with one key word","Page one","Chapter 9","Then the article, then the section."],
+ ["You found the rule in the code. What do you read next?","The exceptions","The cover","The next article","They can change the answer."],
  ["What size copper ground for a 60 amp circuit?","10 gauge","6 gauge","14 gauge","Table 250.122."],
  ["New Jersey's version is different from the book. Which wins?","New Jersey's","The book's","Your choice","The state adopts it with its own changes."]],
 "y3-wire":[
  ["A load is on for 3 hours or more. What do you do?","Multiply by 1.25","Multiply by 0.8","Nothing","It's a continuous load."],
  ["Which column do you start in for crowded pipe?","90 degrees","60 degrees","The smallest number","If the wire's insulation is rated for it."],
- ["What caps the final answer?","The terminal's 75 degree number","The 90 degree number","The price","The lug can't take more heat."],
- ["What do you check last?","The length","The color","The brand","Voltage drop on long runs."]],
+ ["When you size a wire, what caps the final answer?","The terminal's 75 degree number","The 90 degree number","The price","The lug can't take more heat."],
+ ["When you size a wire, what do you check last?","The length","The color","The brand","Voltage drop on long runs."]],
 "y3-cload":[
  ["How does the code count a store's lighting?","By the square foot","By the bulb","By the window","1.9 VA for each one."],
- ["What does each receptacle count for?","180 VA","1,800 VA","20 VA","The first 10,000 counts in full."],
+ ["In a store's load, what does each receptacle count for?","180 VA","1,800 VA","20 VA","The first 10,000 counts in full."],
  ["Do you multiply the store lighting by 1.25 again?","No, it's already in the 1.9","Yes","Only at night","It would count twice."],
  ["40,000 VA at 208 volts three-phase. How many amps?","111","192","333","Divide by 208 × 1.732."]],
 "y3-exam":[
- ["What do you do on the first pass?","Answer what you know","Look up every answer","Start at the end","Don't open the book yet."],
+ ["On a long test, what do you do on the first pass?","Answer what you know","Look up every answer","Start at the end","Don't open the book yet."],
  ["You've been on one question for three minutes. What now?","Mark it and move on","Keep going","Turn it in","Come back on the third pass."],
- ["What about a question you can't answer?","Guess. Never leave a blank","Leave it blank","Cross it out","A blank is always wrong."],
- ["Which word should you watch for?","NOT","THE","WIRE","It flips the question."]],
+ ["On a long test, what about a question you can't answer?","Guess. Never leave a blank","Leave it blank","Cross it out","A blank is always wrong."],
+ ["Which word should you watch for in a test question?","NOT","THE","WIRE","It flips the question."]],
 "y3-phase":[
  ["1 to 2 is good. 2 to 3 and 1 to 3 are bad. Which is lost?","Phase 3","Phase 1","Phase 2","It's in both bad readings."],
  ["You read 480 volts across a fuse. What is it?","Blown","Good","Backward","A good one reads near zero."],
  ["A motor hums and won't start. What do you do first?","Turn it off","Spin it by hand","Wait","It's overheating."],
  ["Why take readings with the motor off too?","A running motor can fake the missing phase","It's quieter","To save power","It feeds voltage back."]],
 "y3-ctrl":[
- ["Where does the first lead stay?","On the return side","On the start button","In your hand","The other lead walks along the rung."],
+ ["You're finding a control fault. Where does the first lead stay?","On the return side","On the start button","In your hand","The other lead walks along the rung."],
  ["You read 24, 24, then 0. Where's the open?","Between the last 24 and the 0","At the first 24","At the coil","That part isn't passing power."],
  ["There's voltage at the coil but it won't pull in. What's wrong?","The coil","The stop button","The fuse","Everything before it is working."],
  ["What do you look at before the meter comes out?","The drawing","The clock","The motor's color","Know what should be closed."]],
 "y3-thermal":[
- ["What does a circuit need before you scan it?","A load","A new breaker","A cover on it","No current, no heat."],
+ ["What does a circuit need before you scan it for heat?","A load","A new breaker","A cover on it","No current, no heat."],
  ["One phase is 20°C hotter than its twins. When do you fix it?","Now","Next year","Never","Over 15 is a serious problem."],
- ["Why does shiny metal fool the camera?","It shows a reflection","It's always cold","It's magnetic","Put tape on it when it's dead."],
+ ["Why does shiny metal fool a thermal camera?","It shows a reflection","It's always cold","It's magnetic","Put tape on it when it's dead."],
  ["The wire is hot the whole way, not only at the lug. Why?","Too much load","A loose lug","A bad camera","A loose lug is hottest at the lug."]],
 "y3-report":[
  ["What goes in a report with what you found?","Numbers you measured","Your opinion of the last electrician","Song lyrics","Before and after."],
  ["The customer says no to a safety fix. What do you do?","Write it down and have them sign","Forget it","Do it anyway","It protects them and you."],
  ["Who has to understand the report?","The customer and the next electrician","Only you","Only your boss","Plain words."],
- ["How do you show it's fixed?","A test after","A thumbs up","A bigger bill","Write the numbers."]],
+ ["How do you show that a repair worked?","A test after","A thumbs up","A bigger bill","Write the numbers."]],
 "y3-permit":[
  ["Which form is the electrical section?","F120","F100","W-4","F100 is the folder."],
- ["How long does the town have to answer?","20 business days","A year","2 hours","7 if you fix it and send it back."],
+ ["How long does the town have to answer a permit application?","20 business days","A year","2 hours","7 if you fix it and send it back."],
  ["How much notice for an inspection?","At least 24 hours","None","A month","Put it in writing. They have 3 business days from the day you asked for."],
- ["When is the job finished?","When you have the certificate","When the lights work","When you're paid","It's the town's OK."]],
+ ["When is a job with a permit finished?","When you have the certificate","When the lights work","When you're paid","It's the town's OK."]],
 "y3-bid":[
  ["What is overhead?","What it costs to stay in business","Your profit","Wire in the ceiling","Truck, insurance, office."],
  ["40 receptacles at half an hour each. How many hours?","20","40","80","That's a labor unit."],
  ["Parts and labor are $3,800. Add 20 percent overhead.","$4,560","$3,820","$7,600","3,800 × 1.2."],
- ["What else goes in the quote?","What isn't included","Your home address","The code book","It stops arguments later."]],
+ ["Besides the price and the work, what goes in a quote?","What isn't included","Your home address","The code book","It stops arguments later."]],
 "y3-week":[
  ["Where do you start when you plan a job?","At the deadline, and work backward","At Monday","With the easiest part","Then every step has a last day."],
- ["What do you order first?","What takes the longest to come","Screws","Lunch","Panels and gear can take months."],
- ["What goes on the plan first?","Inspections","Clean-up","Breaks","They're the hard dates."],
+ ["When you plan a job, what do you order first?","What takes the longest to come","Screws","Lunch","Panels and gear can take months."],
+ ["When you plan a job, what goes on the plan first?","Inspections","Clean-up","Breaks","They're the hard dates."],
  ["Why have a backup job?","For rain or a late truck","To look busy","For the inspector","Nobody stands around."]],
 "y3-close":[
- ["Who should walk the job first?","You","The customer","The painter","Find it before they do."],
+ ["The job is almost done. Who should walk it first?","You","The customer","The painter","Find it before they do."],
  ["What does a punch list item need?","Where, what, who and when","A photo of you","A price","So anyone could fix it."],
  ["Which is the best panel label?","Hall lights, 2nd floor","Lights","Misc","Someone has to find it in the dark."],
- ["What do you give the owner?","Drawings, manuals, tests and the certificate","Your leftover wire","Nothing","It's called close-out."]],
+ ["What do you give the owner at the end of a job?","Drawings, manuals, tests and the certificate","Your leftover wire","Nothing","It's called close-out."]],
 "y3-port":[
- ["What does each photo need?","What you did","A filter","A price tag","Say I for your part and we for the crew's."],
- ["How long should it be?","About ten pages","Fifty pages","One line","Good and short."],
- ["What stays out?","Faces and addresses","Certificates","Your name","Unless you have permission."],
+ ["What does each photo in a portfolio need?","What you did","A filter","A price tag","Say I for your part and we for the crew's."],
+ ["How long should a portfolio be?","About ten pages","Fifty pages","One line","Good and short."],
+ ["What stays out of a portfolio?","Faces and addresses","Certificates","Your name","Unless you have permission."],
  ["What do you do before you list a reference?","Ask them","Nothing","Pay them","Then they're ready for the call."]],
 "y3-apply":[
  ["What's mostly on the entrance test?","Algebra and reading","Bending pipe","History","About two and a half hours."],
  ["How many programs should you apply to?","Several","None","Only the closest","Each has its own dates."],
  ["What does New Jersey want for a Class A apprentice license?","Proof you're enrolled in a program","Ten years of work","Your own truck","And who you'll work under."],
- ["When do you start on it?","Before you graduate","A year after","When you're 25","Some take names only once a year."]],
+ ["When do you start on an apprenticeship application?","Before you graduate","A year after","When you're 25","Some take names only once a year."]],
 "y3-road":[
  ["How many hours of work to be a journeyman?","8,000","800","80,000","Plus 576 hours in class."],
  ["Who can pull a permit for a customer's job?","A licensed contractor","Any apprentice","Anyone with tools","So no side jobs without it."],
@@ -890,13 +890,13 @@ Object.assign(CHECKS,{
 "y3-money":[
  ["What's net pay?","What you take home","What you earned","Your overtime","Taxes come out of gross."],
  ["$20 an hour, 45 hours. What's the gross?","$950","$900","$1,350","5 hours are at $30."],
- ["Which number do you plan with?","Net","Gross","Last year's","You can't spend what you don't get."],
+ ["Which pay number do you plan your month with?","Net","Gross","Last year's","You can't spend what you don't get."],
  ["A boss wants to pay you cash with no stub. What do you lose?","Your hours, insurance and overtime","Nothing","Your lunch","Ask questions first."]],
 "y3-teach":[
- ["What's the right order?","Say it, show it, let them do it","Let them do it, then leave","Test, then teach","Then they do it alone."],
- ["Where should your hands be while they work?","In your pockets","On the tool","On your phone","They learn by doing."],
- ["How much feedback at once?","One right thing and one fix","A list of ten","None","More than that gets lost."],
- ["They still can't do it. What now?","Teach it another way","Give up","Say it louder","Find the step where it goes wrong."]],
+ ["What's the right order for teaching someone a skill?","Say it, show it, let them do it","Let them do it, then leave","Test, then teach","Then they do it alone."],
+ ["You're teaching someone. Where should your hands be while they work?","In your pockets","On the tool","On your phone","They learn by doing."],
+ ["How much feedback do you give at once?","One right thing and one fix","A list of ten","None","More than that gets lost."],
+ ["You showed someone, and they still can't do it. What now?","Teach it another way","Give up","Say it louder","Find the step where it goes wrong."]],
 "p3-capstone":[
  ["What do you turn in before you build?","The price, the permit form and the load sheet","The final certificate","A thank you note","Plan first."],
  ["The owner wants a change. What do you do?","Price it and get it signed","Do it for free","Say no","Then change the drawings."],
@@ -905,6 +905,6 @@ Object.assign(CHECKS,{
 "p3-final":[
  ["What comes first at every station?","Safety","Speed","Neatness","Safe, then right, then fast."],
  ["What do you do before you start?","Read the whole card","Start the clock","Ask a friend","Two minutes well spent."],
- ["You don't pass one. What happens?","You get a date to try again","You're out","Nothing","A retry isn't failing."],
- ["Time's up and it isn't done. What do you say?","What you'd fix next","Nothing","It's the tool's fault","It shows you know what's missing."]]
+ ["You don't pass a station. What happens?","You get a date to try again","You're out","Nothing","A retry isn't failing."],
+ ["Time's up and your work isn't done. What do you say?","What you'd fix next","Nothing","It's the tool's fault","It shows you know what's missing."]]
 });

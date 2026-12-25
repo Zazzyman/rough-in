@@ -15,7 +15,7 @@ const pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1
 const fmt=s=>pd(s).toLocaleDateString("en-US",{month:"short",day:"numeric"});
 const clock=t=>new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
 const days=s=>Math.round((pd(today())-pd(s))/864e5);
-const first=n=>String(n).trim().split(/\s+/)[0];
+const first=n=>{const s=String(n).trim(),i=s.indexOf(",");return(i>0&&s.slice(i+1).trim()||s).split(/\s+/)[0]}; // "Maria G." or "Garcia, Maria"
 const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
 const ol=a=>`<ol>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
 const lines=s=>String(s||"").split("\n").map(x=>x.replace(/^\s*(?:[-*•]|\d+[.)])\s+/,"").trim()).filter(Boolean);
@@ -30,7 +30,7 @@ const lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem
    One document per class, student, note, day and lesson.
    Shared link + signed in: the viewer's own private rows. Opened as a file: this browser. */
 let HC={}; // per-render cache of what each class has done
-const S={mode:"boot",ready:false,docs:new Map(),err:"",slow:false,sample:null,downloads:null,col:null,queue:new Map(),busy:new Set()};
+const S={mode:"boot",ready:false,docs:new Map(),err:"",slow:false,sample:null,downloads:null,col:null,queue:new Map(),busy:new Set(),lost:new Set()};
 const EX=new Map(), EXT=new Set(["class","stu","note","day","year","out","mark"]), LK="roughin.doc.";
 const isEx=()=>{if(!S.ready)return false;for(const d of S.docs.values())if(d.t==="class"&&!d.archived)return false;return true};
 const src=t=>isEx()&&EXT.has(t)?EX:S.docs;
@@ -45,8 +45,12 @@ function put(id,doc,real){
 function del(id){HC={};if(isEx()&&EX.has(id)){EX.delete(id);return}S.docs.delete(id);persist(id,null)}
 function persist(id,d){
   if(S.mode==="cloud"){S.queue.set(id,d);pump(id);return}
-  if(!lsSet(LK+id,d)){S.err="This browser isn't letting the app save. Changes will be lost when you close it.";}
+  if(!lsSet(LK+id,d)){S.lost.add(id);S.err=NOSAVE;return}
+  S.lost.delete(id);
+  for(const x of S.lost)if(lsSet(LK+x,S.docs.get(x)||null))S.lost.delete(x); // there may be room again for what didn't fit before
+  if(!S.lost.size&&S.err===NOSAVE)S.err="";
 }
+const NOSAVE="This browser isn't letting the app save. Changes will be lost when you close it.";
 async function pump(id){
   if(S.busy.has(id))return;S.busy.add(id);
   try{while(S.queue.has(id)){
@@ -68,6 +72,11 @@ function bootLocal(){
   if(!lsGet("roughin.backup"))lsSet("roughin.backup",today());
   try{if(S.docs.size&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch{}
   S.ready=true;fresh();render();
+  addEventListener("storage",e=>{ // another window of the app saved something
+    if(!e.key)return;
+    if(e.key.startsWith(LK)){const id=e.key.slice(LK.length),d=lsGet(e.key);if(S.lost.has(id))return;d&&d.t?S.docs.set(id,d):S.docs.delete(id)}
+    else if(e.key==="roughin.run")R=lsGet(e.key);else if(e.key==="roughin.stations")stLoad();else return;
+    HC={};if(!dlg.open)render()});
 }
 async function bootCloud(){
   const c=window.claude;
@@ -126,6 +135,8 @@ const prefs=()=>get("prefs")||{t:"prefs",teacher:""};
 const dayId=c=>"day_"+c+"_"+today();
 const day=c=>get(dayId(c))||{t:"day",cls:c,date:today(),absent:[],late:[],lesson:""};
 const setDay=(c,o)=>put(dayId(c),{...day(c),...o});
+const meetsOn=(c,s)=>{const y=yr(c);return y.meets.includes(pd(s).getDay())&&!y.off.some(o=>s>=o.from&&s<=o.to)};
+const taught=d=>!!d.lesson&&(!d.plan||!!d.done||meetsOn(d.cls,d.date)); // plan: the lesson was picked, but class wasn't started and nobody was marked
 const missing=s=>SAFETY.filter(k=>!(s.skills&&s.skills[k.id]&&s.skills[k.id].s===2));
 const stateOf=(s,k)=>{const safe=SAFETY.some(x=>x.id===k);if(!safe&&missing(s).length)return"x";return String((s.skills&&s.skills[k]&&s.skills[k].s)||0)};
 const signed=s=>skFor(s).filter(k=>s.skills&&s.skills[k.id]&&s.skills[k.id].s===2).length;
@@ -159,7 +170,7 @@ function planned(c,id,review,pace){const y=yr(c),l=ver(id);if(y.days[id])return 
   const n=est(l,mins(get(c)));return review?Math.max(1,Math.round(n/2)):l.fix||l.id==="l-sub"?n:Math.ceil(n*(pace||y.pace))}
 function hist(c){ // each class day in order: which lesson, which day of it, and whether it carries over
   if(HC[c])return HC[c];const y=yr(c),out=[];let prev=null;
-  all("day").filter(d=>d.cls===c&&d.lesson&&d.lesson!=="l-sub"&&(d.date<today()||(d.date===today()&&d.done))).sort((a,b)=>a.date.localeCompare(b.date)).forEach(d=>{
+  all("day").filter(d=>d.cls===c&&taught(d)&&d.lesson!=="l-sub"&&(d.date<today()||(d.date===today()&&d.done))).sort((a,b)=>a.date.localeCompare(b.date)).forEach(d=>{
     const id=baseId(d.lesson),n=prev&&prev.id===id&&prev.more&&pd(d.date)-pd(prev.d.date)<GAP?prev.n+1:1,of=planned(c,id,(y.st[id]||{}).s==="shaky"),at=d.at||+pd(d.date)+432e5;
     prev={d,id,n,of,at,more:!!lesson(d.lesson)&&(d.more===undefined?n<of:d.more)};out.push(prev)});
   return HC[c]=out}
@@ -201,13 +212,15 @@ function todayInfo(c){
   const d=day(c),h=hist(c).filter(x=>x.d.date<today()),last=h[h.length-1],items=planItems(c),blocks=[];
   const going=last&&last.more&&baseId(d.lesson)===last.id?last:goingOn(c,h);
   let next=going?going.id:"";
+  const pre=all("day").filter(x=>x.cls===c&&x.lesson&&x.date<today()&&x.date>(last?last.d.date:"")&&!taught(x)&&pd(today())-pd(x.date)<7*864e5).sort((a,b)=>a.date.localeCompare(b.date)).pop(); // picked on a day off, for the next class
+  if(pre&&lesson(pre.lesson)&&state(c,baseId(pre.lesson))!=="done")next=baseId(pre.lesson);
   if(!next){for(const it of items){if(it.lesson){next=it.id;break}blocks.push(it)}
     if(last&&!get("year_"+c)){const q=seqOf(c),o=q.findIndex(l=>l.id===last.id),a=items.find(it=>q.findIndex(l=>l.id===it.id)>o);if(a)next=a.id}}
   const l=d.lesson&&lesson(d.lesson)||ver(next||seqOf(c)[seqOf(c).length-1].id),id=baseId(l.id),n=going&&going.id===id?going.n+1:1,review=(yr(c).st[id]||{}).s==="shaky";
   return{l,n,of:Math.max(n,planned(c,id,review)),review,blocks,miss:n>1?last.d.absent||[]:[],after:items.find(it=>it.id!==id&&it.lesson)}}
 function owing(c){ // who missed a lesson or got stuck on one, until they catch up or the skill is signed off
   if(HC["o"+c])return HC["o"+c];const out=new Map(),ss=studs(c);
-  all("day").filter(d=>d.cls===c&&d.lesson&&d.lesson!=="l-sub"&&(d.done||d.date<today())).sort((a,b)=>a.date.localeCompare(b.date)).forEach(d=>{
+  all("day").filter(d=>d.cls===c&&taught(d)&&d.lesson!=="l-sub"&&(d.done||d.date<today())).sort((a,b)=>a.date.localeCompare(b.date)).forEach(d=>{
     const id=baseId(d.lesson),l=lesson(d.lesson),ly=l&&yrOf((lesson(id)||l).unit);if(!l)return;
     ss.forEach(s=>{if(ly&&ly!==slv(s)&&slv(s)!==lvl(c))return;const m=out.get(s.id)||new Map(),gone=(d.absent||[]).includes(s.id),stuck=(d.stuck||[]).includes(s.id);
       if(gone){if(!m.has(id))m.set(id,{id,l,date:d.date,why:"Missed"})}else if(stuck)m.set(id,{id,l,date:d.date,why:"Needed more help"});else if((m.get(id)||{}).why==="Missed")m.delete(id);
@@ -245,6 +258,7 @@ function render(){
   if(fullVideo()){held=true;return}
   const m=$("#main"),k=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:"";
   if(!m)return; // the page is closing
+  drawn=today();
   if(isEx()&&!exFits){exFits=true;const t=trim("ex_c");setYr("ex_c",{skip:t.gone,pace:t.pace})} // the made-up class gets a plan that fits
   document.querySelectorAll("nav.tabs a").forEach(a=>a.getAttribute("href")==="#"+V.tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   let h="";HC={};
@@ -393,6 +407,7 @@ function vToday(){
       <div class="toolrow"><b>Crews of</b><span class="row"><span class="seg" role="group" aria-label="Crew size">${[2,3,4].map(n=>`<button data-a="size" data-n="${n}" data-k="z${n}" aria-pressed="${V.crewSize===n}">${n}</button>`).join("")}</span><button class="btn" data-a="crews" data-k="crews">${d.crews?"Shuffle":"Make"}</button></span></div>
       ${d.crews?`<div class="crews">${d.crews.map((g,i)=>`<div><b>Crew ${i+1}</b>${g.map(id=>{const s=ss.find(x=>x.id===id);return s?esc(s.name)+lk(s):""}).filter(Boolean).join("<br>")}</div>`).join("")}</div>`:""}`:""}
       <div class="toolrow"><b>Review</b><span class="row"><button class="btn" data-a="review" data-k="review">5 questions</button><button class="btn" data-a="game" data-k="game">Team game</button></span></div>
+      ${stRow(c.id)}
       ${ss.length?`<div class="toolrow"><b>Tools out${tools.length?", "+tools.length:""}</b><button class="btn" data-a="checkout" data-k="checkout">Sign out a tool</button></div>${tools.map(o=>`<div class="toolrow sub"><span>${esc(o.item)} <span class="small soft">${esc(o.who)}${o.date!==today()?", since "+fmt(o.date):""}</span></span><button class="btn bare" data-a="toolback" data-id="${esc(o.id)}">It's back</button></div>`).join("")}`:""}</section>
     ${owe.length||quiet.length?`<section class="card"><h2>Check in with</h2>${owe.length?`<div>${owe.slice(0,5).map(x=>`<button class="item" data-a="openstu" data-id="${esc(x.s.id)}" data-k="o${esc(x.s.id)}"><span><b>${esc(x.s.name)}</b><br><span class="small soft">${esc(x.a[0].why)}: ${esc(low(x.a[0].l.title))}${x.a.length>1?", and "+(x.a.length-1)+" more":""}</span></span>${ic("right")}</button>`).join("")}</div>`:""}${owe.length>5?`<p class="small soft">${plural(owe.length-5,"more student")} on the Students page.</p>`:""}${quiet.length?`<p class="small soft">No note in two weeks. Tap a name to add one.</p><div class="chips">${quiet.map(x=>`<button class="chip" data-a="note" data-id="${esc(x.s.id)}" data-k="n${esc(x.s.id)}">${esc(x.s.name)}</button>`).join("")}</div>`:""}</section>`:""}
   </div></div>`}
@@ -429,7 +444,7 @@ function vStudents(){
   ${ss.length&&V.sv==="scores"?vScores(c,ss):ss.length&&V.sv==="days"?vDays(c,ss):ss.length?`<ul class="people">${ss.map(s=>{return`<li><button class="pers" data-a="openstu" data-id="${esc(s.id)}" data-k="s${esc(s.id)}">${face(s)}<span style="min-width:0"><b>${esc(s.name)}</b><span class="n">${yearTag(s)?yearTag(s)+", ":""}${signed(s)} of ${skFor(s).length} skills${stuAvg(s)===null?"":", "+stuAvg(s)+"% average"}</span>${missing(s).length?`<span class="n lk">Locked out until safety is done</span>`:ow.has(s.id)?`<span class="n on">${plural(ow.get(s.id).length,"lesson")} to catch up on</span>`:""}</span></button></li>`}).join("")}</ul>`:`<p>Paste your roster to add everyone at once.</p>`}`}
 const KIND={win:"Win",concern:"Concern",home:"Contact with home"};
 function vStudent(s){
-  const ns=notes(s.id),m=missing(s),got=SKILLS.filter(k=>stateOf(s,k.id)==="2"),wip=SKILLS.filter(k=>stateOf(s,k.id)==="1"),ow=owing(s.cls).get(s.id)||[],lv=slv(s),by=[...STEPS].sort((a,b)=>(b.yr===lv)-(a.yr===lv)).map(u=>[u.yr===lv?u.name:"Year "+u.yr+", "+u.name,got.filter(k=>stepOf(k)===u.name)]).filter(x=>x[1].length),tools=toolsOut(s.cls).filter(o=>o.stu===s.id);
+  const ns=notes(s.id),m=missing(s),has=k=>(s.skills&&s.skills[k.id]||{}).s,got=SKILLS.filter(k=>has(k)===2),wip=SKILLS.filter(k=>has(k)===1),ow=owing(s.cls).get(s.id)||[],lv=slv(s),by=[...STEPS].sort((a,b)=>(b.yr===lv)-(a.yr===lv)).map(u=>[u.yr===lv?u.name:"Year "+u.yr+", "+u.name,got.filter(k=>stepOf(k)===u.name)]).filter(x=>x[1].length),tools=toolsOut(s.cls).filter(o=>o.stu===s.id);
   return`<div class="stack" style="margin-bottom:26px">${backBtn("All students")}<div class="row" style="gap:18px;flex-wrap:nowrap">${face(s)}<div><h1>${esc(s.name)}</h1>${m.length&&!yearTag(s)?"":`<p class="soft">${[yearTag(s),m.length?"":"Cleared for the shop"].filter(Boolean).join(". ")}</p>`}</div></div>
   <div class="row acts"><button class="btn go" data-a="note" data-id="${esc(s.id)}" data-k="note">Add a note</button><button class="btn" data-a="home" data-id="${esc(s.id)}">Update for home</button>${pbtn("record",s.id,"Skills list")}${certsFor(s).length?pbtn("cert",s.id,"Certificate"):""}<button class="btn" data-a="editstu" data-id="${esc(s.id)}">Edit</button></div></div>
   <div class="detail"><div class="stack"><section class="card"><h2 style="margin-bottom:8px">Notes</h2>${ns.length?ns.map(n=>`<div class="noteitem"><div class="row between"><span class="kind ${esc(n.kind)}">${esc(KIND[n.kind]||"Note")}, ${fmt(n.date)}</span><button class="btn bare small" data-a="delnote" data-id="${esc(n.id)}" aria-label="Delete this note">Delete</button></div><p>${esc(n.text)}</p></div>`).join(""):`<p class="soft">Nothing yet. One specific thing you saw is enough.</p>`}</section>
@@ -492,19 +507,29 @@ function tick(){
   const tail=R.ph.slice(-2).reduce((x,p)=>x+p[2],0)*6e4,s=o?"Time's up. Move on when you're ready.":R.i<4?`Cleanup starts at ${clock(R.endAt-tail)}. Class ends at ${clock(R.endAt)}.`:`Class ends at ${clock(R.endAt)}.`;
   document.querySelectorAll("[data-sub]").forEach(e=>{if(e.textContent!==s)e.textContent=s});
   if(o&&left>-3&&beeped!==R.i+":"+R.phEnd){beeped=R.i+":"+R.phEnd;chime()}}
-setInterval(tick,500);
-function drawBoard(){
-  const b=$("#board");if(boardOn&&G){drawQuiz(b);return}if(!boardOn||!R){boardVid=false;b.hidden=true;b.innerHTML="";return}
+setInterval(()=>{tick();stayOn();if(drawn&&drawn!==today()&&!dlg.open&&!fullVideo()){fresh();render()}},500);
+let drawn=""; // the day the page was drawn
+let lamp=null,lampAt=0; // keeps the screen from going to sleep while a timer or the projector is up, where the browser can
+function stayOn(){
+  const want=document.visibilityState==="visible"&&(boardOn||!!(R&&R.date===today()&&Date.now()<R.endAt+6e5)||!!(ST&&!ST.wait));
+  if(!want){if(lamp&&lamp.release)lamp.release().catch(()=>{});lamp=null;return}
+  if(lamp||!navigator.wakeLock||Date.now()<lampAt)return;lampAt=Date.now()+15e3;
+  lamp={};navigator.wakeLock.request("screen").then(l=>{lamp=l;l.addEventListener("release",()=>{if(lamp===l)lamp=null})},()=>{lamp=null})}
+function drawBoard(){ // the button that had the focus keeps it, so the projector works from a keyboard
+  const b=$("#board"),e=document.activeElement,was=b.contains(e)?e.dataset.a||null:b.hidden||e===document.body?"next":null;paintBoard(b);
+  if(was!==null&&!b.hidden&&!dlg.open&&!G&&!boardVid){const n=b.querySelector(`[data-a="${was}"]`)||b.querySelector(".btn.go");if(n&&n!==document.activeElement)n.focus({preventScroll:true})}}
+function paintBoard(b){
+  if(boardOn&&G){drawQuiz(b);return}if(boardOn&&stOn&&ST){drawStations(b);return}if(!boardOn||!R){boardVid=false;b.hidden=true;b.innerHTML="";return}
   const l=lesson(R.lesson),k=R.ph[R.i][0],d=day(R.cls),ss=studs(R.cls);if(!l){b.hidden=true;return}
   const n=R.n||1,W=dayView(l,n,R.of||1),t={bell:`<p>${esc(W.bell.q)}</p>`,safety:`<p>Safety talk. Eyes up, hands empty.</p>`,demo:n>1?`<p>Who can walk us through last class?</p>${wordsHtml(l)}`:`<p>Watch now. You're doing this next.</p><ul><li>${esc(l.goal)}</li></ul>${wordsHtml(l)}`,shop:`<p>${esc(l.task)}</p>${l.done.length?ul(l.done):""}`,clean:cleanHtml(R.cls,d,ss).replace("<ul>",'<ul style="font-size:1em;color:inherit">'),exit:`<p>${esc(W.exit.q)}</p>`}[k];
   if(!vidOf(l))boardVid=false;
-  b.hidden=false;swap(b,`<div class="bh"><h2>${esc(R.ph[R.i][1])}</h2><div class="bt" data-clock></div></div><div class="bb"${boardVid?` style="max-width:none;align-self:stretch;align-content:center"`:""}>${boardVid?vidHtml(l):t}</div><div class="row"><button class="btn go" data-a="next">${R.i<R.ph.length-1?"Next: "+esc(R.ph[R.i+1][1].toLowerCase()):"Finish class"}</button>${vidOf(l)&&(boardVid||k==="demo"||k==="shop")?`<button class="btn" data-a="boardvid">${boardVid?"Back to the plan":"Play the video"}</button>`:""}${k==="exit"&&quizOf(l).length?`<button class="btn" data-a="quiz" data-id="${esc(l.id)}">Quick check</button>`:""}<button class="btn" data-a="more">+2 minutes</button><button class="btn" data-a="pickboard">Pick a name</button><b id="bp">${esc(V.pick)}</b><span style="flex:1"></span><button class="btn" data-a="closeboard">Close</button></div>`);tick()}
+  b.hidden=false;swap(b,`<div class="bh"><h2>${esc(R.ph[R.i][1])}</h2><div class="bt" data-clock></div></div><div class="bb"${boardVid?` style="max-width:none;align-self:stretch;align-content:center"`:""}>${boardVid?vidHtml(l):t}</div><div class="row"><button class="btn go" data-a="next">${R.i<R.ph.length-1?"Next: "+esc(R.ph[R.i+1][1].toLowerCase()):"Finish class"}</button>${vidOf(l)&&(boardVid||k==="demo"||k==="shop")?`<button class="btn" data-a="boardvid">${boardVid?"Back to the plan":"Play the video"}</button>`:""}${k==="exit"&&quizOf(l).length?`<button class="btn" data-a="quiz" data-id="${esc(l.id)}">Quick check</button>`:""}${k==="shop"&&stHere(R.cls)?`<button class="btn" data-a="stshow">Stations</button>`:""}<button class="btn" data-a="more">+2 minutes</button><button class="btn" data-a="pickboard">Pick a name</button><b id="bp">${esc(V.pick)}</b><span style="flex:1"></span><button class="btn" data-a="closeboard">Close</button></div>`);tick()}
 // each part of class opens with its name across the projector
 const scenesOff=()=>!!KIT.get("roughin.show",{}).off;
 function titleCard(){if(!boardOn||!R||scenesOff())return;const p=R.ph[R.i],l=lesson(R.lesson);Show.card({t:p[1],s:p[0]==="shop"&&l?l.title:plural(p[2],"minute")})}
 const saveRun=()=>lsSet("roughin.run",R);
 const goFull=()=>{try{const p=!document.fullscreenElement&&document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch{}};
-function closeBoard(){boardOn=boardVid=false;G=null;try{if(document.fullscreenElement)document.exitFullscreen()}catch{}drawBoard()}
+function closeBoard(){boardOn=boardVid=stOn=stOver=false;G=null;try{if(document.fullscreenElement)document.exitFullscreen()}catch{}drawBoard()}
 
 /* ================= DIALOGS ================= */
 const dlg=$("#dlg");let D=null;
@@ -516,24 +541,24 @@ const DLG={
     +(c?"":inp("names","Students, one per line","",{area:1,rows:6,ph:"Maria G.\nDevon T.",hint:"First name and last initial is enough. You can add more later."})),
     extra:c?`<button type="button" class="btn bare danger" data-a="delcls" data-id="${esc(c.id)}">Delete class</button>`:"",
     save(f){const name=f.name.trim();if(!name)return"Give the class a name.";if((f.start||f.end)&&!(hm(f.end)-hm(f.start)>=20))return"Fill in both times, with the end at least 20 minutes after the start. Or leave both blank.";
-      const id=c?c.id:uid("c");const lv=+f.level||1;put(id,{...(c||{}),t:"class",name,start:f.start,end:f.end,...(c?{}:{level:lv})},true);if(c&&(lv!==lvl(c)||!c.level))setLevel(id,lv,true);V.yr=0;
+      const id=c?c.id:uid("c");const lv=+f.level||1;put(id,{...(c&&get(c.id)||c||{}),t:"class",name,start:f.start,end:f.end,...(c?{}:{level:lv})},true);if(c&&(lv!==lvl(c)||!c.level))setLevel(id,lv,true);V.yr=0;
       if(!c){lines(f.names).forEach(n=>put(uid("s"),{t:"stu",cls:id,name:n,goal:"",helps:"",skills:{}},true));put("year_"+id,{t:"year",cls:id,mid:f.when==="mid",v:2},true);R=null;saveRun();if(f.when==="mid"){V.tab="year";hash();top0()}}
       V.cls=id;V.stu="";saveView();toast(c?"Class saved":f.when==="mid"?"Class created. Now mark what you've taught.":"Class created")}}},
   addstu(){return{title:"Add students",go:"Add",body:inp("names","Names, one per line","",{area:1,rows:8,ph:"Maria G.\nDevon T.",hint:"Paste from your roster. First name and last initial is enough."}),
-    save(f){const a=lines(f.names);if(!a.length)return"Type at least one name.";const c=cls();a.forEach(n=>put(uid("s"),{t:"stu",cls:c.id,name:n,goal:"",helps:"",skills:{}}));toast(plural(a.length,"student")+" added")}}},
-  editstu(a){const s=get(a.id);return{title:"Edit "+s.name,go:"Save",body:inp("name","Name",s.name)+inp("goal","What do they want to do after graduation?",s.goal,{ph:"Apprenticeship, college, work, military, not sure"})+inp("helps","What helps them learn?",s.helps,{area:1,hint:"Keep IEP, 504 and medical details in the school's own system."})+(classes().length>1?`<label class="field"><span>Class</span><select name="cls" id="f-cls" style="width:100%">${classes().map(x=>`<option value="${esc(x.id)}"${x.id===s.cls?" selected":""}>${esc(x.name)}</option>`).join("")}</select><small>Moving a student keeps their sign-offs and notes.</small></label>`:"")+(YEARS.length>1?`<div class="stack tight"><b>Which year of the course?</b><div class="radio" role="radiogroup" aria-label="Which year of the course?">${YEARS.map(y=>`<label><input type="radio" name="level" id="f-level-${y}" value="${y}"${y===slv(s)?" checked":""}>Year ${y}</label>`).join("")}</div><small class="soft">If it isn't the same as the class, Today shows a lesson for them too.</small></div>`:""),
+    save(f){const a=lines(f.names);if(!a.length)return"Type at least one name.";const c=cls(),late=metDays(c.id).some(d=>d.date<today())?{since:today()}:{};a.forEach(n=>put(uid("s"),{t:"stu",cls:c.id,name:n,goal:"",helps:"",skills:{},...late}));toast(plural(a.length,"student")+" added")}}},
+  editstu(a){const s=get(a.id);return{title:"Edit "+s.name,go:"Save",body:inp("name","Name",s.name)+inp("goal","What do they want to do after graduation?",s.goal,{ph:"Apprenticeship, college, work, military, not sure"})+inp("helps","What helps them learn?",s.helps,{area:1,hint:"Keep IEP, 504 and medical details in the school's own system."})+(classes().length>1?`<label class="field"><span>Class</span><select name="cls" id="f-cls" style="width:100%">${classes().map(x=>`<option value="${esc(x.id)}"${x.id===s.cls?" selected":""}>${esc(x.name)}</option>`).join("")}</select><small>Moving a student keeps their sign-offs and notes. Scores and attendance start fresh in the new class.</small></label>`:"")+(YEARS.length>1?`<div class="stack tight"><b>Which year of the course?</b><div class="radio" role="radiogroup" aria-label="Which year of the course?">${YEARS.map(y=>`<label><input type="radio" name="level" id="f-level-${y}" value="${y}"${y===slv(s)?" checked":""}>Year ${y}</label>`).join("")}</div><small class="soft">If it isn't the same as the class, Today shows a lesson for them too.</small></div>`:""),
     extra:`<button type="button" class="btn bare danger" data-a="delstu" data-id="${esc(s.id)}">Remove student</button>`,
-    save(f){if(!f.name.trim())return"The name can't be empty.";put(s.id,{...s,name:f.name.trim(),goal:f.goal.trim(),helps:f.helps.trim(),cls:f.cls||s.cls,level:+f.level===lvl(f.cls||s.cls)?0:+f.level||0});toast("Saved")}}},
+    save(f){if(!f.name.trim())return"The name can't be empty.";const moved=f.cls&&f.cls!==s.cls;put(s.id,{...(get(s.id)||s),...(moved?{since:today()}:{}),name:f.name.trim(),goal:f.goal.trim(),helps:f.helps.trim(),cls:f.cls||s.cls,level:+f.level===lvl(f.cls||s.cls)?0:+f.level||0});toast("Saved")}}},
   note(a){const s=get(a.id);return{title:"Note about "+s.name,go:"Save note",body:`<div class="radio" role="radiogroup" aria-label="Kind of note">${Object.entries(KIND).map(([k,v],i)=>`<label><input type="radio" name="kind" id="f-kind-${k}" value="${k}"${i?"":" checked"}>${v}</label>`).join("")}</div>`+inp("text","What did you see?","",{area:1,rows:4,ph:"Helped a partner find the open neutral without grabbing the meter."}),
     save(f){if(!f.text.trim())return"Write a few words first.";put(uid("n"),{t:"note",stu:s.id,kind:f.kind||"win",text:f.text.trim(),date:today(),at:Date.now()});toast("Note saved for "+first(s.name))}}},
   reflect(a){const c=cls(),d=day(c.id),T=todayInfo(c.id),more=d.more===undefined?T.n<T.of:d.more,id=baseId(d.lesson||a.id||T.l.id),now=more?"yes":d.done&&d.more===false&&state(c.id,id)==="shaky"?"review":"no",ss=studs(c.id).filter(s=>!d.absent.includes(s.id));return{title:"How did it go?",go:"Save",body:`<div class="stack tight"><b>Did they finish “${esc(T.l.title)}”?</b><div class="radio one" role="radiogroup" aria-label="Did they finish?">${[["no","Yes, move on"],["review","Yes, but review it later"],["yes","Needs another day"]].map(([v,t])=>`<label><input type="radio" name="more" id="f-more-${v}" value="${v}"${v===now?" checked":""}>${t}</label>`).join("")}</div></div>`+(ss.length?`<div class="stack tight"><b>Who needs more help?</b><div class="radio">${ss.map(s=>`<label><input type="checkbox" name="k_${esc(s.id)}" id="f-k_${esc(s.id)}"${(d.stuck||[]).includes(s.id)?" checked":""}>${esc(s.name)}</label>`).join("")}</div></div>`:"")+inp("good","What worked?",d.good||"",{area:1})+inp("change","What would you change next time?",d.change||"",{area:1}),
-    save(f){const was=lampsOf(c),at=Date.now(),y=yr(c.id);setDay(c.id,{lesson:d.lesson||a.id,good:f.good.trim(),change:f.change.trim(),stuck:ss.filter(s=>f["k_"+s.id]).map(s=>s.id),done:true,more:f.more==="yes",at});
+    save(f){const was=lampsOf(c),at=Date.now(),y=yr(c.id);setDay(c.id,{plan:false,lesson:d.lesson||a.id,good:f.good.trim(),change:f.change.trim(),stuck:ss.filter(s=>f["k_"+s.id]).map(s=>s.id),done:true,more:f.more==="yes",at});
       if(f.more==="review")setYr(c.id,{st:{...y.st,[id]:{s:"shaky",at,later:true}},order:y.order?y.order.filter(z=>z!==id):null});
       lightUp(c,was);toast(f.more==="yes"?"Saved. This lesson carries over to next class.":f.more==="review"?"Saved. It comes back after a few more lessons.":"Saved. The plan moves on.")}}},
   safety(a){const s=get(a.id);return{title:s.name+" is locked out",go:"Save",body:`<p>Check off what's done. All three open the shop.</p><div>${SAFETY.map(k=>`<label class="check"><input type="checkbox" name="${k.id}" id="f-${k.id}"${s.skills&&s.skills[k.id]&&s.skills[k.id].s===2?" checked":""}><span>${esc(k.name)}</span></label>`).join("")}</div>`,
     save(f){const sk={...s.skills};SAFETY.forEach(k=>{const had=sk[k.id]&&sk[k.id].s===2;if(f[k.id]&&!had)sk[k.id]={s:2,d:today()};if(!f[k.id])delete sk[k.id]});put(s.id,{...s,skills:sk});toast(missing({skills:sk}).length?"Saved. Still locked out.":first(s.name)+" is cleared for the shop")}}},
-  home(a){const s=get(a.id),n=first(s.name),got=SKILLS.filter(k=>stateOf(s,k.id)==="2").sort((x,y)=>(s.skills[y.id].d||"").localeCompare(s.skills[x.id].d||"")),w=notes(s.id).find(x=>x.kind==="win"),t=prefs().teacher;
-    const all=skFor(s),now=all.filter(k=>stateOf(s,k.id)==="2").length,msg=`Hi, this is ${t||"[your name]"}, ${n}'s electrical teacher. I wanted to share how ${n} is doing.\n\n${got.length?`${n} has signed off ${now} of ${all.length} ${YEARS.length>1?"Year "+slv(s)+" ":""}shop skills so far. The latest: ${got[0].name.toLowerCase()}.`:`${n} is working through safety training and the first shop skills.`}${w?`\n\nSomething I wrote down on ${fmt(w.date)}: ${w.text}`:""}\n\nIf you have any questions, just reply here.`;
+  home(a){const s=get(a.id),n=first(s.name),got=SKILLS.filter(k=>(s.skills&&s.skills[k.id]||{}).s===2).sort((x,y)=>(s.skills[y.id].d||"").localeCompare(s.skills[x.id].d||"")),w=notes(s.id).find(x=>x.kind==="win"),t=prefs().teacher;
+    const all=skFor(s),now=signed(s),msg=`Hi, this is ${t||"[your name]"}, ${n}'s electrical teacher. I wanted to share how ${n} is doing.\n\n${got.length?`${n} has signed off ${now} of ${all.length} ${YEARS.length>1?"Year "+slv(s)+" ":""}shop skills so far. The latest: ${got[0].name.toLowerCase()}.`:`${n} is working through safety training and the first shop skills.`}${w?`\n\nSomething I wrote down on ${fmt(w.date)}: ${w.text}`:""}\n\nIf you have any questions, just reply here.`;
     return{title:"Update for home",wide:1,go:"Copy message",body:inp("msg","Read it over and change anything you like",msg,{area:1,rows:11,hint:"Copy it into your school's email or messaging app. Copying also logs it on the student's page."}),
     async save(f){const ok=await copy(f.msg);if(!ok)return"Couldn't copy. Select the text and copy it by hand.";put(uid("n"),{t:"note",stu:s.id,kind:"home",text:"Wrote an update for home.",date:today(),at:Date.now()});toast("Copied")}}},
   game(a){return{title:"Review game",go:"Start",body:`<p>Questions go up on the projector. Teams talk it over and hold up one, two or three fingers. You show the answer and tap a team to give it a point.</p><div class="stack tight"><b>Teams</b><div class="radio" role="radiogroup" aria-label="Teams">${[["0","None"],["2","2"],["3","3"],["4","4"]].map(([v,t])=>`<label><input type="radio" name="teams" id="f-teams-${v}" value="${v}"${v==="2"?" checked":""}>${t}</label>`).join("")}</div></div><div class="stack tight"><b>Questions</b><div class="radio" role="radiogroup" aria-label="Questions">${["5","10","15","20"].map(v=>`<label><input type="radio" name="n" id="f-n-${v}" value="${v}"${v==="10"?" checked":""}>${v}</label>`).join("")}</div></div>
@@ -563,6 +588,9 @@ const DLG={
     <details class="mini"><summary><span class="t">How your information is kept</span>${ic("chev","chev")}</summary><div class="stack tight" style="padding-bottom:8px"><p class="small">${S.mode==="cloud"?"Saved to your Claude account, so it follows you between phone and computer. Other people who open this link, including whoever shared it, don't see your classes or notes.":S.mode==="local"?"Saved only in this browser, on this device. Your classes and notes aren't sent anywhere. Clearing the browser's data erases it, so save a backup every week or two. To move to another device, restore the backup there."+(standalone()?" On an iPhone or iPad, tap Share, then Add to Home Screen, and always open it from there. Safari can erase a site's saved data after a week without a visit.":""):"Still connecting."}</p><p class="small">Check your school's rules on student records before adding full names.</p></div></details></div>
     <div class="row between" style="flex-wrap:nowrap"><label class="check"><input type="checkbox" name="scenes" id="f-scenes"${scenesOff()?"":" checked"}><span>Play the short opening and lamp scenes</span></label><button type="button" class="btn bare" data-a="playshow" style="white-space:nowrap">Play now</button></div>`,
     save(f){put("prefs",{...prefs(),teacher:f.teacher.trim(),school:f.school.trim()});KIT.set("roughin.show",{...KIT.get("roughin.show",{}),off:!f.scenes});toast("Saved")}}},
+  restore(){const n=(a,t)=>a.filter(d=>d.t===t&&!d.archived).length,s=a=>plural(n(a,"class"),"class").replace(/classs$/,"classes")+" and "+plural(n(a,"stu"),"student"),t=BK.saved?new Date(BK.saved):null;
+    return{title:"Restore this backup?",go:"Restore it",body:`<p>The backup${t&&!isNaN(t)?" from "+t.toLocaleDateString("en-US",{month:"long",day:"numeric"}):""} has ${s(BK.a.map(x=>x[1]))}. This device has ${s([...S.docs.values()])}.</p><div class="radio one" role="radiogroup" aria-label="How to restore"><label><input type="radio" name="how" id="f-how-swap" value="swap" checked>Replace what's on this device</label><label><input type="radio" name="how" id="f-how-add" value="add">Add to it, and use the backup where both have the same thing</label></div>`,
+    save(f){restore(f.how==="swap")}}},
   checkout(){const c=cls(),ss=studs(c.id),d=day(c.id),had=[...new Set([...all("out").map(o=>o.item),"Meter","Fish tape","Hand bender","Drill","Hole saw kit","Impact driver","Level","Cable stripper","Non-contact tester","Ladder"])];return{title:"Sign out a tool",go:"Sign it out",body:`<label class="field"><span>Who has it</span><select name="stu" id="f-stu" style="width:100%">${ss.filter(s=>!d.absent.includes(s.id)).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("")}</select></label><label class="field"><span>Tool</span><input type="text" name="item" id="f-item" list="toolnames" placeholder="Meter 4" autocomplete="off"><datalist id="toolnames">${had.map(x=>`<option value="${esc(x)}">`).join("")}</datalist><small>If your tools are numbered, add the number.</small></label>`,
     save(f){if(!f.item.trim())return"Say which tool.";if(!f.stu)return"Nobody is marked here today.";put(uid("o"),{t:"out",cls:c.id,stu:f.stu,item:f.item.trim(),date:today(),at:Date.now()});toast(f.item.trim()+" is signed out to "+first(get(f.stu).name))}}},
   newones(){const c=cls().id,a=ADDED.filter(l=>state(c,l.id)==="no");return{title:plural(a.length,"new lesson"),wide:1,go:"Update my plan",body:`<p>The checked ones go into your plan, each in its own step. The main ones are checked already. You can add the rest later from the Year page.</p>${STEPS.map((s,i)=>{const b=a.filter(l=>l.unit===s.name);return b.length?`<div><h3>${i+1}. ${esc(s.name)}</h3>${b.map(l=>`<label class="check"><input type="checkbox" name="n_${l.id}" id="f-n_${l.id}"${l.core?" checked":""}><span><b>${esc(l.title)}</b>${l.core?` <span class="tag">Main lesson</span>`:""}<br><span class="small soft">${esc(l.goal)}</span></span></label>`).join("")}</div>`:""}).join("")}`,
@@ -593,21 +621,28 @@ const DLG={
         picks.filter(x=>safe(x[0])).forEach(x=>up(x[0],x[1]));if(shop.length){if(missing({skills:o}).length)lock++;else shop.filter(x=>(x[0].yr||1)<=slv(s)).forEach(x=>up(x[0],x[1]))}
         if(ch){before.push(s);put(s.id,{...s,skills:o});moved++}});
       toast(plural(moved,"student")+" updated."+(lock?" "+plural(lock,"student")+" still locked out, so their shop skills didn't change.":""),moved?()=>before.forEach(s=>put(s.id,s)):undefined)}}},
-  newyear(){const cs=classes();let sure=false;return{title:"Start a new school year",go:"Start the new year",body:`<p>Lessons you built and your “How did it go?” notes stay either way.</p>${cs.map(c=>`<label class="field"><span>${esc(c.name)}</span><select name="c_${esc(c.id)}" id="f-c_${esc(c.id)}" style="width:100%">${YEARS.includes(lvl(c)+1)?`<option value="up">Same students, move up to Year ${lvl(c)+1}</option>`:""}<option value="same">Same students, carry on where they stopped</option><option value="new"${YEARS.includes(lvl(c)+1)?"":" selected"}>New students, start Year ${lvl(c)} from lesson one</option><option value="no">Not teaching it again</option></select></label>`).join("")}<p class="small soft">${cs.some(c=>YEARS.includes(lvl(c)+1))?"Students who move up keep their skills and notes. ":""}The three safety items start over, so everyone does the safety test again.</p>
+  newyear(){const cs=classes();let sure="";return{title:"Start a new school year",go:"Start the new year",body:`<p>Lessons you built and your “How did it go?” notes stay either way.</p>${cs.map(c=>`<label class="field"><span>${esc(c.name)}</span><select name="c_${esc(c.id)}" id="f-c_${esc(c.id)}" style="width:100%">${YEARS.includes(lvl(c)+1)?`<option value="up">Same students, move up to Year ${lvl(c)+1}</option>`:""}<option value="same">Same students, carry on where they stopped</option><option value="new"${YEARS.includes(lvl(c)+1)?"":" selected"}>New students, start Year ${lvl(c)} from lesson one</option><option value="no">Not teaching it again</option></select></label>`).join("")}<p class="small soft">${cs.some(c=>YEARS.includes(lvl(c)+1))?"Students who move up keep their skills and notes. ":""}The three safety items start over, so everyone does the safety test again.</p>
     <div class="stack tight"><b>Students who are leaving</b><div class="radio one" role="radiogroup" aria-label="Students who are leaving"><label><input type="radio" name="old" id="f-old-keep" value="keep" checked>Keep their records</label><label><input type="radio" name="old" id="f-old-del" value="del">Delete their records</label></div><small class="soft">Keep them if some students might come back. Setup can bring a class back later.</small></div>`,
     save(f){const how=c=>f["c_"+c.id]||"new",go=cs.filter(c=>how(c)!=="no"),out=cs.filter(c=>!["same","up"].includes(how(c))),n=out.reduce((a,c)=>a+studs(c.id).length,0);if(!go.length)return"Keep at least one class. You can rename it and add more in Setup.";
-      if(f.old==="del"&&n&&!sure){sure=true;return`This deletes ${plural(n,"student")} with all their notes and sign-offs, and it can't be undone. Press the button again to go ahead.`}
-      const label=schoolYear(),at=Date.now();let firstId="";
+      const which=out.map(c=>c.id).join()+n;if(f.old==="del"&&n&&sure!==which){sure=which;return`This deletes ${plural(n,"student")} with all their notes and sign-offs, and it can't be undone. Press the button again to go ahead.`}
+      const at=Date.now();let firstId="";
+      const again=(c,o)=>studs(c.id).forEach(s=>{const sk={...s.skills},was={};SAFETY.forEach(k=>{if(sk[k.id]){was[k.id]=sk[k.id];delete sk[k.id]}});put(s.id,{...s,...o(s),skills:sk,before:[...(s.before||[]),{level:slv(s),safety:was}]},true)});
       go.forEach(c=>{if(how(c)==="up"){firstId=firstId||c.id;const y=yr(c.id),n=lvl(c)+1,st={...y.st};seqOf(c).forEach(l=>{const x=state(c.id,l.id);if(x!=="no")st[l.id]={s:x==="shaky"?"shaky":"done",at}});
           put(c.id,{...c,level:n,from:today()},true);put("year_"+c.id,{t:"year",cls:c.id,v:2,mid:false,st,extra:y.extra.filter(e=>e.past),meets:y.meets,alt:y.alt},true);
-          studs(c.id).forEach(s=>{const sk={...s.skills},was={};SAFETY.forEach(k=>{if(sk[k.id]){was[k.id]=sk[k.id];delete sk[k.id]}});put(s.id,{...s,...(s.level?{level:YEARS.includes(s.level+1)?s.level+1:s.level}:{}),skills:sk,before:[...(s.before||[]),{level:slv(s),safety:was}]},true)});return}
-        if(how(c)==="same"){firstId=firstId||c.id;put(c.id,{...c,from:today()},true);const y=yr(c.id);put("year_"+c.id,{t:"year",cls:c.id,mid:true,st:{...y.st,"l-back":{s:"no",at},"l-check":{s:"no",at}},extra:y.extra.filter(e=>e.past||state(c.id,e.id)==="no"),meets:y.meets,alt:y.alt,pace:y.pace,...(y.v?{v:y.v}:{})},true);return}
+          again(c,s=>s.level?{level:YEARS.includes(s.level+1)?s.level+1:s.level}:{});return}
+        if(how(c)==="same"){firstId=firstId||c.id;put(c.id,{...c,from:today()},true);const y=yr(c.id);put("year_"+c.id,{t:"year",cls:c.id,mid:true,st:{...y.st,"l-back":{s:"no",at},"l-check":{s:"no",at}},extra:y.extra.filter(e=>e.past||state(c.id,e.id)==="no"),meets:y.meets,alt:y.alt,pace:y.pace,...(y.v?{v:y.v}:{})},true);again(c,()=>({}));return}
         const id=uid("c");firstId=firstId||id;put(id,{t:"class",name:c.name,start:c.start,end:c.end,level:lvl(c)},true);put("year_"+id,{t:"year",cls:id,mid:false,v:2},true)});
-      out.forEach(c=>{if(f.old==="del")wipe(c.id);else put(c.id,{...c,archived:true,year:label},true)});
+      out.forEach(c=>{if(f.old==="del")wipe(c.id);else put(c.id,{...c,archived:true,year:schoolYear(lastDay(c.id))},true)});
       const same=how(go[0])!=="new";R=null;saveRun();V.yr=0;V.cls=firstId;V.stu="";V.tab=same?"year":"students";saveView();hash();top0();toast(same?"New year started. Set your new dates.":"New year started. Add your new students.")}}}
 };
 const posSel=(it,i)=>`<label class="field"><span>Where it goes</span><select name="pos" id="f-pos" style="width:100%"><option value="0"${i===0?" selected":""}>First</option>${it.map((z,j)=>`<option value="${j+1}"${j+1===i?" selected":""}>After ${esc(z.title)}</option>`).join("")}</select></label>`;
-const schoolYear=()=>{const d=new Date(),y=d.getMonth()>6?d.getFullYear():d.getFullYear()-1;return y+"–"+p2((y+1)%100)};
+const lastDay=c=>all("day").filter(d=>d.cls===c&&d.lesson).map(d=>d.date).sort().pop()||yr(c).end;
+const schoolYear=s=>{const d=s?pd(s):new Date(),y=d.getMonth()>6?d.getFullYear():d.getFullYear()-1;return y+"–"+p2((y+1)%100)};
+let BK=null; // the backup file that was just picked
+function restore(swapAll){
+  const was=new Map(S.docs),drop=k=>{S.docs.delete(k);persist(k,null)},n=BK.a.filter(([,d])=>d.t==="stu").length,ids=new Set(BK.a.map(x=>x[0]));
+  if(swapAll)[...was.keys()].filter(k=>!ids.has(k)).forEach(drop);BK.a.forEach(([k,d])=>put(k,d,true));BK=null;HC={};R=null;saveRun();
+  toast(`Backup restored, with ${plural(n,"student")}`,was.size?()=>{[...S.docs.keys()].filter(k=>!was.has(k)).forEach(drop);was.forEach((d,k)=>put(k,d,true))}:undefined,1)}
 const real=t=>[...S.docs].filter(([,d])=>d.t===t).map(([id,d])=>({id,...d}));
 function wipe(c){ // removes a class and its students, but keeps the teacher's notes on lessons
   const ids=new Set(real("stu").filter(s=>s.cls===c).map(s=>s.id));
@@ -626,7 +661,7 @@ dlg.addEventListener("submit",async e=>{e.preventDefault();if(!D)return;const r=
 const toastHome=el=>{const t=$("#toast");if(t.parentNode!==el)el.append(t)};
 dlg.addEventListener("close",()=>{if(dlg.open)return;toastHome(document.body);D=null;dlg.innerHTML=""});
 
-let tt;function toast(msg,undo){const t=$("#toast");toastHome(dlg.open?dlg:document.body);t.textContent=msg;if(undo){const b=document.createElement("button");b.textContent="Undo";b.onclick=()=>{undo();t.hidden=true;render()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?5000:3000)}
+let tt;function toast(msg,undo,slow){const t=$("#toast");toastHome(dlg.open?dlg:document.body);t.textContent=msg;if(undo){const b=document.createElement("button");b.textContent="Undo";b.onclick=()=>{undo();t.hidden=true;render()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,slow?12000:undo?5000:3000)}
 async function copy(s){try{await navigator.clipboard.writeText(s);return true}catch{try{const a=document.createElement("textarea");a.value=s;(dlg.open?dlg:document.body).append(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch{return false}}}
 function twice(el,label){if(el.dataset.sure)return true;el.dataset.sure="1";el.textContent=label;return false}
 /* Moving between pages goes through here, so the browser's Back button works */
@@ -634,7 +669,7 @@ const spot=()=>({tab:V.tab,les:V.les,stu:V.stu,paper:V.paper});
 const hash=()=>{try{history.replaceState(spot(),"","#"+V.tab)}catch{}};
 function go(o){try{history.replaceState({...spot(),y:scrollY},"","#"+V.tab)}catch{}Object.assign(V,o);try{history.pushState(spot(),"","#"+V.tab)}catch{}}
 const top0=()=>scrollTo(0,0);
-function setLesson(c,id){setDay(c,{lesson:id,...(day(c).lesson===id?{}:{got:[]})});if(R&&R.cls===c){R=null;saveRun()}}
+function setLesson(c,id){const d=day(c),used=d.lesson&&!d.plan||d.absent.length||(d.late||[]).length;setDay(c,{lesson:id,plan:!used,...(d.lesson===id?{}:{got:[]})});if(R&&R.cls===c){R=null;saveRun()}}
 function lessonText(l){const b=(t,x)=>x&&x.length?`${t}\n${Array.isArray(x)?x.map((y,i)=>(t==="DEMO"?(i+1)+". ":"- ")+y).join("\n"):x}\n\n`:"";
   return`${l.title.toUpperCase()}\n${l.goal}\n\n`+b("HAVE READY",l.bring)+b("BELL WORK",`${l.bell.q}\nAnswer: ${l.bell.a}`)+b("STORY",l.story)+b("SAFETY TALK",l.safety)+b("DEMO",l.demo)+b("STUDENT JOB",l.task)+b("WATCH FOR",l.watch)+b("SIGN OFF WHEN",l.done)+b("EXIT QUESTION",`${l.exit.q}\nAnswer: ${l.exit.a}`)+b("WORDS TO KNOW",(l.words||[]).map(x=>x.w+": "+x.d))+b("FOR THEIR NOTEBOOKS",l.know)+b("IF SOMEONE'S STUCK",l.help)+b("DONE EARLY",l.early)+b("FOR OLDER OR RETURNING STUDENTS",l.up)+b("CODE",l.code)}
 const stuLink=id=>new URL("student.html"+(id?"#"+id:""),location.href).href;
@@ -681,7 +716,7 @@ const A={
   class(d){if(!d.id&&S.ready&&isEx()){if(dlg.open)dlg.close();openWiz();return 0}openDlg("class",{id:d.id||""});return 0},addstu(){openDlg("addstu");return 0},editstu(d){openDlg("editstu",{id:d.id});return 0},
   note(d){openDlg("note",{id:d.id});return 0},reflect(d){openDlg("reflect",{id:d.id});return 0},home(d){openDlg("home",{id:d.id});return 0},safety(d){openDlg("safety",{id:d.id});return 0},
   choose(){openDlg("choose");return 0},newles(){openDlg("lesson");return 0},editles(d){openDlg("lesson",{id:d.id});return 0},close(){dlg.close();return 0},draft(){draft();return 0},
-  absent(d){const c=cls();setDay(c.id,turnAt(day(c.id),d.id))},
+  absent(d){const c=cls(),x=day(c.id);setDay(c.id,{...turnAt(x,d.id),lesson:x.lesson||todayInfo(c.id).l.id,plan:false})},
   pick(){pickName()},pickboard(){pickName();$("#bp").textContent=V.pick;return 0},
   size(d){V.crewSize=+d.n;saveView();if(day(cls().id).crews)A.crews()},
   crews(){const c=cls(),x=day(c.id),a=studs(c.id).filter(s=>!x.absent.includes(s.id)).map(s=>s.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -698,7 +733,7 @@ const A={
   qr(d){openDlg("qr",{id:d.id||""});return 0},
   start(d){unlock();const c=cls(),now=Date.now(),w=new Date(),m=w.getHours()*60+w.getMinutes(),t=mins(c),T=todayInfo(c.id),n=T.l.id===d.id?T.n:1;
     let endAt=now+t*6e4;if(m>=hm(c.start)-10&&m<=hm(c.end)-15){const e=new Date();e.setHours(Math.floor(hm(c.end)/60),hm(c.end)%60,0,0);endAt=+e}
-    R={cls:c.id,date:today(),lesson:d.id,ph:plan(t,n),n,of:T.of,i:0,endAt};R.phFrom=now;R.phEnd=phaseEnd(R,0,now);saveRun();setDay(c.id,{lesson:d.id})},
+    R={cls:c.id,date:today(),lesson:d.id,ph:plan(t,n),n,of:T.of,i:0,endAt};R.phFrom=now;R.phEnd=phaseEnd(R,0,now);saveRun();setDay(c.id,{lesson:d.id,plan:false})},
   next(){unlock();if(!R)return;boardVid=false;if(R.i>=R.ph.length-1){const c=R.cls,l=R.lesson;R=null;saveRun();setDay(c,{done:true,at:Date.now()});closeBoard();render();if(cls().id===c)openDlg("reflect",{id:l});return 0}R.i++;R.phFrom=Date.now();R.phEnd=phaseEnd(R,R.i,Date.now());saveRun();titleCard()},
   more(){if(R){R.phEnd=Math.max(R.phEnd,Date.now())+12e4;saveRun()}},
   stop(){const o=R;R=null;saveRun();toast("Timer stopped",()=>{R=o;saveRun()})},
@@ -717,7 +752,7 @@ const A={
   delstu(d,el){const s=get(d.id);if(!twice(el,"Tap again to remove "+first(s.name)+" and all notes"))return 0;all("note").filter(n=>n.stu===s.id).forEach(n=>del(n.id));all("out").filter(o=>o.stu===s.id).forEach(o=>del(o.id));del(s.id);V.stu="";dlg.close();toast("Student removed")},
   delcls(d,el){const n=real("stu").filter(s=>s.cls===d.id).length;if(!twice(el,`Tap again to delete the class and ${plural(n,"student")}`))return 0;
     wipe(d.id);V.cls="";V.stu="";R=null;saveRun();dlg.close();toast("Class deleted")},
-  unarchive(d){const c=real("class").find(x=>x.id===d.id);put(c.id,{t:"class",name:c.name+(c.year?" ("+c.year+")":""),start:c.start,end:c.end,...(c.level?{level:c.level}:{})},true);V.cls=c.id;V.stu="";V.yr=0;saveView();dlg.close();toast("Class is back")},
+  unarchive(d){const c=real("class").find(x=>x.id===d.id);put(c.id,{t:"class",name:c.name+(c.year?" ("+c.year+")":""),start:c.start,end:c.end,...(c.level?{level:c.level}:{}),...(c.from?{from:c.from}:{})},true);V.cls=c.id;V.stu="";V.yr=0;saveView();dlg.close();toast("Class is back")},
   goyear(){go({tab:"year"});top0()},
   mid(d){setYr(cls().id,{mid:!!d.v})},pace(d){setYr(cls().id,{pace:+d.v})},
   dates(){openDlg("dates");return 0},addoff(){openDlg("addoff");return 0},addpast(){openDlg("addpast");return 0},additem(){openDlg("additem");return 0},item(d){openDlg("item",{id:d.id});return 0},
@@ -734,21 +769,22 @@ const A={
   async backup(){
     const o={app:"rough-in",v:1,saved:new Date().toISOString(),docs:Object.fromEntries(S.docs)},t=JSON.stringify(o,null,1),name="rough-in-backup-"+today()+".json";
     if(!S.docs.size){toast("Nothing to back up yet");return 0}
-    const ok=()=>lsSet("roughin.backup",today());
+    const ok=()=>{lsSet("roughin.backup",today());render()};
     if(S.downloads){try{await S.downloads.save({filename:name,data:t});ok();toast("Backup saved")}catch(e){toast(e&&e.code==="declined"?"Backup canceled":"Couldn't save the file")}return 0}
     if(standalone()){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);ok();toast("Backup saved to your downloads");return 0}
     toast(await copy(t)?"Backup copied. Paste it into a file or note.":"Couldn't make a backup here");return 0}
 };
-Object.assign(DLG,RECDLG,COURSEDLG,SHOPDLG);Object.assign(A,RECA,COURSEA,SHOPA,SETA); // the parts in records.js, course.js, shop.js and setup.js
+Object.assign(DLG,RECDLG,COURSEDLG,SHOPDLG,STDLG);Object.assign(A,RECA,COURSEA,SHOPA,STA,SETA); // the parts in records.js, course.js, shop.js, stations.js and setup.js
+stLoad();
 document.addEventListener("click",async e=>{const el=e.target.closest("[data-a]");if(!el)return;const f=A[el.dataset.a];if(!f)return;const r=f(el.dataset,el);if(r instanceof Promise)await r;else if(r!==0)render()});
 document.addEventListener("change",async e=>{const el=e.target,c=el.dataset?el.dataset.c:"";
   if(c==="skill"){V.skill=el.value;render()}
   if(c==="got"){const k=cls().id,g=day(k).got||[],x=el.dataset.v;setDay(k,{got:el.checked?[...g,x]:g.filter(y=>y!==x)});const id=el.id;render();const e=document.getElementById(id);if(e)e.focus({preventScroll:true})}
   if(c==="upto"){const k=cls().id,y=yr(k),q=seqOf(k),i=q.findIndex(l=>l.id===el.value),st={...y.st},at=Date.now();q.forEach((l,j)=>{const x=state(k,l.id);if(j<i&&x==="no"&&!isNew(k,l))st[l.id]={s:"done",at};if(j>=i&&x==="done")st[l.id]={s:"no",at}});setYr(k,{st});toast(i?plural(q.slice(0,i).filter(l=>!isNew(k,l)).length,"lesson")+" marked as taught":"Starting from the first lesson",()=>setYr(k,{st:y.st}));render()}
   if(c==="what"){V.paper={...V.paper,what:el.value};hash();render();return}
-  if(c==="restore"&&el.files[0]){try{const o=JSON.parse(await el.files[0].text());if(o.app!=="rough-in"||!o.docs)throw 0;const a=Object.entries(o.docs).filter(([k,d])=>/^[\w-]+$/.test(k)&&d&&typeof d.t==="string");a.forEach(([k,d])=>put(k,d,true));dlg.close();toast(plural(a.length,"item")+" restored");render()}catch{const p=$("#dlg-err");p.textContent="That isn't a Rough-In backup file.";p.hidden=false}}});
+  if(c==="restore"&&el.files[0]){try{const o=JSON.parse(await el.files[0].text());if(o.app!=="rough-in"||!o.docs)throw 0;const a=Object.entries(o.docs).filter(([k,d])=>/^[\w-]+$/.test(k)&&d&&typeof d.t==="string");if(!a.length)throw 0;BK={a,saved:o.saved};if(real("class").length||real("stu").length)openDlg("restore");else{restore(false);dlg.close();render()}}catch{const p=$("#dlg-err");p.textContent="That isn't a Rough-In backup file.";p.hidden=false}}});
 document.addEventListener("input",e=>{if(e.target.id==="wfind"){V.wfind=e.target.value;$("#gloss").innerHTML=KIT.glossary(V.wfind,wordLink)}});
-document.addEventListener("keydown",e=>{if(!boardOn||dlg.open)return;if(e.key==="Escape"){G?quizStop():closeBoard()}
+document.addEventListener("keydown",e=>{if(!boardOn||dlg.open)return;if(e.key==="Escape"){G?quizStop():stOn?stClose():closeBoard()}
   else if(boardVid&&["ArrowRight","PageDown","ArrowLeft","PageUp"].includes(e.key)){const p=document.querySelector("#board .player");if(p){e.preventDefault();KIT.hop(p,["ArrowRight","PageDown"].includes(e.key)?1:-1)}}
   else if(G&&["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();quizNext()}else if(G&&["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();quizBack()}}); // the keys a slide clicker sends
 function route(){const t=location.hash.slice(1);if(TABS.includes(t)&&t!==V.tab){V.tab=t;V.les="";V.stu="";V.paper=null}render()}

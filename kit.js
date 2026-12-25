@@ -118,7 +118,7 @@ const cards=d=>{aim(d);return`<div class="stack" data-kit="cards" style="gap:22p
 const recard=()=>document.querySelectorAll('[data-kit="cards"]').forEach(e=>{const k=document.activeElement&&e.contains(document.activeElement)?document.activeElement.dataset.f:"";e.innerHTML=cardsIn();if(k){const n=e.querySelector(k==="deck"?"#deck":".btn.go");if(n)n.focus({preventScroll:true})}});
 
 /* ---------------- calculators ---------------- */
-const n1=x=>Number.isFinite(x)?(+x.toFixed(Math.abs(x)<10?2:1)).toLocaleString("en-US"):"",N=x=>x===""||x===undefined||x===null?null:Number.isFinite(+x)&&+x>=0?+x:null;
+const n1=x=>!Number.isFinite(x)?"":x&&Math.abs(x)<.1?(+x.toPrecision(2)).toLocaleString("en-US",{maximumFractionDigits:9}):(+x.toFixed(Math.abs(x)<10?2:1)).toLocaleString("en-US"),N=x=>x===""||x===undefined||x===null?null:Number.isFinite(+x)&&+x>=0?+x:null;
 function inch(x){const s=Math.round(x*16),w=Math.floor(s/16);let n=s%16,d=16;while(n&&n%2===0){n/=2;d/=2}return(n?(w?w+"-":"")+n+"/"+d:w)+" in."}
 const GAUGE={14:2,12:2.25,10:2.5},STD=[15,20,25,30,35,40,45,50],WIRE=b=>b<=15?14:b<=20?12:b<=30?10:b<=40?8:6;
 function pipePic(w,marks){ // a straight stick of pipe with the marks on it. marks: [position, label]

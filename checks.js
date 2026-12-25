@@ -118,7 +118,7 @@ const CHECKS={
 ["What proves a wire is dead?","A meter you just checked","Its color","The label on the panel","Color is a clue. The meter is the proof."]],
 "n-drop":[
 ["What causes voltage drop?","The resistance of the wire","A breaker that's too small","Too many wire nuts","Every foot of wire uses up a little voltage."],
-["Why is there a 2 in the formula?","Current goes out and back","There are two breakers","The voltage is doubled","A 100 foot run has 200 feet of wire in the path."],
+["Why is there a 2 in the voltage drop formula?","Current goes out and back","There are two breakers","The voltage is doubled","A 100 foot run has 200 feet of wire in the path."],
 ["How do you fix a run that loses too much voltage?","Use bigger wire","Use a bigger breaker","Use a longer cord","A bigger breaker would leave the wire without protection."],
 ["What does the code book suggest for a branch circuit?","About 3 percent or less","About 10 percent or less","No drop at all","It's a suggestion in a note, but it's a good target."]],
 "n-spacing":[
@@ -142,10 +142,10 @@ const CHECKS={
 ["You see bare copper below the wire nut. What do you do?","Take it apart and trim the strip","Cover it with tape","Leave it if it's tight","Bare copper can touch the box or another wire."],
 ["Why use a pigtail for a receptacle?","If it fails, everything after it still works","It makes the box look full","It lets you use smaller wire","The circuit doesn't depend on that one device."]],
 "l-fill":[
-["How many does one receptacle count for?","Two","One","None","Every device counts as two."],
+["In box fill, how many wires does one receptacle count for?","Two","One","None","Every device counts as two."],
 ["Three ground wires in a box count as how many?","One","Three","None","Up to four grounds count as one."],
 ["Two 14-2 cables and one switch in a plastic box with no clamps. How much room do you need?","14 cubic inches","7 cubic inches","20 cubic inches","4 wires + 1 for grounds + 2 for the switch is 7, times 2.00."],
-["Do pigtails that stay in the box count?","No","Yes, one each","Only the hot one","Only wires that come in from outside count."]],
+["Do pigtails that stay in the box count toward box fill?","No","Yes, one each","Only the hot one","Only wires that come in from outside count."]],
 "n-mc":[
 ["What goes between the wires and the cut end of the armor?","A plastic bushing","Electrical tape","A locknut","The cut edge is sharp enough to slice insulation."],
 ["Why do you ground a metal box?","So the breaker trips if a hot wire touches it","To hold it to the wall","So the lights are brighter","Without a ground, the box could sit there live."],
@@ -155,20 +155,20 @@ const CHECKS={
 ["When does the rough inspection happen?","Before the walls are closed","After the paint","After the customer moves in","Once the drywall is up, nobody can see the work."],
 ["In New Jersey, how early do you ask for an inspection?","At least 24 hours ahead","The same morning","A month ahead","Ask in writing. The inspector has three business days to come."],
 ["How much cable jacket should show inside a plastic box?","At least 1/4 inch","None","About 3 inches","It protects the wires where they pass through the box."],
-["Something fails. What do you do first?","Ask which rule it is and write it down","Argue that it's fine","Cover it up","Then fix it and ask for another inspection."]],
+["Your work fails inspection. What do you do first?","Ask which rule it is and write it down","Argue that it's fine","Cover it up","Then fix it and ask for another inspection."]],
 "n-oldwork":[
 ["What do you trace on the drywall?","The box, not its ears","The cover plate","The stud","If you trace the ears, the hole is too big and the box falls in."],
 ["What do you do before you cut a big hole?","Cut a small one and look inside","Turn on the power","Take out a stud","There could be wires or pipes behind the wall."],
 ["Why must an old-work box clamp the cable?","You can't staple inside a closed wall","It keeps out dust","It holds the cover on","The clamp is the only thing holding the cable."],
-["When does the cable go into the box?","Before the box goes in the wall","After the box is tight","After the cover is on","You can't reach the clamp once the box is mounted."]],
+["When does the cable go into an old-work box?","Before the box goes in the wall","After the box is tight","After the cover is on","You can't reach the clamp once the box is mounted."]],
 "l-recep":[
 ["Which wire goes on the brass screw?","The hot","The neutral","The ground","Black to brass, white to silver, bare to green."],
 ["Which way does the wire wrap around the screw?","Clockwise","Counterclockwise","Either way","Then tightening the screw pulls the wire in."],
 ["On a good receptacle, what does hot to ground read?","120","0","240","Neutral to ground reads 0."],
-["How tight should the screw be?","The number the maker gives, with a torque screwdriver","As tight as you can get it","Finger tight","Loose screws get hot. Overtightened ones can break."]],
+["How tight should the screws on a receptacle be?","The number the maker gives, with a torque screwdriver","As tight as you can get it","Finger tight","Loose screws get hot. Overtightened ones can break."]],
 "l-switch":[
 ["Which wire does the switch break?","The hot","The neutral","The ground","Then the light is dead when the switch is off."],
-["What do you do before you wire it?","Draw it","Turn it on","Cut all the wire","No drawing, no wire."],
+["What do you do before you wire a switch?","Draw it","Turn it on","Cut all the wire","No drawing, no wire."],
 ["Power comes into the switch box first. The switch is off and the light is out, but a wire at the light is still hot. What's the likely mistake?","The neutral was switched","The bulb burned out","The breaker is too big","The light stops, but the hot still reaches it. If power comes into the light box first, a hot wire there is normal."],
 ["In a switch loop, a white wire is used as a hot. What do you do to it?","Mark it with black or red tape","Leave it white","Connect it to ground","The next person needs to know it isn't a neutral."]],
 "l-threeway":[
@@ -200,11 +200,11 @@ const CHECKS={
 ["What holds up a light?","The box or the framing","The wires","The drywall","Wires never carry weight."],
 ["On a lampholder, which wire goes to the metal screw shell?","The neutral","The hot","The ground","Then nobody touches a hot shell when they change a bulb."],
 ["What does a ceiling fan need?","A box rated for a fan","Any ceiling box","Two toggle bolts","A fan is heavy, and it moves."],
-["Which wire do you connect first?","The ground","The hot","The neutral","Ground, neutral, hot."]],
+["You're hanging a light. Which wire do you connect first?","The ground","The hot","The neutral","Ground, neutral, hot."]],
 "n-fan":[
-["What must the ceiling box say?","That it's made for fans","That it's waterproof","That it's fire rated for two hours","A light box can shake loose under a fan."],
+["What must the box for a ceiling fan say?","That it's made for fans","That it's waterproof","That it's fire rated for two hours","A light box can shake loose under a fan."],
 ["Why is a fan harder on a box than a light of the same weight?","It moves and shakes","It uses more voltage","It gets hotter","It pulls and twists for years."],
-["Which wire do you connect first?","The ground","The hot","The blue one","Ground, then neutral, then the hots."],
+["You're hanging a ceiling fan. Which wire do you connect first?","The ground","The hot","The blue one","Ground, then neutral, then the hots."],
 ["The fan wobbles. What do you check first?","The blade screws","The breaker","The paint","Loose or uneven blades cause most wobbles."]],
 "n-240":[
 ["On a dryer receptacle, what does hot to hot read?","240 volts","120 volts","0 volts","Each hot to neutral reads 120."],
@@ -224,12 +224,12 @@ const CHECKS={
 ["The main breaker is off. What's still live?","The wires coming in from the meter","Every branch circuit","Nothing","The main can't shut off what feeds it."],
 ["Who shuts off the wires from the street to the meter?","The power company","The homeowner","The newest helper","Call them before any work on the service."],
 ["Coming from the street, what does power reach first?","The transformer","The meter","The main breaker","Transformer, meter, main breaker, branch breakers, loads."],
-["What does the meter do?","Measures how much energy is used","Trips when there's a short","Lowers the voltage","The transformer lowers the voltage. The breaker trips."]],
+["What does the electric meter on a house do?","Measures how much energy is used","Trips when there's a short","Lowers the voltage","The transformer lowers the voltage. The breaker trips."]],
 "n-panel":[
 ["Where does the black wire of a new circuit land?","On the breaker","On the neutral bar","On the ground bar","White to the neutral bar, bare to the ground bar."],
 ["How many neutrals go under one screw?","One","Two","As many as fit","Two under one screw can work loose."],
 ["How deep is the clear space in front of a panel?","At least 3 feet","At least 1 foot","At least 6 feet","Nobody stores boxes there."],
-["Which label is best?","Kitchen counter, left of sink","Plugs","Misc.","Write it for someone who has never seen the building."]],
+["Which panel label is best?","Kitchen counter, left of sink","Plugs","Misc.","Write it for someone who has never seen the building."]],
 "n-breaker":[
 ["A breaker trips after about ten minutes. What kind of fault is that?","An overload","A short","An open","A short trips it right away."],
 ["Which device catches sparking in a damaged wire?","An AFCI","A GFCI","A plain breaker","A is for arc. It helps prevent fires."],
@@ -243,7 +243,7 @@ const CHECKS={
 "n-shared":[
 ["Leg A carries 10 amps and leg B carries 6. What does the shared neutral carry?","4 amps","16 amps","10 amps","Opposite legs: the neutral carries the difference."],
 ["Both hots are on the same leg by mistake, at 10 and 6 amps. What does the neutral carry?","16 amps","4 amps","0 amps","Same leg: it carries the total and can overheat."],
-["How should the two breakers open?","Together","One at a time","It doesn't matter","Otherwise one hot is still live in the box."],
+["Two circuits share one neutral. How should their breakers open?","Together","One at a time","It doesn't matter","Otherwise one hot is still live in the box."],
 ["How do you connect a shared neutral at a receptacle?","With a pigtail","Through the two silver screws","On the green screw","Taking out the receptacle must not open the neutral."]],
 "n-load":[
 ["1,800 square feet at 3 volt-amps each. How much general lighting load?","5,400 volt-amps","600 volt-amps","1,803 volt-amps","Square feet × 3."],
@@ -277,9 +277,9 @@ const CHECKS={
 ["What's the most bend you can have between pull points?","360°","180°","720°","More than that and the wire won't pull."]],
 "n-saddle":[
 ["In a three-point saddle, how big is the center bend?","45°","90°","22-1/2°","The two outside bends are half of it."],
-["How big is each outside bend?","22-1/2°","45°","30°","Two of them add up to the center bend."],
+["A three-point saddle has a 45° bend in the center. How big is each outside bend?","22-1/2°","45°","30°","Two of them add up to the center bend."],
 ["The obstacle is 2 inches high. How far are the outside marks from the center?","5 inches","2 inches","10 inches","2-1/2 times the height."],
-["How many of your 360 degrees does this saddle use?","90","45","180","45 + 22-1/2 + 22-1/2."]],
+["How many of your 360 degrees does a 45° three-point saddle use?","90","45","180","45 + 22-1/2 + 22-1/2."]],
 "n-strut":[
 ["How close to a box must EMT be supported?","Within 3 feet","Within 6 feet","Within 10 feet","After that, at least every 10 feet."],
 ["What goes on each rod of a trapeze?","A nut and washer above and below the strut","One nut on the bottom","Tape","The top nut keeps the strut from lifting."],
@@ -288,7 +288,7 @@ const CHECKS={
 "n-cfill":[
 ["You're pulling three or more wires. How full can the pipe be?","40 percent","75 percent","100 percent","The rest is room for heat and for pulling."],
 ["How many 12 gauge THHN wires fit in 1/2 inch EMT?","9","16","4","Ten means going up to 3/4 inch."],
-["Does the ground wire count for fill?","Yes","No","Only if it's green","It takes up room like any other wire."],
+["Does the ground wire count toward pipe fill?","Yes","No","Only if it's green","It takes up room like any other wire."],
 ["Why not pack the pipe full?","Heat gets trapped and the pull damages the wire","The pipe gets too heavy","The wires aren't allowed to touch","It might fit, but it won't last."]],
 "n-pull":[
 ["The pull gets stuck. What do you do first?","Stop and have your partner back it up a little","Pull harder","Cut the wire","Then try again with more lubricant."],
@@ -307,8 +307,8 @@ const CHECKS={
 "n-flex":[
 ["Which flexible pipe goes outside to an air conditioner?","Liquidtight","Bare flexible metal","Either one","Its plastic jacket keeps the water out."],
 ["Why use flex at a motor?","It soaks up the shaking","It's stronger than pipe","It makes the motor faster","Hard pipe would work loose."],
-["How close to the box do you strap it?","Within 12 inches","Within 3 feet","Within 6 feet","Then every 4-1/2 feet."],
-["What do you always pull through it?","A ground wire","A spare neutral","A string of lights","Don't count on the metal spiral alone."]],
+["How close to the box do you strap flex?","Within 12 inches","Within 3 feet","Within 6 feet","Then every 4-1/2 feet."],
+["What do you always pull through flex?","A ground wire","A spare neutral","A string of lights","Don't count on the metal spiral alone."]],
 "n-three":[
 ["How many hot legs does three-phase power have?","Three","Two","One","A house has two."],
 ["Brown, orange and yellow wires. What should you expect to neutral?","277 volts","120 volts","208 volts","And 480 between hots."],
@@ -345,13 +345,13 @@ const CHECKS={
 ["What does a one-line diagram show?","What feeds what","Where the studs are","How to bend the pipe","Start at the load and work back."],
 ["The schedule says circuit 9 is the office. Is that proof?","No. Test it","Yes","Yes, if it's typed","Someone may have moved a wire and never written it down."]],
 "l-fault":[
-["What's the first step?","Ask what it's doing and what changed","Replace the switch","Open the panel","Half the answer is often in the question."],
+["What's the first step in finding a fault?","Ask what it's doing and what changed","Replace the switch","Open the panel","Half the answer is often in the question."],
 ["Why test the middle of a circuit first?","One test rules out half of it","It's the easiest to reach","Faults are always in the middle","Then split what's left in half again."],
 ["You fixed it. What's left?","Prove that it works","Nothing","Replace the breaker too","Test it the same way you found it."],
 ["Why write down every reading?","So you don't guess or test the same thing twice","The code says so","To fill up the sheet","It also lets someone else pick up where you stopped."]],
 "n-trip":[
 ["A breaker trips the instant you reset it. What's likely?","A short or a ground fault","Too many lamps","A loose cover","An overload usually takes a while."],
-["What do you do before you reset it?","Unplug everything on the circuit","Put in a bigger breaker","Tape it on","Then you can tell the wiring from what's plugged in."],
+["A breaker tripped. What do you do before you reset it?","Unplug everything on the circuit","Put in a bigger breaker","Tape it on","Then you can tell the wiring from what's plugged in."],
 ["Hot to neutral reads near zero ohms with everything unplugged. What is it?","A short in the wiring","A good circuit","A dead meter","With nothing connected, it should read open."],
 ["What's wrong with putting in a bigger breaker?","The wire could overheat and burn","It costs more","It won't fit","The breaker is there to protect the wire."]],
 "n-open":[
@@ -363,9 +363,9 @@ const CHECKS={
 ["What do you do first on a dead outlet call?","Ask the customer questions","Open the box","Turn off the main","When did it stop? What else is out?"],
 ["Three receptacles are dead and the breaker is on. What do you check first?","A tripped GFCI that feeds them","The meter outside","The wire in the walls","It could be around the corner or in another room."],
 ["Which two boxes are the likely spots for the fault?","The last one that works and the first dead one","The two closest to the panel","The two farthest apart","The break is somewhere between them."],
-["What do you do before you leave?","Test it, clean up and explain what you did","Leave the ticket blank","Turn off the breaker","And check the rest of the circuit."]],
+["What do you do before you leave a service call?","Test it, clean up and explain what you did","Leave the ticket blank","Turn off the breaker","And check the rest of the circuit."]],
 "n-trace":[
-["Which label is best?","Kitchen, counter left of the sink","Baby's room","Misc.","Say where it is and what it feeds."],
+["Which breaker label is best?","Kitchen, counter left of the sink","Baby's room","Misc.","Say where it is and what it feeds."],
 ["What do you write next to a breaker that feeds nothing?","Spare","Nothing","Unknown","Then nobody wonders about it later."],
 ["What do you do before you turn a breaker off?","Ask what's on it","Take the panel cover off","Turn on the lights","It could be a freezer, a computer or medical equipment."],
 ["The list says a circuit is off. Is it safe to touch?","Not until you test it","Yes","Yes, if the light is out","A label is a clue. A meter is proof."]],
@@ -373,26 +373,26 @@ const CHECKS={
 ["What's the best way to explain a repair?","In plain words","In trade terms","As fast as you can","If they can say it back, you did it right."],
 ["What does a quote need?","Labor, parts and a total","Only the parts","Just a rough guess","Your time is part of the price."],
 ["A customer thinks the price is high. What helps most?","Calmly explain what it covers","Argue with them","Cut it in half","Drive time, testing, parts and insurance all cost something."],
-["How do you know they understood?","Ask if they have questions","Talk louder","Hand them the code book","Then wait. Give them time to think of one."]],
+["How do you know a customer understood you?","Ask if they have questions","Talk louder","Hand them the code book","Then wait. Give them time to think of one."]],
 "n-comm":[
 ["Your lead gives you an order. What do you do first?","Repeat it back","Run and get it","Nod","It takes seconds and saves a trip."],
-["Which message is best?","Breaker 12 won't reset. I'm in the east hall. Can you come look?","It's broken","Call me","Say what, where and what you need."],
+["Which message to your boss is best?","Breaker 12 won't reset. I'm in the east hall. Can you come look?","It's broken","Call me","Say what, where and what you need."],
 ["You didn't understand. What do you say?","Can you show me once more?","Got it","Nothing","Guessing costs more than asking."],
 ["When do you report a mistake?","Right away","At the end of the week","Only if someone asks","It's cheap to fix while the wall is open."]],
 "n-osha":[
 ["What is the OSHA 10 card?","Proof of safety training","An electrical license","A job offer","It doesn't let you work alone."],
 ["Which is one of the four biggest killers in construction?","Falls","Sunburn","Loud noise","Falls, struck-by, electrocution and caught-in."],
-["Who can teach the course?","An OSHA-authorized trainer","Anyone with a card","Any electrician","Check before anyone pays."],
+["Who can teach the OSHA 10 course?","An OSHA-authorized trainer","Anyone with a card","Any electrician","Check before anyone pays."],
 ["A trench wall caves in on a worker. Which of the four is it?","Caught in or between","Struck by","Electrocution","That's why deep trenches need protection."]],
 "n-resume":[
 ["How long should your first résumé be?","One page","Three pages","As long as you can make it","A boss reads it in under a minute."],
-["Which line is best?","Wires three-way switches","Good with my hands","Knows everything about electrical","Say something you could prove today."],
+["Which line is best on a résumé?","Wires three-way switches","Good with my hands","Knows everything about electrical","Say something you could prove today."],
 ["What do you do before you list a reference?","Ask them","Tell them afterward","Nothing","You want them ready for the call."],
 ["Which email address belongs on a résumé?","Your first and last name","Your gamer tag","A joke name","Make a new one if you have to."]],
 "n-talk":[
 ["When should you get to an interview?","Early","Right as it starts","A few minutes late is fine","It shows how you'll turn up for work."],
-["They ask about something you've never done. What do you say?","I haven't done that, but I'd like to learn","I've done it lots of times","Nothing","They'll find out on day one if you made it up."],
-["Which is a good question to ask them?","What would my first month look like?","How soon can I take time off?","Do you check up on people?","It shows you're thinking about doing the job."],
+["At an interview, they ask about something you've never done. What do you say?","I haven't done that, but I'd like to learn","I've done it lots of times","Nothing","They'll find out on day one if you made it up."],
+["Which is a good question to ask at an interview?","What would my first month look like?","How soon can I take time off?","Do you check up on people?","It shows you're thinking about doing the job."],
 ["What do you do after the interview?","Send a short thank-you the same day","Wait a month","Call every hour","Two sentences is plenty."]],
 "n-paths":[
 ["What is an apprentice?","Someone who's paid while they learn the trade","Someone who works for free","The person who runs the crew","It's work and classes together."],
@@ -411,7 +411,7 @@ const CHECKS={
 ["Why keep your pay stubs?","They prove your pay and your hours","They're worth money","You have to give them back","You may need them for a license, a loan or a problem at work."]],
 "n-first":[
 ["You're told to do something you've never been shown. What do you say?","I haven't been trained on that. Can you show me?","Sure, no problem","That's not my job","Nobody expects you to know everything."],
-["What time do you get there?","15 minutes early","Right on time","As soon as you can","Work starts at seven. That means ready at seven."],
+["Work starts at 7:00. What time do you get there?","15 minutes early","Right on time","As soon as you can","Work starts at seven. That means ready at seven."],
 ["You've finished and nobody's around. What do you do?","Clean, stock, or find someone and ask what's next","Check your phone","Go home","People remember the helper who never stands around."],
 ["Your lead wants you to work on a live wire. What do you do?","Say you're not trained for that and ask to shut it off","Do it quickly","Do it with one hand","Then don't do it. A good boss will back you."]],
 "n-mock":[
@@ -419,7 +419,7 @@ const CHECKS={
 ["What goes in a daily log?","What got done, what's left and what you need","Only the problems","Who worked hardest","Tomorrow's crew should be able to start from it."],
 ["Who turns on the power?","Only the teacher, after checking the work","The foreman","Whoever finishes first","That's true on every day in this shop."]],
 "l-final":[
-["What order matters?","Safe, correct, neat","Fast, neat, correct","Neat, fast, safe","Slow is fine. Skipping steps isn't."],
+["What matters most on a job, in order?","Safe, correct, neat","Fast, neat, correct","Neat, fast, safe","Slow is fine. Skipping steps isn't."],
 ["What do you do before you call for power?","Test it dead","Put the cover on","Clean your area","Find a short before the breaker does."],
 ["What is good workmanship?","Doing it neatly and right, even where nobody will look","Finishing first","Making the front look good","Someone will open that box one day."]]
 };
