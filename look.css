@@ -662,3 +662,13 @@ table.marks{border-collapse:separate;border-spacing:0;font-size:15.5px}
   .top,dialog,#board,#toast,#show,.noprint{display:none!important}
   main{padding:0}.wrap{max-width:none;padding:0}
 }
+
+a.chip{text-decoration:none}
+
+/* To print: everything in one place */
+.printing{columns:2;column-gap:20px}
+.printing .card{break-inside:avoid;margin-bottom:20px;padding-bottom:12px}
+.prints{list-style:none;margin:10px -8px 0;padding:0}
+.prints li+li{margin:0;border-top:1px solid var(--seam)}
+.prints .item{border-radius:0}
+@media (max-width:760px){.printing{columns:1}}

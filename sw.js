@@ -2,7 +2,7 @@
    With a connection, the newest files are used and a copy is kept. Without one, or on a very slow one, the kept copy opens.
    Videos are too big to keep, so they always need internet. */
 const BOX="rough-in-1",WAIT=4000;
-const FILES=["index.html","student.html","look.css","show.js","lessons.js","captions.js","checks.js","year2.js","year3.js","sheets.js","sheets2.js","sheets3.js","kit.js","calcs.js","bench.js","bench2.js","paper.js","quiz.js","app.js","records.js","setup.js","student.js","app.webmanifest","student.webmanifest","icons/icon-192.png","icons/touch-180.png"];
+const FILES=["index.html","student.html","look.css","show.js","lessons.js","captions.js","checks.js","year2.js","year3.js","sheets.js","sheets2.js","sheets3.js","kit.js","calcs.js","bench.js","bench2.js","paper.js","quiz.js","app.js","records.js","course.js","setup.js","student.js","app.webmanifest","student.webmanifest","icons/icon-192.png","icons/touch-180.png"];
 const FONTS=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 // one copy per file, whatever comes after the ? in its address
 const key=u=>{u=new URL(u);u.search=u.hash="";if(u.pathname.endsWith("/"))u.pathname+="index.html";return u.href};
