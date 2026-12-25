@@ -5,7 +5,7 @@
   --steel:#f0f3f4; --door:#ffffff; --ink:#0f1518; --soft:#4a575e; --seam:#dce2e4; --edge:#8d999f;
   --jacket:#ffc21f; --jacket2:#ffd55c; --lock:#b8231a; --live:#12754a; --work:#1767ab; --off:#8a3b12;
   --well:#e5eaec; --brk:#11181b; --brk-text:#fff;
-  --night:#0b1012; --night2:#172024; --glow:#ffcf5a; --pale:#bcc7cb;
+  --thumb:#fff; --night:#0b1012; --night2:#172024; --glow:#ffcf5a; --pale:#bcc7cb;
   --lift:0 1px 2px rgba(15,21,24,.06),0 10px 28px -14px rgba(15,21,24,.22);
   --lift2:0 2px 4px rgba(15,21,24,.07),0 22px 48px -20px rgba(15,21,24,.34);
   --r:20px; --rc:12px;
@@ -16,13 +16,13 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --steel:#0d1214; --door:#161d20; --ink:#edf2f3; --soft:#b3bfc4; --seam:#283136; --edge:#6d7a80;
   --jacket:#ffc83a; --jacket2:#ffda70; --lock:#ff8074; --live:#4fce8d; --work:#7bbcf2; --off:#f0a878;
-  --well:#20292d; --brk:#070a0b;
+  --well:#20292d; --brk:#070a0b; --thumb:#3b484e;
   --lift:0 0 0 1px #232c30,0 12px 30px -16px #000; --lift2:0 0 0 1px #2b353a,0 26px 54px -20px #000; color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --steel:#0d1214; --door:#161d20; --ink:#edf2f3; --soft:#b3bfc4; --seam:#283136; --edge:#6d7a80;
   --jacket:#ffc83a; --jacket2:#ffda70; --lock:#ff8074; --live:#4fce8d; --work:#7bbcf2; --off:#f0a878;
-  --well:#20292d; --brk:#070a0b;
+  --well:#20292d; --brk:#070a0b; --thumb:#3b484e;
   --lift:0 0 0 1px #232c30,0 12px 30px -16px #000; --lift2:0 0 0 1px #2b353a,0 26px 54px -20px #000; color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -86,7 +86,7 @@ main{padding:28px 0 48px}
 .seg{display:inline-flex;border-radius:var(--rc);background:var(--well);padding:3px;gap:2px;max-width:100%}
 .seg button{border:0;background:none;border-radius:9px;padding:8px 14px;min-height:40px;font-weight:600;font-size:15px;color:var(--soft);transition:background .16s,color .16s}
 .seg button:hover{color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--door);color:var(--ink);box-shadow:0 1px 3px rgba(15,21,24,.18)}
+.seg button[aria-pressed=true]{background:var(--thumb);color:var(--ink);box-shadow:0 1px 3px rgba(15,21,24,.18)}
 .field{display:grid;gap:6px}
 .field>span{font-weight:600;font-size:15.5px}
 .field small{color:var(--soft);font-size:15px;line-height:1.45}

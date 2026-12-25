@@ -753,7 +753,7 @@ Object.assign(CHECKS,{
  ["The output light is on but the motor isn't running. Where's the trouble?","After the PLC","At the start button","In the program","The PLC did its part."],
  ["What does a PLC program look like?","A ladder diagram","A floor plan","A panel schedule","Rails, rungs, contacts and coils."]],
 "y3-fa":[
- ["What does a trouble signal mean?","Something's wrong with the system","There's a fire on that floor","Someone pulled a fire station","An open wire or a bad battery sets it off."],
+ ["What does a trouble signal mean?","Something's wrong with the system","There's a fire on that floor","Someone pulled the alarm handle","An open wire or a bad battery sets it off."],
  ["Where does the end-of-line resistor go?","At the last device","In the panel","Anywhere","The panel has to see the whole loop."],
  ["On a loop with a resistor at the end, why can't you wire a device on a branch?","The panel can't watch that wire","The device would be too loud","The wire would carry too much","A break there wouldn't show."],
  ["What do you do before testing a real system?","Call the monitoring company and the fire official","Pull the station nearest the front door","Turn off the power to the whole alarm panel","Or the fire trucks come."]],

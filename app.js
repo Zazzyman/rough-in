@@ -29,7 +29,7 @@ const lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem
 /* ================= STORAGE =================
    One document per class, student, note, day and lesson.
    Shared link + signed in: the viewer's own private rows. Opened as a file: this browser. */
-let HC={}; // per-render cache of what each class has done
+let HC={},stale=false; // HC: per-render cache of what each class has done. stale: another window saved something while a box was open here
 const S={mode:"boot",ready:false,docs:new Map(),err:"",slow:false,sample:null,downloads:null,col:null,queue:new Map(),busy:new Set(),lost:new Set()};
 const EX=new Map(), EXT=new Set(["class","stu","note","day","year","out","mark"]), LK="roughin.doc.";
 const isEx=()=>{if(!S.ready)return false;for(const d of S.docs.values())if(d.t==="class"&&!d.archived)return false;return true};
@@ -71,12 +71,12 @@ function bootLocal(){
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(LK)){const v=lsGet(k);if(v&&v.t)S.docs.set(k.slice(LK.length),v)}}}catch{}
   if(!lsGet("roughin.backup"))lsSet("roughin.backup",today());
   try{if(S.docs.size&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch{}
-  S.ready=true;fresh();render();
+  settle();S.ready=true;fresh();render();
   addEventListener("storage",e=>{ // another window of the app saved something
     if(!e.key)return;
     if(e.key.startsWith(LK)){const id=e.key.slice(LK.length),d=lsGet(e.key);if(S.lost.has(id))return;d&&d.t?S.docs.set(id,d):S.docs.delete(id)}
     else if(e.key==="roughin.run")R=lsGet(e.key);else if(e.key==="roughin.stations")stLoad();else return;
-    HC={};if(!dlg.open)render()});
+    HC={};if(dlg.open)stale=true;else render()});
 }
 async function bootCloud(){
   const c=window.claude;
@@ -92,7 +92,7 @@ async function bootCloud(){
     for(const[k,v]of S.queue)v===null?m.delete(k):m.set(k,v);
     S.docs=m;HC={};
     const sure=!snap.metadata.fromCache;
-    if(sure||[...m.values()].some(d=>d.t==="class")){const f=!S.ready;S.ready=true;if(f)fresh()}
+    if(sure||[...m.values()].some(d=>d.t==="class")){const f=!S.ready;S.ready=true;if(f){settle();fresh()}}
     if(sure){clearTimeout(slow);S.slow=false}
     render();
   },()=>{clearTimeout(slow);S.slow=false;S.err="Lost the connection to your saved classes. Reload the page to get it back.";render()});
@@ -135,8 +135,20 @@ const prefs=()=>get("prefs")||{t:"prefs",teacher:""};
 const dayId=c=>"day_"+c+"_"+today();
 const day=c=>get(dayId(c))||{t:"day",cls:c,date:today(),absent:[],late:[],lesson:""};
 const setDay=(c,o)=>put(dayId(c),{...day(c),...o});
-const meetsOn=(c,s)=>{const y=yr(c);return y.meets.includes(pd(s).getDay())&&!y.off.some(o=>s>=o.from&&s<=o.to)};
-const taught=d=>!!d.lesson&&(!d.plan||!!d.done||meetsOn(d.cls,d.date)); // plan: the lesson was picked, but class wasn't started and nobody was marked
+function meetsOn(c,s){ // does this class meet on that date?
+  const y=yr(c),first=y.back||guessBack(s),ok=x=>y.meets.includes(pd(x).getDay())&&!y.off.some(o=>x>=o.from&&x<=o.to);if(s<first||y.end&&s>y.end||!ok(s))return false;
+  let k=0;if(y.alt)for(const d=pd(first);dstr(d)<s;d.setDate(d.getDate()+1))if(ok(dstr(d)))k++;return k%2===0}
+/* A day remembers how its lesson got there. only: it was picked, but class wasn't started and nobody was marked. plan: and class didn't meet that day, so the
+   lesson is for the next class. That's decided when it's picked, so changing the class's dates later doesn't change what was taught.
+   then: picked after class was finished, so it's for the next class too. */
+const taught=d=>!!d.lesson&&(!d.plan||!!d.done);
+function replan(c,from,to){ // days off were added or removed, so look again at what was only picked on those dates
+  all("day").filter(d=>d.cls===c&&d.only&&!d.done&&d.date>=from&&d.date<=to&&d.date<=today()).forEach(d=>{const plan=!meetsOn(c,d.date);if(plan!==!!d.plan)put(d.id,{...d,plan})})}
+function settle(){ // versions 15 and 16 worked it out again every time. Decide it once for the days they saved
+  for(const[id,d]of[...S.docs])if(d.t==="day"&&d.plan&&d.only===undefined&&!d.done)put(id,{...d,plan:!meetsOn(d.cls,d.date),only:true},true)}
+/* since: a student's first day in the class they're in now. sinceBy: the same for classes they were in before, and away: the days they were out of them */
+function moveTo(s,to){const by={...s.sinceBy,[s.cls]:s.since||""},T=today();
+  return{since:to in by?by[to]:T,sinceBy:by,away:[...(s.away||[]).map(a=>a.cls===to&&!a.to?{...a,to:T}:a),{cls:s.cls,from:T,to:""}].filter(a=>a.from!==a.to)}}
 const missing=s=>SAFETY.filter(k=>!(s.skills&&s.skills[k.id]&&s.skills[k.id].s===2));
 const stateOf=(s,k)=>{const safe=SAFETY.some(x=>x.id===k);if(!safe&&missing(s).length)return"x";return String((s.skills&&s.skills[k]&&s.skills[k].s)||0)};
 const signed=s=>skFor(s).filter(k=>s.skills&&s.skills[k.id]&&s.skills[k.id].s===2).length;
@@ -174,7 +186,14 @@ function hist(c){ // each class day in order: which lesson, which day of it, and
     const id=baseId(d.lesson),n=prev&&prev.id===id&&prev.more&&pd(d.date)-pd(prev.d.date)<GAP?prev.n+1:1,of=planned(c,id,(y.st[id]||{}).s==="shaky"),at=d.at||+pd(d.date)+432e5;
     prev={d,id,n,of,at,more:!!lesson(d.lesson)&&(d.more===undefined?n<of:d.more)};out.push(prev)});
   return HC[c]=out}
-function state(c,id){const s=yr(c).st[id];let t=0;for(const h of hist(c))if(h.id===id&&!h.more)t=h.at;return t&&(!s||t>s.at)?"done":s?s.s:"no"}
+function stateAt(c,id){const s=yr(c).st[id];let t=0;for(const h of hist(c))if(h.id===id&&!h.more)t=h.at;return t&&(!s||t>s.at)?["done",t]:s?[s.s,s.at]:["no",0]}
+const state=(c,id)=>stateAt(c,id)[0];
+function chosen(c){ // the day whose lesson was picked for the next class (or for today, before class), if it's still to come
+  for(const d of all("day").filter(x=>x.cls===c&&x.date<=today()&&pd(today())-pd(x.date)<21*864e5).sort((a,b)=>b.date.localeCompare(a.date))){
+    const id=d.then||(d.lesson&&!d.done&&(d.plan||d.date===today())?d.lesson:"");
+    if(id){const[s,t]=lesson(id)?stateAt(c,baseId(id)):["done",9e15];return s==="done"&&t>=(d.at2||0)?null:{d,id:baseId(id)}}
+    if(taught(d))return null}
+  return null}
 const goingOn=(c,h)=>{const x=h[h.length-1];return x&&x.more&&pd(today())-pd(x.d.date)<GAP&&state(c,x.id)!=="done"&&!yr(c).skip.includes(x.id)?x:null};
 function autoIds(c){const y=yr(c),is=(id,x)=>state(c,id)===x,f=(a,x)=>a.filter(l=>is(l.id,x)).map(l=>l.id);
   const s0=stepsIn(lvl(c))[0].name,mine=seqOf(c),also=SEQ.filter(l=>!mine.includes(l)&&(y.st[l.id]||{}).later); // also: something from another year to review
@@ -187,11 +206,11 @@ function planItems(c){
   const y=yr(c),ok=id=>(lesson(id)||y.extra.some(e=>e.id===id))&&state(c,id)!=="done"&&!y.skip.includes(id)&&!isNew(c,lesson(id)),auto=autoIds(c).filter(ok);
   let ids=auto;
   if(y.order){ids=y.order.filter(ok);auto.forEach((id,i)=>{if(ids.includes(id))return;const nx=auto.slice(i+1).find(a=>ids.includes(a));nx?ids.splice(ids.indexOf(nx),0,id):ids.push(id)})}
-  const going=goingOn(c,hist(c));if(going)ids=[going.id,...ids.filter(i=>i!==going.id)];
+  const going=goingOn(c,hist(c)),pick=chosen(c);if(going)ids=[going.id,...ids.filter(i=>i!==going.id)];if(pick&&pick.id!=="l-sub")ids=[pick.id,...ids.filter(i=>i!==pick.id)];
   return ids.map(id=>{const l=lesson(id),review=state(c,id)==="shaky",all=planned(c,id,review),g=!!going&&going.id===id;
-    return{id,lesson:!!l,title:l?ver(id).title:y.extra.find(e=>e.id===id).title,review,unit:l?l.unit:"",core:!!l&&!!l.core,project:!!l&&!!l.project,n:g?Math.max(1,all-going.n):all,going:g}})}
-function guessBack(){ // over winter break, guess the first Monday after New Year's
-  const d=new Date(),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=19)||(m===0&&n<=3)))return today();
+    return{id,lesson:!!l,title:l?ver(id).title:y.extra.find(e=>e.id===id).title,review,pick:!!pick&&pick.id===id,unit:l?l.unit:"",core:!!l&&!!l.core,project:!!l&&!!l.project,n:g?Math.max(1,all-going.n):all,going:g}})}
+function guessBack(s=today()){ // over winter break, guess the first Monday after New Year's
+  const d=pd(s),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=19)||(m===0&&n<=3)))return s;
   const b=new Date(m===11?d.getFullYear()+1:d.getFullYear(),0,2);while(b.getDay()!==1)b.setDate(b.getDate()+1);return dstr(b)}
 function classDays(c){ // dates this class still meets
   const y=yr(c),first=y.back||guessBack(),t=day(c).done?ago(-1):today(),from=first>t?first:t,out=[],d=pd(y.alt&&first<from?first:from);let k=0;
@@ -204,7 +223,7 @@ function trim(c){ // fit a plan to the days left: extras go first, then the pace
   const y=yr(c),room=classDays(c).length,it=planItems(c),go=goingOn(c,hist(c));let r;
   for(const p of[2,1.5,1].filter(p=>p<=y.pace)){
     const cost=x=>{const a=planned(c,x.id,x.review,p);return x.going?Math.max(1,a-go.n):a},gone=[];let sum=it.reduce((a,x)=>a+cost(x),0);
-    for(const x of[...it].reverse()){if(sum<=room)break;if(x.lesson&&!x.going&&!x.review&&extra(lesson(x.id))){gone.push(x.id);sum-=cost(x)}}
+    for(const x of[...it].reverse()){if(sum<=room)break;if(x.lesson&&!x.going&&!x.review&&!x.pick&&extra(lesson(x.id))){gone.push(x.id);sum-=cost(x)}}
     r={pace:p,gone,over:Math.max(0,sum-room)};if(!r.over)break}
   return r}
 const endOf=c=>seqOf(c).filter(l=>l.unit===stepsIn(lvl(c))[9].name&&l.id!=="l-customer"),READY=c=>endOf(c).filter(l=>!l.project).map(l=>l.id); // getting hired comes last
@@ -212,12 +231,11 @@ function todayInfo(c){
   const d=day(c),h=hist(c).filter(x=>x.d.date<today()),last=h[h.length-1],items=planItems(c),blocks=[];
   const going=last&&last.more&&baseId(d.lesson)===last.id?last:goingOn(c,h);
   let next=going?going.id:"";
-  const pre=all("day").filter(x=>x.cls===c&&x.lesson&&x.date<today()&&x.date>(last?last.d.date:"")&&!taught(x)&&pd(today())-pd(x.date)<7*864e5).sort((a,b)=>a.date.localeCompare(b.date)).pop(); // picked on a day off, for the next class
-  if(pre&&lesson(pre.lesson)&&state(c,baseId(pre.lesson))!=="done")next=baseId(pre.lesson);
-  if(!next){for(const it of items){if(it.lesson){next=it.id;break}blocks.push(it)}
+  const pre=d.lesson?null:chosen(c);if(pre)next=pre.id;
+  if(!next){for(const it of items){if(it.pick)continue;if(it.lesson){next=it.id;break}blocks.push(it)}
     if(last&&!get("year_"+c)){const q=seqOf(c),o=q.findIndex(l=>l.id===last.id),a=items.find(it=>q.findIndex(l=>l.id===it.id)>o);if(a)next=a.id}}
   const l=d.lesson&&lesson(d.lesson)||ver(next||seqOf(c)[seqOf(c).length-1].id),id=baseId(l.id),n=going&&going.id===id?going.n+1:1,review=(yr(c).st[id]||{}).s==="shaky";
-  return{l,n,of:Math.max(n,planned(c,id,review)),review,blocks,miss:n>1?last.d.absent||[]:[],after:items.find(it=>it.id!==id&&it.lesson)}}
+  return{l,n,of:Math.max(n,planned(c,id,review)),review,blocks,miss:n>1?last.d.absent||[]:[],after:items.find(it=>it.lesson&&(it.id!==id||it.pick&&d.done))}}
 function owing(c){ // who missed a lesson or got stuck on one, until they catch up or the skill is signed off
   if(HC["o"+c])return HC["o"+c];const out=new Map(),ss=studs(c);
   all("day").filter(d=>d.cls===c&&taught(d)&&d.lesson!=="l-sub"&&(d.done||d.date<today())).sort((a,b)=>a.date.localeCompare(b.date)).forEach(d=>{
@@ -261,7 +279,7 @@ function render(){
   drawn=today();
   if(isEx()&&!exFits){exFits=true;const t=trim("ex_c");setYr("ex_c",{skip:t.gone,pace:t.pace})} // the made-up class gets a plan that fits
   document.querySelectorAll("nav.tabs a").forEach(a=>a.getAttribute("href")==="#"+V.tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  let h="";HC={};
+  let h="";HC={};stale=false;
   if(S.err)h+=`<div class="note-bar bad" role="alert"><p>${esc(S.err)}</p></div>`;
   const needs=["today","year","sign-offs","students"].includes(V.tab);
   const gone=V.paper&&(["record","cert"].includes(V.paper.k)?S.ready&&!get(V.paper.id):["sheet","check","les","sub","tick"].includes(V.paper.k)&&!lesson(V.paper.id));if(gone)V.paper=null;
@@ -515,7 +533,8 @@ function stayOn(){
   if(!want){if(lamp&&lamp.release)lamp.release().catch(()=>{});lamp=null;return}
   if(lamp||!navigator.wakeLock||Date.now()<lampAt)return;lampAt=Date.now()+15e3;
   lamp={};navigator.wakeLock.request("screen").then(l=>{lamp=l;l.addEventListener("release",()=>{if(lamp===l)lamp=null})},()=>{lamp=null})}
-function drawBoard(){ // the button that had the focus keeps it, so the projector works from a keyboard
+function drawBoard(){if(boardOn&&!R&&!G&&!(stOn&&ST)){closeBoard();return} // the class or the stations ended in another window
+  // the button that had the focus keeps it, so the projector works from a keyboard
   const b=$("#board"),e=document.activeElement,was=b.contains(e)?e.dataset.a||null:b.hidden||e===document.body?"next":null;paintBoard(b);
   if(was!==null&&!b.hidden&&!dlg.open&&!G&&!boardVid){const n=b.querySelector(`[data-a="${was}"]`)||b.querySelector(".btn.go");if(n&&n!==document.activeElement)n.focus({preventScroll:true})}}
 function paintBoard(b){
@@ -546,17 +565,17 @@ const DLG={
       V.cls=id;V.stu="";saveView();toast(c?"Class saved":f.when==="mid"?"Class created. Now mark what you've taught.":"Class created")}}},
   addstu(){return{title:"Add students",go:"Add",body:inp("names","Names, one per line","",{area:1,rows:8,ph:"Maria G.\nDevon T.",hint:"Paste from your roster. First name and last initial is enough."}),
     save(f){const a=lines(f.names);if(!a.length)return"Type at least one name.";const c=cls(),late=metDays(c.id).some(d=>d.date<today())?{since:today()}:{};a.forEach(n=>put(uid("s"),{t:"stu",cls:c.id,name:n,goal:"",helps:"",skills:{},...late}));toast(plural(a.length,"student")+" added")}}},
-  editstu(a){const s=get(a.id);return{title:"Edit "+s.name,go:"Save",body:inp("name","Name",s.name)+inp("goal","What do they want to do after graduation?",s.goal,{ph:"Apprenticeship, college, work, military, not sure"})+inp("helps","What helps them learn?",s.helps,{area:1,hint:"Keep IEP, 504 and medical details in the school's own system."})+(classes().length>1?`<label class="field"><span>Class</span><select name="cls" id="f-cls" style="width:100%">${classes().map(x=>`<option value="${esc(x.id)}"${x.id===s.cls?" selected":""}>${esc(x.name)}</option>`).join("")}</select><small>Moving a student keeps their sign-offs and notes. Scores and attendance start fresh in the new class.</small></label>`:"")+(YEARS.length>1?`<div class="stack tight"><b>Which year of the course?</b><div class="radio" role="radiogroup" aria-label="Which year of the course?">${YEARS.map(y=>`<label><input type="radio" name="level" id="f-level-${y}" value="${y}"${y===slv(s)?" checked":""}>Year ${y}</label>`).join("")}</div><small class="soft">If it isn't the same as the class, Today shows a lesson for them too.</small></div>`:""),
+  editstu(a){const s=get(a.id);return{title:"Edit "+s.name,go:"Save",body:inp("name","Name",s.name)+inp("goal","What do they want to do after graduation?",s.goal,{ph:"Apprenticeship, college, work, military, not sure"})+inp("helps","What helps them learn?",s.helps,{area:1,hint:"Keep IEP, 504 and medical details in the school's own system."})+(classes().length>1?`<label class="field"><span>Class</span><select name="cls" id="f-cls" style="width:100%">${classes().map(x=>`<option value="${esc(x.id)}"${x.id===s.cls?" selected":""}>${esc(x.name)}</option>`).join("")}</select><small>Moving a student keeps their sign-offs and notes. Scores and attendance start fresh in the new class, and come back if they do.</small></label>`:"")+(YEARS.length>1?`<div class="stack tight"><b>Which year of the course?</b><div class="radio" role="radiogroup" aria-label="Which year of the course?">${YEARS.map(y=>`<label><input type="radio" name="level" id="f-level-${y}" value="${y}"${y===slv(s)?" checked":""}>Year ${y}</label>`).join("")}</div><small class="soft">If it isn't the same as the class, Today shows a lesson for them too.</small></div>`:""),
     extra:`<button type="button" class="btn bare danger" data-a="delstu" data-id="${esc(s.id)}">Remove student</button>`,
-    save(f){if(!f.name.trim())return"The name can't be empty.";const moved=f.cls&&f.cls!==s.cls;put(s.id,{...(get(s.id)||s),...(moved?{since:today()}:{}),name:f.name.trim(),goal:f.goal.trim(),helps:f.helps.trim(),cls:f.cls||s.cls,level:+f.level===lvl(f.cls||s.cls)?0:+f.level||0});toast("Saved")}}},
+    save(f){if(!f.name.trim())return"The name can't be empty.";const now=get(s.id)||s,moved=f.cls&&f.cls!==now.cls;put(s.id,{...now,...(moved?moveTo(now,f.cls):{}),name:f.name.trim(),goal:f.goal.trim(),helps:f.helps.trim(),cls:f.cls||s.cls,level:+f.level===lvl(f.cls||s.cls)?0:+f.level||0});toast("Saved")}}},
   note(a){const s=get(a.id);return{title:"Note about "+s.name,go:"Save note",body:`<div class="radio" role="radiogroup" aria-label="Kind of note">${Object.entries(KIND).map(([k,v],i)=>`<label><input type="radio" name="kind" id="f-kind-${k}" value="${k}"${i?"":" checked"}>${v}</label>`).join("")}</div>`+inp("text","What did you see?","",{area:1,rows:4,ph:"Helped a partner find the open neutral without grabbing the meter."}),
     save(f){if(!f.text.trim())return"Write a few words first.";put(uid("n"),{t:"note",stu:s.id,kind:f.kind||"win",text:f.text.trim(),date:today(),at:Date.now()});toast("Note saved for "+first(s.name))}}},
   reflect(a){const c=cls(),d=day(c.id),T=todayInfo(c.id),more=d.more===undefined?T.n<T.of:d.more,id=baseId(d.lesson||a.id||T.l.id),now=more?"yes":d.done&&d.more===false&&state(c.id,id)==="shaky"?"review":"no",ss=studs(c.id).filter(s=>!d.absent.includes(s.id));return{title:"How did it go?",go:"Save",body:`<div class="stack tight"><b>Did they finish “${esc(T.l.title)}”?</b><div class="radio one" role="radiogroup" aria-label="Did they finish?">${[["no","Yes, move on"],["review","Yes, but review it later"],["yes","Needs another day"]].map(([v,t])=>`<label><input type="radio" name="more" id="f-more-${v}" value="${v}"${v===now?" checked":""}>${t}</label>`).join("")}</div></div>`+(ss.length?`<div class="stack tight"><b>Who needs more help?</b><div class="radio">${ss.map(s=>`<label><input type="checkbox" name="k_${esc(s.id)}" id="f-k_${esc(s.id)}"${(d.stuck||[]).includes(s.id)?" checked":""}>${esc(s.name)}</label>`).join("")}</div></div>`:"")+inp("good","What worked?",d.good||"",{area:1})+inp("change","What would you change next time?",d.change||"",{area:1}),
-    save(f){const was=lampsOf(c),at=Date.now(),y=yr(c.id);setDay(c.id,{plan:false,lesson:d.lesson||a.id,good:f.good.trim(),change:f.change.trim(),stuck:ss.filter(s=>f["k_"+s.id]).map(s=>s.id),done:true,more:f.more==="yes",at});
+    save(f){const was=lampsOf(c),at=Date.now(),y=yr(c.id);setDay(c.id,{plan:false,only:false,was:null,lesson:d.lesson||a.id,good:f.good.trim(),change:f.change.trim(),stuck:ss.filter(s=>f["k_"+s.id]).map(s=>s.id),done:true,more:f.more==="yes",at});
       if(f.more==="review")setYr(c.id,{st:{...y.st,[id]:{s:"shaky",at,later:true}},order:y.order?y.order.filter(z=>z!==id):null});
       lightUp(c,was);toast(f.more==="yes"?"Saved. This lesson carries over to next class.":f.more==="review"?"Saved. It comes back after a few more lessons.":"Saved. The plan moves on.")}}},
   safety(a){const s=get(a.id);return{title:s.name+" is locked out",go:"Save",body:`<p>Check off what's done. All three open the shop.</p><div>${SAFETY.map(k=>`<label class="check"><input type="checkbox" name="${k.id}" id="f-${k.id}"${s.skills&&s.skills[k.id]&&s.skills[k.id].s===2?" checked":""}><span>${esc(k.name)}</span></label>`).join("")}</div>`,
-    save(f){const sk={...s.skills};SAFETY.forEach(k=>{const had=sk[k.id]&&sk[k.id].s===2;if(f[k.id]&&!had)sk[k.id]={s:2,d:today()};if(!f[k.id])delete sk[k.id]});put(s.id,{...s,skills:sk});toast(missing({skills:sk}).length?"Saved. Still locked out.":first(s.name)+" is cleared for the shop")}}},
+    save(f){const now=get(s.id)||s,sk={...now.skills};SAFETY.forEach(k=>{const had=sk[k.id]&&sk[k.id].s===2;if(f[k.id]&&!had)sk[k.id]={s:2,d:today()};if(!f[k.id])delete sk[k.id]});put(s.id,{...now,skills:sk});toast(missing({skills:sk}).length?"Saved. Still locked out.":first(s.name)+" is cleared for the shop")}}},
   home(a){const s=get(a.id),n=first(s.name),got=SKILLS.filter(k=>(s.skills&&s.skills[k.id]||{}).s===2).sort((x,y)=>(s.skills[y.id].d||"").localeCompare(s.skills[x.id].d||"")),w=notes(s.id).find(x=>x.kind==="win"),t=prefs().teacher;
     const all=skFor(s),now=signed(s),msg=`Hi, this is ${t||"[your name]"}, ${n}'s electrical teacher. I wanted to share how ${n} is doing.\n\n${got.length?`${n} has signed off ${now} of ${all.length} ${YEARS.length>1?"Year "+slv(s)+" ":""}shop skills so far. The latest: ${got[0].name.toLowerCase()}.`:`${n} is working through safety training and the first shop skills.`}${w?`\n\nSomething I wrote down on ${fmt(w.date)}: ${w.text}`:""}\n\nIf you have any questions, just reply here.`;
     return{title:"Update for home",wide:1,go:"Copy message",body:inp("msg","Read it over and change anything you like",msg,{area:1,rows:11,hint:"Copy it into your school's email or messaging app. Copying also logs it on the student's page."}),
@@ -566,8 +585,8 @@ const DLG={
     save(f){dlg.close();const go=()=>quizStart(reviewList(+f.n,f.from),{teams:+f.teams,again:go});go()}}},
   qr(a){const l=a.id?lesson(a.id):null,u=stuLink(a.id);return{title:l?"Open “"+l.title+"” on a phone":"The student page",go:"Copy the link",body:`<p>${l?"Students point a phone camera at this.":"Videos, key points and practice questions for every lesson. Show this code on the projector, or post the link for your class."}</p>${qrSvg(u)}<p class="small" style="overflow-wrap:anywhere">${esc(u)}</p><p class="small soft">It doesn't show your classes or notes. The answer keys are on this same public site, so use your own questions for a grade that matters.</p>`,
     async save(){if(!await copy(u))return"Couldn't copy it. Select the link above and copy it by hand.";toast("Link copied")}}},
-  choose(){const c=cls(),cur=todayInfo(c.id).l.id,lv=lvl(c),us=[...UNITS(lv).map(u=>[u,u]),...YEARS.filter(y=>y!==lv).flatMap(y=>stepsIn(y).map(s=>[s.name,"Year "+y+", "+s.name]))];return{title:"Pick today's lesson",go:"Use this lesson",body:`<label class="field"><span>Lesson</span><select name="les" id="f-les" style="width:100%">${us.map(([u,t])=>{const x=lessons().filter(l=>l.unit===u);return x.length?`<optgroup label="${esc(t)}">${x.map(l=>`<option value="${esc(l.id)}"${l.id===cur?" selected":""}>${esc(l.title)}</option>`).join("")}</optgroup>`:""}).join("")}</select></label>`,
-    save(f){setLesson(c.id,f.les)}}},
+  choose(){const c=cls(),T=todayInfo(c.id),cur=day(c.id).done&&T.after?ver(T.after.id).id:T.l.id,lv=lvl(c),us=[...UNITS(lv).map(u=>[u,u]),...YEARS.filter(y=>y!==lv).flatMap(y=>stepsIn(y).map(s=>[s.name,"Year "+y+", "+s.name]))];return{title:day(c.id).done?"Pick a lesson":"Pick today's lesson",go:"Use this lesson",body:(day(c.id).done?`<div class="stack tight"><b>Today's class is finished. What's this for?</b><div class="radio one" role="radiogroup" aria-label="What's this for?">${[["next","My next class"],["did","Today. This is what we really did"]].map(([v,t],i)=>`<label><input type="radio" name="when" id="f-when-${v}" value="${v}"${i?"":" checked"}>${t}</label>`).join("")}</div></div>`:"")+`<label class="field"><span>Lesson</span><select name="les" id="f-les" style="width:100%">${us.map(([u,t])=>{const x=lessons().filter(l=>l.unit===u);return x.length?`<optgroup label="${esc(t)}">${x.map(l=>`<option value="${esc(l.id)}"${l.id===cur?" selected":""}>${esc(l.title)}</option>`).join("")}</optgroup>`:""}).join("")}</select></label>`,
+    save(f){setFor(setLesson(c.id,f.les,f.when==="did"),"Lesson changed")}}},
   lesson(a){const o=a.id?lesson(a.id):null,mine=o&&o.mine,l=mine?{...o,bell:{},exit:{},...get(o.id)}:o||{title:"",goal:"",story:"",bring:[],bell:{q:"",a:""},safety:"",demo:[],task:"",watch:[],done:[],exit:{q:"",a:""},early:"",code:"",skill:""};
     return{title:o?(mine?"Edit lesson":"Your version of "+o.title):"Build a lesson from a job",wide:1,go:"Save lesson",
     body:(o?"":inp("job","What was the job?","",{area:1,rows:4,ph:"Customer's kitchen lights kept flickering. Turned out to be a loose neutral in a box behind the fridge.",hint:"Tell it the way you'd tell another electrician. Leave out student names."})+(S.sample?`<div class="row"><button type="button" class="btn go" data-a="draft">Draft the lesson for me</button><span class="small soft" id="draft-msg" role="status">Claude fills in the rest. You check and fix it.</span></div>`:""))
@@ -597,9 +616,9 @@ const DLG={
     save(f){const y=get("year_"+c)||{t:"year",cls:c},out=a.filter(l=>!f["n_"+l.id]).map(l=>l.id),n=a.length-out.length;put("year_"+c,{...yr(c),t:"year",cls:c,v:2,skip:[...new Set([...yr(c).skip,...out])]});toast(n?plural(n,"lesson")+" added to your plan":"Your plan stays as it was",()=>put("year_"+c,y))}}},
   dates(){const c=cls(),y=yr(c.id);return{title:"Dates for "+c.name,go:"Save dates",body:`<div class="two">${inp("back","Next class",y.back||guessBack(),{type:"date"})}${inp("end","Last day of school",y.end,{type:"date"})}</div><div class="stack tight"><b>Days this class meets</b><div class="radio">${[1,2,3,4,5].map(i=>`<label><input type="checkbox" name="m${i}" id="f-m${i}"${y.meets.includes(i)?" checked":""}>${DOW[i]}</label>`).join("")}</div><label class="check"><input type="checkbox" name="alt" id="f-alt"${y.alt?" checked":""}><span>We alternate days (A/B), so I see this class every other school day.</span></label></div>`,
     save(f){const m=[1,2,3,4,5].filter(i=>f["m"+i]);if(!m.length)return"Pick at least one day the class meets.";if(!f.end)return"Add the last day of school. A close guess is fine.";if(f.end<(f.back||today()))return"The last day has to come after the next class.";
-      if(f.end>ago(-450))return"That last day is more than a year away. Check the year.";setYr(c.id,{back:f.back,end:f.end,meets:m,alt:f.alt});toast("Dates saved")}}},
+      if(f.end>ago(-450))return"That last day is more than a year away. Check the year.";setYr(c.id,{back:f.back,end:f.end,meets:m,alt:f.alt});replan(c.id,today(),today());toast("Dates saved")}}},
   addoff(){const c=cls();return{title:"Add days off",go:"Add",body:inp("name","What is it?","",{ph:"Spring break, state testing, teacher workday"})+`<div class="two">${inp("from","First day off","",{type:"date"})}${inp("to","Last day off","",{type:"date",hint:"Leave blank for one day."})}</div>`,
-    save(f){if(!f.from)return"Pick the first day off.";const to=f.to||f.from;if(to<f.from)return"The last day off has to come after the first.";setYr(c.id,{off:[...yr(c.id).off,{name:f.name.trim()||"Day off",from:f.from,to}].sort((a,b)=>a.from.localeCompare(b.from))});toast("Added. The plan moved around it.")}}},
+    save(f){if(!f.from)return"Pick the first day off.";const to=f.to||f.from;if(to<f.from)return"The last day off has to come after the first.";setYr(c.id,{off:[...yr(c.id).off,{name:f.name.trim()||"Day off",from:f.from,to}].sort((a,b)=>a.from.localeCompare(b.from))});replan(c.id,f.from,to);toast("Added. The plan moved around it.")}}},
   addpast(){const c=cls();return{title:"Something else you taught",go:"Add",body:inp("title","What was it?","",{ph:"Reading a tape measure, blueprint basics, soldering"})+`<div class="radio" role="radiogroup" aria-label="How did it go?">${[["done","Taught"],["shaky","Needs review"]].map(([v,t],i)=>`<label><input type="radio" name="s" id="f-s-${v}" value="${v}"${i?"":" checked"}>${t}</label>`).join("")}</div>`,
     save(f){if(!f.title.trim())return"Say what you taught.";const y=yr(c.id),id=uid("x");setYr(c.id,{extra:[...y.extra,{id,title:f.title.trim(),past:true}],st:{...y.st,[id]:{s:f.s||"done",at:Date.now()}}});toast("Added")}}},
   item(a){const c=cls(),it=planItems(c.id),i=it.findIndex(x=>x.id===a.id),x=it[i];return{title:x.title,go:"Save",body:inp("n",x.going?"Days left to finish it":"Days to spend on it",x.n,{type:"number"})+posSel(it.filter(z=>z.id!==x.id),i)+(x.lesson?`<div><button type="button" class="btn bare" style="padding-left:0" data-a="openles" data-id="${esc(ver(x.id).id)}">Open the lesson</button></div>`:""),
@@ -641,7 +660,7 @@ const schoolYear=s=>{const d=s?pd(s):new Date(),y=d.getMonth()>6?d.getFullYear()
 let BK=null; // the backup file that was just picked
 function restore(swapAll){
   const was=new Map(S.docs),drop=k=>{S.docs.delete(k);persist(k,null)},n=BK.a.filter(([,d])=>d.t==="stu").length,ids=new Set(BK.a.map(x=>x[0]));
-  if(swapAll)[...was.keys()].filter(k=>!ids.has(k)).forEach(drop);BK.a.forEach(([k,d])=>put(k,d,true));BK=null;HC={};R=null;saveRun();
+  if(swapAll)[...was.keys()].filter(k=>!ids.has(k)).forEach(drop);BK.a.forEach(([k,d])=>put(k,d,true));settle();BK=null;HC={};R=null;saveRun();
   toast(`Backup restored, with ${plural(n,"student")}`,was.size?()=>{[...S.docs.keys()].filter(k=>!was.has(k)).forEach(drop);was.forEach((d,k)=>put(k,d,true))}:undefined,1)}
 const real=t=>[...S.docs].filter(([,d])=>d.t===t).map(([id,d])=>({id,...d}));
 function wipe(c){ // removes a class and its students, but keeps the teacher's notes on lessons
@@ -659,7 +678,7 @@ function openDlg(kind,args={},vals){
 function formVals(){const o={},f=dlg.querySelector("form");if(!f)return o;for(const e of f.elements)if(e.name){if(e.type==="checkbox")o[e.name]=e.checked;else if(e.type==="radio"){if(e.checked)o[e.name]=e.value}else o[e.name]=e.value}return o}
 dlg.addEventListener("submit",async e=>{e.preventDefault();if(!D)return;const r=await D.save(formVals());if(r){const p=$("#dlg-err");p.textContent=r;p.hidden=false;p.scrollIntoView({block:"nearest"});return}dlg.close();render()});
 const toastHome=el=>{const t=$("#toast");if(t.parentNode!==el)el.append(t)};
-dlg.addEventListener("close",()=>{if(dlg.open)return;toastHome(document.body);D=null;dlg.innerHTML=""});
+dlg.addEventListener("close",()=>{if(dlg.open)return;toastHome(document.body);D=null;dlg.innerHTML="";if(stale)render()});
 
 let tt;function toast(msg,undo,slow){const t=$("#toast");toastHome(dlg.open?dlg:document.body);t.textContent=msg;if(undo){const b=document.createElement("button");b.textContent="Undo";b.onclick=()=>{undo();t.hidden=true;render()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,slow?12000:undo?5000:3000)}
 async function copy(s){try{await navigator.clipboard.writeText(s);return true}catch{try{const a=document.createElement("textarea");a.value=s;(dlg.open?dlg:document.body).append(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch{return false}}}
@@ -669,7 +688,12 @@ const spot=()=>({tab:V.tab,les:V.les,stu:V.stu,paper:V.paper});
 const hash=()=>{try{history.replaceState(spot(),"","#"+V.tab)}catch{}};
 function go(o){try{history.replaceState({...spot(),y:scrollY},"","#"+V.tab)}catch{}Object.assign(V,o);try{history.pushState(spot(),"","#"+V.tab)}catch{}}
 const top0=()=>scrollTo(0,0);
-function setLesson(c,id){const d=day(c),used=d.lesson&&!d.plan||d.absent.length||(d.late||[]).length;setDay(c,{lesson:id,plan:!used,...(d.lesson===id?{}:{got:[]})});if(R&&R.cls===c){R=null;saveRun()}}
+function setLesson(c,id,fix){ // says whether it's for the next class. fix: today is finished, and this is what the class really did
+  const d=day(c),at2=Date.now();if(d.done&&!fix){setDay(c,{then:id,at2});return true}
+  const used=d.done||d.lesson&&!d.plan&&!d.only||d.absent.length||(d.late||[]).length,p={lesson:id,plan:!meetsOn(c,today()),only:true};
+  setDay(c,{lesson:id,plan:false,only:false,...(used?{}:p),at2,...(d.was?{was:p}:{}),...(d.lesson===id?{}:{got:[]})});if(R&&R.cls===c){R=null;saveRun()}
+  return!used&&p.plan}
+const setFor=(next,t)=>toast(next?"Set for your next class":t);
 function lessonText(l){const b=(t,x)=>x&&x.length?`${t}\n${Array.isArray(x)?x.map((y,i)=>(t==="DEMO"?(i+1)+". ":"- ")+y).join("\n"):x}\n\n`:"";
   return`${l.title.toUpperCase()}\n${l.goal}\n\n`+b("HAVE READY",l.bring)+b("BELL WORK",`${l.bell.q}\nAnswer: ${l.bell.a}`)+b("STORY",l.story)+b("SAFETY TALK",l.safety)+b("DEMO",l.demo)+b("STUDENT JOB",l.task)+b("WATCH FOR",l.watch)+b("SIGN OFF WHEN",l.done)+b("EXIT QUESTION",`${l.exit.q}\nAnswer: ${l.exit.a}`)+b("WORDS TO KNOW",(l.words||[]).map(x=>x.w+": "+x.d))+b("FOR THEIR NOTEBOOKS",l.know)+b("IF SOMEONE'S STUCK",l.help)+b("DONE EARLY",l.early)+b("FOR OLDER OR RETURNING STUDENTS",l.up)+b("CODE",l.code)}
 const stuLink=id=>new URL("student.html"+(id?"#"+id:""),location.href).href;
@@ -716,7 +740,8 @@ const A={
   class(d){if(!d.id&&S.ready&&isEx()){if(dlg.open)dlg.close();openWiz();return 0}openDlg("class",{id:d.id||""});return 0},addstu(){openDlg("addstu");return 0},editstu(d){openDlg("editstu",{id:d.id});return 0},
   note(d){openDlg("note",{id:d.id});return 0},reflect(d){openDlg("reflect",{id:d.id});return 0},home(d){openDlg("home",{id:d.id});return 0},safety(d){openDlg("safety",{id:d.id});return 0},
   choose(){openDlg("choose");return 0},newles(){openDlg("lesson");return 0},editles(d){openDlg("lesson",{id:d.id});return 0},close(){dlg.close();return 0},draft(){draft();return 0},
-  absent(d){const c=cls(),x=day(c.id);setDay(c.id,{...turnAt(x,d.id),lesson:x.lesson||todayInfo(c.id).l.id,plan:false})},
+  absent(d){const c=cls(),x=day(c.id),t=turnAt(x,d.id),none=!t.absent.length&&!t.late.length; // a stray tap that's been undone leaves the day as it was
+    setDay(c.id,none&&x.was?{...t,...x.was,was:null}:{...t,lesson:x.lesson||todayInfo(c.id).l.id,plan:false,only:false,...(!x.was&&(x.only||!x.lesson)?{was:{lesson:x.lesson,plan:!!x.plan,only:!!x.only}}:{})})},
   pick(){pickName()},pickboard(){pickName();$("#bp").textContent=V.pick;return 0},
   size(d){V.crewSize=+d.n;saveView();if(day(cls().id).crews)A.crews()},
   crews(){const c=cls(),x=day(c.id),a=studs(c.id).filter(s=>!x.absent.includes(s.id)).map(s=>s.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -733,8 +758,9 @@ const A={
   qr(d){openDlg("qr",{id:d.id||""});return 0},
   start(d){unlock();const c=cls(),now=Date.now(),w=new Date(),m=w.getHours()*60+w.getMinutes(),t=mins(c),T=todayInfo(c.id),n=T.l.id===d.id?T.n:1;
     let endAt=now+t*6e4;if(m>=hm(c.start)-10&&m<=hm(c.end)-15){const e=new Date();e.setHours(Math.floor(hm(c.end)/60),hm(c.end)%60,0,0);endAt=+e}
-    R={cls:c.id,date:today(),lesson:d.id,ph:plan(t,n),n,of:T.of,i:0,endAt};R.phFrom=now;R.phEnd=phaseEnd(R,0,now);saveRun();setDay(c.id,{lesson:d.id,plan:false})},
-  next(){unlock();if(!R)return;boardVid=false;if(R.i>=R.ph.length-1){const c=R.cls,l=R.lesson;R=null;saveRun();setDay(c,{done:true,at:Date.now()});closeBoard();render();if(cls().id===c)openDlg("reflect",{id:l});return 0}R.i++;R.phFrom=Date.now();R.phEnd=phaseEnd(R,R.i,Date.now());saveRun();titleCard()},
+    R={cls:c.id,date:today(),lesson:d.id,ph:plan(t,n),n,of:T.of,i:0,endAt};R.phFrom=now;R.phEnd=phaseEnd(R,0,now);saveRun();setDay(c.id,{lesson:d.id,plan:false,only:false,was:null})},
+  next(){unlock();if(!R||Math.abs(Date.now()-R.phFrom)<600)return;boardVid=false; // a double tap moves on once
+    if(R.i>=R.ph.length-1){const c=R.cls,l=R.lesson;R=null;saveRun();setDay(c,{done:true,at:Date.now()});closeBoard();render();if(cls().id===c)openDlg("reflect",{id:l});return 0}R.i++;R.phFrom=Date.now();R.phEnd=phaseEnd(R,R.i,Date.now());saveRun();titleCard()},
   more(){if(R){R.phEnd=Math.max(R.phEnd,Date.now())+12e4;saveRun()}},
   stop(){const o=R;R=null;saveRun();toast("Timer stopped",()=>{R=o;saveRun()})},
   board(){boardOn=true;goFull();titleCard()},closeboard(){closeBoard();return 0},
@@ -742,7 +768,7 @@ const A={
   back(){const k=V.les;go({les:"",stu:""});render();const e=k&&document.querySelector(`[data-k="l${CSS.escape(k)}"]`);if(e&&e.offsetParent){e.scrollIntoView({block:"center"});e.focus({preventScroll:true})}else top0();return 0},
   fold(d,el){V.open[d.id]=!el.parentNode.open;return 0},videos(){go({les:"videos"});top0()},boardvid(){boardVid=!boardVid;drawBoard();const p=boardVid&&document.querySelector("#board .player");if(p)KIT.play(p);return 0},
   async copystu(d){toast(await copy(studentText(lesson(d.id)))?"Copied. Paste it wherever your class gets assignments.":"Couldn't copy it");return 0},
-  teach(d){if(!S.ready)return 0;setLesson(cls().id,d.id);go({tab:"today",les:""});top0();toast("Set for "+cls().name)},
+  teach(d){if(!S.ready)return 0;const n=setLesson(cls().id,d.id);go({tab:"today",les:""});top0();setFor(n,"Set for "+cls().name)},
   async copyles(d){toast(await copy(lessonText(lesson(d.id)))?"Lesson copied":"Couldn't copy it");return 0},
   grid(d){V.grid=!!d.v;saveView()},openstu(d){go({tab:"students",stu:d.id,les:""});top0()},
   cycle(d){const s=get(d.id),v=stateOf(s,d.sk);snap=d.id+d.sk;setTimeout(()=>{snap=""},50);if(v==="x"){openDlg("safety",{id:d.id});return 0}
@@ -757,15 +783,15 @@ const A={
   mid(d){setYr(cls().id,{mid:!!d.v})},pace(d){setYr(cls().id,{pace:+d.v})},
   dates(){openDlg("dates");return 0},addoff(){openDlg("addoff");return 0},addpast(){openDlg("addpast");return 0},additem(){openDlg("additem");return 0},item(d){openDlg("item",{id:d.id});return 0},
   newyear(){if(isEx()){toast("Set up your own class first");return 0}openDlg("newyear");return 0},catchup(d){openDlg("catchup",{sk:d.sk||""});return 0},
-  deloff(d){const c=cls().id,y=yr(c);setYr(c,{off:y.off.filter((_,i)=>i!==+d.i)});toast("Removed",()=>setYr(c,{off:y.off}))},
+  deloff(d){const c=cls().id,y=yr(c),o=y.off[+d.i];setYr(c,{off:y.off.filter((_,i)=>i!==+d.i)});if(o)replan(c,o.from,o.to);toast("Removed",()=>{setYr(c,{off:y.off});if(o)replan(c,o.from,o.to)})},
   mark(d){const c=cls().id,y=yr(c),n={no:"done",done:"shaky",shaky:"no"}[state(c,d.id)];setYr(c,{st:{...y.st,[d.id]:{s:n,at:Date.now()}}})},
   finish(d){const c=cls().id,y=yr(c),was=lampsOf(cls());setYr(c,{st:{...y.st,[d.id]:{s:"done",at:Date.now()}}});if(dlg.open)dlg.close();lightUp(cls(),was);toast("Marked as taught",()=>setYr(c,{st:y.st}))},
-  skip(d){const c=cls().id,y=yr(c);setYr(c,{skip:[...y.skip,d.id]});dlg.close();toast("Left out of the plan",()=>setYr(c,{skip:y.skip}))},
+  skip(d){const c=cls().id,y=yr(c),p=chosen(c),w=p&&p.id===d.id?p.d:null;setYr(c,{skip:[...new Set([...y.skip,d.id])]});if(w)put(w.id,w.then?{...w,then:""}:{...w,lesson:""});dlg.close();toast("Left out of the plan",()=>{setYr(c,{skip:y.skip});if(w)put(w.id,w)})},
   fit(){const c=cls().id,y=yr(c),t=trim(c),n=t.gone.length,p=t.pace<y.pace;setYr(c,{skip:[...y.skip,...t.gone],pace:t.pace});toast([n&&"Left out "+plural(n,"extra"),p&&"Picked up the pace"].filter(Boolean).join(". ")+(t.over?". It still runs "+plural(t.over,"day")+" over.":"."),()=>setYr(c,{skip:y.skip,pace:y.pace}))},
   spread(){const c=cls().id,y=yr(c),ids=planItems(c).map(x=>x.id),rd=READY(c),fin=endOf(c).filter(l=>l.project).map(l=>l.id),r=ids.filter(i=>rd.includes(i)),last=ids.filter(i=>fin.includes(i)),o=[];
     ids.filter(i=>!r.includes(i)&&!last.includes(i)).forEach((id,i)=>{o.push(id);if(i>2&&i%2&&r.length)o.push(r.shift())});setYr(c,{order:[...o,...r,...last]});toast("Spread through the plan",()=>setYr(c,{order:y.order}))},
   resetplan(){const c=cls().id,y=yr(c);setYr(c,{order:null,skip:[],days:{}});toast("Plan is back to the app's order",()=>setYr(c,{order:y.order,skip:y.skip,days:y.days}))},
-  delles(d,el){if(!twice(el,"Tap again to delete"))return 0;const b=baseId(d.id);if(b!==d.id)all("day").filter(x=>x.lesson===d.id).forEach(x=>put(x.id,{...x,lesson:b}));del(d.id);V.les="";dlg.close();toast("Lesson deleted")},
+  delles(d,el){if(!twice(el,"Tap again to delete"))return 0;const b=baseId(d.id);if(b!==d.id)all("day").filter(x=>x.lesson===d.id||x.then===d.id).forEach(x=>put(x.id,{...x,lesson:x.lesson===d.id?b:x.lesson,...(x.then===d.id?{then:b}:{})}));del(d.id);V.les="";dlg.close();toast("Lesson deleted")},
   async backup(){
     const o={app:"rough-in",v:1,saved:new Date().toISOString(),docs:Object.fromEntries(S.docs)},t=JSON.stringify(o,null,1),name="rough-in-backup-"+today()+".json";
     if(!S.docs.size){toast("Nothing to back up yet");return 0}

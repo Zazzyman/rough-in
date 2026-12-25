@@ -12,12 +12,13 @@ const stuAvg=s=>avgOf(marks(s.cls).map(m=>pct(m,s.id)));
 const showPct=v=>v===null?"–":v+"%";
 
 /* ---- attendance: days this class was taught in the app, newest first ---- */
-const metDays=c=>all("day").filter(d=>d.cls===c&&(d.lesson||(d.absent||[]).length||(d.late||[]).length)&&(!d.plan||d.date<today()&&taught(d))&&d.date>=since(c)&&d.date<=today()).sort((a,b)=>b.date.localeCompare(a.date));
+const metDays=c=>all("day").filter(d=>d.cls===c&&(d.lesson||d.met||(d.absent||[]).length||(d.late||[]).length)&&(d.done||!d.plan&&!(d.only&&d.date===today()))&&d.date>=since(c)&&d.date<=today()).sort((a,b)=>b.date.localeCompare(a.date));
 const wasAt=(d,id)=>(d.absent||[]).includes(id)?"A":(d.late||[]).includes(id)?"L":"";
 function turnAt(d,id){ // here, then absent, then late, then here again
   const w=wasAt(d,id),no=a=>(a||[]).filter(x=>x!==id);
   return{absent:w===""?[...no(d.absent),id]:no(d.absent),late:w==="A"?[...no(d.late),id]:no(d.late)}}
-function attOf(s){const a=metDays(s.cls).filter(d=>d.date>=(s.since||""));return{n:a.length,gone:a.filter(d=>wasAt(d,s.id)==="A"),late:a.filter(d=>wasAt(d,s.id)==="L")}}
+const inOn=(s,x)=>x>=(s.since||"")&&!(s.away||[]).some(a=>a.cls===s.cls&&a.to&&x>=a.from&&x<a.to); // was the student in this class that day?
+function attOf(s){const a=metDays(s.cls).filter(d=>inOn(s,d.date));return{n:a.length,gone:a.filter(d=>wasAt(d,s.id)==="A"),late:a.filter(d=>wasAt(d,s.id)==="L")}}
 
 const SVIEWS=[["","Everyone"],["scores","Scores"],["days","Attendance"]];
 const svSeg=()=>`<div class="seg" role="group" aria-label="What to show">${SVIEWS.map(([v,t])=>`<button data-a="sview" data-v="${v}" data-k="sv${v}" aria-pressed="${(V.sv||"")===v}">${t}</button>`).join("")}</div>`;
@@ -34,7 +35,7 @@ function vDays(c,ss){
   if(!ds.length)return`<section class="card stack" style="max-width:640px"><h2>No classes yet</h2><p>Mark who's here on the Today page. Each class you teach shows up here.</p><div><button class="btn go" data-a="look">Open Today</button></div></section>`;
   return`<p class="small soft" style="margin-bottom:12px">Tap a square to change it: here, absent or late. Your school's system has the official record.</p>
   <div class="scroll"><table class="marks att"><thead><tr><th scope="col">Student</th><th scope="col" class="av">Absent</th><th scope="col" class="av2">Late</th>${ds.map(d=>`<th scope="col"><span class="dd">${pd(d.date).toLocaleDateString("en-US",{weekday:"short"})}<b>${pd(d.date).getMonth()+1}/${pd(d.date).getDate()}</b></span></th>`).join("")}</tr></thead>
-  <tbody>${ss.map(s=>{const a=attOf(s);return`<tr><th scope="row"><button data-a="openstu" data-id="${esc(s.id)}">${esc(s.name)}</button></th><td class="av">${a.gone.length||""}</td><td class="av2">${a.late.length||""}</td>${ds.map(d=>{const w=wasAt(d,s.id);return d.date<(s.since||"")?`<td><span class="soft" aria-label="Not in the class yet">–</span></td>`:`<td><button class="at${w}" data-a="setday" data-id="${esc(s.id)}" data-d="${esc(d.id)}" data-k="at${esc(s.id+d.date)}" aria-label="${esc(s.name)}, ${fmt(d.date)}: ${W[w]}">${w}</button></td>`}).join("")}</tr>`}).join("")}</tbody></table></div>`}
+  <tbody>${ss.map(s=>{const a=attOf(s);return`<tr><th scope="row"><button data-a="openstu" data-id="${esc(s.id)}">${esc(s.name)}</button></th><td class="av">${a.gone.length||""}</td><td class="av2">${a.late.length||""}</td>${ds.map(d=>{const w=wasAt(d,s.id);return!inOn(s,d.date)?`<td><span class="soft" aria-label="Not in the class then">–</span></td>`:`<td><button class="at${w}" data-a="setday" data-id="${esc(s.id)}" data-d="${esc(d.id)}" data-k="at${esc(s.id+d.date)}" aria-label="${esc(s.name)}, ${fmt(d.date)}: ${W[w]}">${w}</button></td>`}).join("")}</tr>`}).join("")}</tbody></table></div>`}
 function recCards(s){ // the scores and attendance parts of one student's page
   const ms=marks(s.cls).filter(m=>pct(m,s.id)!==null),a=attOf(s),v=stuAvg(s);
   return(ms.length?`<section class="card"><div class="row between"><h3>Scores</h3><b style="font-size:20px">${showPct(v)}</b></div>${ms.slice(0,6).map(m=>`<div class="toolrow"><span>${esc(m.name)}<br><span class="small soft">${fmt(m.date)}</span></span><span class="num">${m.got[s.id]} of ${m.out}</span></div>`).join("")}${ms.length>6?`<p class="small soft">${plural(ms.length-6,"older score")} on the Scores page.</p>`:""}</section>`:"")
@@ -55,7 +56,7 @@ const RECDLG={
 const RECA={
   sview(d){V.sv=d.v||""},scores(d){openDlg("scores",{id:d.id||"",name:d.name||"",out:d.out||"",kind:d.kind||""});const e=dlg.querySelector(d.id||d.name?".sc":"#f-name");if(e)e.focus();return 0},
   delscores(d,el){if(!twice(el,"Tap again to delete"))return 0;const m=get(d.id);del(d.id);dlg.close();toast("Scores deleted",()=>put(m.id,m))},
-  setday(d){const x=get(d.d);put(d.d,{...x,...turnAt(x,d.id)})},
+  setday(d){const x=get(d.d);put(d.d,{...x,...turnAt(x,d.id),plan:false,only:false,was:null,met:true})},
   async copyscores(){const c=cls(),ss=studs(c.id),ms=marks(c.id),row=a=>a.join("\t");
     const t=[row(["Student","Average",...ms.map(m=>`${m.name} (${fmt(m.date)}, out of ${m.out})`)]),...ss.map(s=>row([s.name,showPct(stuAvg(s)),...ms.map(m=>m.got[s.id]===undefined?"":m.got[s.id])]))].join("\n");
     toast(await copy(t)?"Copied. Paste it into a spreadsheet.":"Couldn't copy it");return 0}

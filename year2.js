@@ -737,7 +737,7 @@ Object.assign(CHECKS,{
  ["What color are the newer dimming wires?","Purple and pink","Black and white","Green and bare","Older jobs used purple and gray."],
  ["A vacancy sensor is different because you…","turn the lights on yourself","can't turn the lights on","have to change its battery","It only turns them off."]],
 "y2-exit":[
- ["Where do you connect an emergency light?","Ahead of the switch on that room's lighting circuit","After the switch, so it goes off with the lights","On any spare breaker, so it has its own circuit","It has to notice when that room goes dark."],
+ ["Where do you connect an emergency light?","Ahead of the switch on that room's lighting circuit","After the switch, so it goes off with the lights","To the nearest receptacle, since that wire is closer","It has to notice when that room goes dark."],
  ["How long must an emergency light run on its battery?","90 minutes","10 minutes","24 hours","Long enough for everyone to get out."],
  ["How often does an emergency light get the quick test?","Every month","Every ten years","Never","And a full 90 minute test every year."],
  ["The breaker is off. Is an emergency light safe to open?","No, the battery is still live","Yes, the breaker feeds all of it","Yes, once the lamps go out","Unplug the battery first."]],
@@ -805,7 +805,7 @@ Object.assign(CHECKS,{
  ["What does an insulation tester do?","Pushes high voltage to find weak insulation","Measures how hot a wire gets under load","Finds which breaker feeds a receptacle","A regular meter only uses a few volts."],
  ["What do you do before an insulation test?","Lock it out and take off both ends","Turn on every load on the circuit","Wet the wire so it reads better","Electronics come off too, or they'll burn out."],
  ["Which insulation reading is best?","Over 500 megohms","2 megohms","0","High is good."],
- ["The insulation test is over. What's next?","Let it discharge, then check for zero","Put the power right back on","Touch the two ends together by hand","Wire can hold a charge."]],
+ ["The insulation test is over. What's next?","Let it discharge, then check for zero","Put the power right back on","Hook the wires back up right away","Wire can hold a charge."]],
 "y2-nuisance":[
  ["Everything is unplugged and the breaker still trips. Where's the problem?","In the wiring or the breaker","In the last thing you unplugged","In the power company's wires","The things you plug in are ruled out."],
  ["What trips a GFCI besides a shock?","A neutral touching a ground","A bright light","A long cord that's in good shape","It sees current going missing."],

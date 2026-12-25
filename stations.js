@@ -15,7 +15,7 @@ document.head.append(Object.assign(document.createElement("style"),{textContent:
 #board .stns li.free{opacity:.5}
 `}));
 
-let ST=null,stOn=false,stOver=false; // the turn that's running, whether it's on the projector, and whether class was up there before it
+let ST=null,stOn=false,stOver=false,stAt=0; // the turn that's running, whether it's on the projector, and whether class was up there before it, and when the last turn ended
 const STN={1:["Bend a 90° stub-up","Make up a box","Land a circuit in the practice panel, power off","Read a floor plan and list the material"],
   2:["Bend a four-point saddle","Thread a piece of rigid pipe","Wire a motor starter, power off","Size a pull box on paper"],
   3:["Wire a fire alarm loop","Cable and test a data jack","Wire forward and reverse, power off","Price a small job on paper"]};
@@ -29,7 +29,7 @@ function stCrews(c,n){
   const a=mix(here),k=Math.min(n,Math.max(1,Math.floor(a.length/2)));return a.length?Array.from({length:k},(_,i)=>a.filter((_,j)=>j%k===i)):[]}
 function stGo(){const now=Date.now();ST.wait=false;ST.end=now+ST.mins*6e4;stSave()}
 function stSwitch(){ // the turn is over: on to the next one, or to cleanup after the last
-  ST.turn++;ST.wait=true;ST.end=0;stSave();
+  ST.turn++;ST.wait=true;ST.end=0;stAt=Date.now();stSave();
   if(boardOn&&stOn&&!scenesOff())Show.card(ST.turn<ST.list.length?{t:"Time to switch",s:`Turn ${ST.turn+1} of ${ST.list.length}`}:{t:"Clean up",s:"Put it all back"})}
 function stClose(){const keep=stOver&&R;stOn=stOver=false;if(keep)drawBoard();else closeBoard()}
 function drawStations(b){
@@ -60,5 +60,5 @@ const STDLG={stations(){
       ST={cls:c.id,date:today(),list:a,mins:m,crews,turn:0,wait:true,end:0};stSave();A.stshow()}}}};
 const STA={stations(){unlock();openDlg("stations");return 0},
   stshow(){unlock();if(!ST)return;stOver=boardOn;boardOn=stOn=true;boardVid=false;goFull()},
-  stgo(){unlock();stGo()},stnext(){stSwitch()},stmore(){ST.end=Math.max(ST.end,Date.now())+12e4;stSave()},
+  stgo(){unlock();if(!ST||Math.abs(Date.now()-stAt)<600)return 0;stGo()},stnext(){if(ST)stSwitch()},stmore(){if(ST)ST.end=Math.max(ST.end,Date.now())+12e4;stSave()},
   stclose(){stClose();render();return 0},stend(){ST=null;stSave();stClose();render();toast("Stations are done");return 0}};
