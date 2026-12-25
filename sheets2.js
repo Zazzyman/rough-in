@@ -84,7 +84,7 @@ Object.assign(SHEETS,{
 "y2-service":{t:"Service build sheet",use:"One for each crew",p:[
   {f:["Crew","Date"]},{t:["House service","Copper","Aluminum"],r:[["100 amps","=4 gauge","=2 gauge"],["200 amps","=2/0","=4/0"]]},
   "Put these in order from the street to the panel: meter, outside shutoff, weatherhead, service drop, panel, service wires.",{t:["1","2","3","4","5","6"],r:[["=Service drop","=Weatherhead","=Service wires","=Meter","=Outside shutoff","=Panel"]]},
-  {c:["Level and tight to the wall","Drip loop left at the weatherhead","Strapped within 12 inches of the top and the box, then every 30 inches","Line on top, load on the bottom","Neutral bonded at the first shutoff, and nowhere after it","Torqued to the number on the label","Every part labeled"]},{l:2,s:"What's still live when the main is off, and why?"},{key:"Everything ahead of it: the drop, the service wires and the meter. The main can't shut those off."}]},
+  {c:["Level and tight to the wall","Drip loop left at the weatherhead","Strapped within 12 inches of the top and the box, then every 30 inches","Line on top, load on the bottom","Neutral bonded at the service disconnect, and nowhere after it","Torqued to the number on the label","Every part labeled"]},{l:2,s:"What's still live when the main is off, and why?"},{key:"Everything ahead of it: the drop, the service wires and the meter. The main can't shut those off."}]},
 "y2-gec":{t:"Find every electrode",use:"One for each student",desk:true,p:[
   "The basement has these things in it. The service wire is 2/0 copper.",
   {t:["What's there","Is it an electrode?","Wire to it"],r:[["Metal water pipe, 40 ft in the ground","=Yes","=4 copper"],["Rebar in the footing, 60 ft of it","=Yes","=4 copper"],["Two 8 ft rods outside","=Yes","=6 copper is enough"],["Steel frame bolted to that rebar, none of it in the ground","=No","=None needed as an electrode. But it still gets bonded"],["Gas pipe","=No. Never use it","=None. But it still gets bonded"],["Plastic water pipe","=No","=None"]]},
@@ -93,7 +93,7 @@ Object.assign(SHEETS,{
 "y2-sub":{t:"Subpanel check",use:"One for each pair",p:[
   {t:["Check it dead","What it should be","What you found"],r:[["Neutral bar to the box, before the feeder neutral goes on","=Open, OL",""],["Ground bar to the box","=Close to zero ohms",""],["Hot to hot, breakers off","=Open, OL",""],["Hot to neutral, breakers off","=Open, OL",""]]},
   {c:["Green bonding screw or strap is out, and saved in the envelope","Four wires in the feeder: two hots, a neutral and a ground","Neutrals on one bar, grounds on the other","Feeder torqued and marked","Labels at both ends"]},
-  {q:[["Why does the bonding screw come out here but stay in at the main?","If it's in twice, neutral current runs on the ground wire and the metal boxes."],["What does a shed with its own panel need as well?","Its own rods, a shutoff, and the ground wire back to the first panel."]],n:2}]},
+  {q:[["Why does the bonding screw come out here but stay in at the service disconnect?","If it's in twice, neutral current runs on the ground wire and the metal boxes."],["What does a shed with its own panel need as well?","Its own rods, a shutoff, and the ground wire back to the first panel."]],n:2}]},
 "y2-kick":{t:"Saddle math",use:"One for each student",desk:true,p:[
   "All bends are 30 degrees. Add 1/2 inch to the height so the pipe clears it. That's the rise. Multiply the rise by 2 for the space between marks. Each offset shortens the run by 1/4 inch for each inch of rise.",
   {t:["Obstacle","Rise","Marks for each offset","Middle space","Shrink for each offset"],r:[["4 high, 12 wide","=4-1/2 in","=9 in","=12 in and a little extra","=1-1/8 in"],["3 high, 10 wide","=3-1/2 in","=7 in","=10 in and a little extra","=7/8 in"],["5 high, 8 wide","=5-1/2 in","=11 in","=8 in and a little extra","=1-3/8 in"],["2-1/2 high, 16 wide","=3 in","=6 in","=16 in and a little extra","=3/4 in"]]},
@@ -157,7 +157,7 @@ Object.assign(SHEETS,{
   {t:["Dead test, ohms","Line 1 to 2","2 to 3","1 to 3"],r:[["High voltage","","",""],["Low voltage","","",""]]},
   {q:[["The practice motor is on 460 volts. How many amps at full load?","6.6."],["One reading is far from the other two. What does that tell you?","A lead is joined wrong or a winding is bad."],["It spins the wrong way. What do you do?","Turn it off, lock it, and swap any two lines."]],n:1}]},
 "y2-relay":{t:"Relay test",use:"One for each pair",p:[
-  {t:["8-pin relay","At rest","Pulled in"],r:[["1 to 3","=Open","=Closed"],["1 to 4","=Closed","=Open"],["8 to 6","=Open","=Closed"],["8 to 5","=Closed","=Open"],["2 to 7, the coil","=Some ohms","=Some ohms"]]},
+  {t:["8-pin relay","At rest","Pulled in"],r:[["1 to 3","=Open","=Closed"],["1 to 4","=Closed","=Open"],["8 to 6","=Open","=Closed"],["8 to 5","=Closed","=Open"],["2 to 7, the coil","=Some ohms","=Don't measure. It has 24 volts on it"]]},
   {t:["Relay","Coil ohms","Contacts at rest","Contacts pulled in","Good or bad?"],r:["A","B","C","D","E"].map(x=>[x,"","","",""])},
   {q:[["The coil reads OL. What's wrong?","The coil is open. The relay is bad."],["A 24 volt coil gets 120 volts. What happens?","It burns out."]],n:1}]},
 "y2-ladder":{t:"Read four ladder drawings",use:"One for each student",desk:true,p:[

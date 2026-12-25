@@ -581,7 +581,7 @@ table.marks{border-collapse:separate;border-spacing:0;font-size:15.5px}
 .bck span span{display:block;color:var(--soft);font-size:15.5px}
 .say.trip{border-color:var(--lock)}
 
-@media (max-width:980px){nav.tabs a{padding:10px 11px}.theater{grid-template-columns:minmax(0,1fr)}.theater .lines ol{position:static;max-height:none}
+@media (max-width:980px){nav.tabs a{padding:10px 9px;gap:6px;font-size:15px;white-space:nowrap}.theater{grid-template-columns:minmax(0,1fr)}.theater .lines ol{position:static;max-height:none}
   .readb{display:flex}.theater:not(.words) .lines{display:none}.theater.words .readb{padding-bottom:4px}}
 @media (max-width:860px){
   body{padding-bottom:104px}
