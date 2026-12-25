@@ -74,7 +74,7 @@ function stage(o){ // o: width of the scene, bulbs, path, panel, cam(t), light(t
 function track(pts,r=26){const o=[pts[0]];for(let i=1;i<pts.length-1;i++){const[a,b,c]=[pts[i-1],pts[i],pts[i+1]],d1=Math.hypot(a[0]-b[0],a[1]-b[1]),d2=Math.hypot(c[0]-b[0],c[1]-b[1]),q=Math.min(r,d1/2,d2/2),p=[b[0]+(a[0]-b[0])*q/d1,b[1]+(a[1]-b[1])*q/d1],e=[b[0]+(c[0]-b[0])*q/d2,b[1]+(c[1]-b[1])*q/d2];for(let k=0;k<=8;k++){const u=k/8;o.push([(1-u)*(1-u)*p[0]+2*u*(1-u)*b[0]+u*u*e[0],(1-u)*(1-u)*p[1]+2*u*(1-u)*b[1]+u*u*e[1]])}}
   const e=pts[pts.length-1],l=o[o.length-1],n=Math.ceil(Math.hypot(e[0]-l[0],e[1]-l[1])/24);for(let k=1;k<=n;k++)o.push([mixn(l[0],e[0],k/n),mixn(l[1],e[1],k/n)]);let L=0;const d=[0];for(let i=1;i<o.length;i++){L+=Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1]);d.push(L)}return{o,d,L}}
 function along(k,s){s=cl(s,0,k.L);let i=1;while(i<k.d.length-1&&k.d[i]<s)i++;const u=(s-k.d[i-1])/((k.d[i]-k.d[i-1])||1),a=k.o[i-1],b=k.o[i];return[mixn(a[0],b[0],u),mixn(a[1],b[1],u)]}
-const box=(g,x,y,w,h,r,f)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=f;g.fill()};
+const box=(g,x,y,w,h,r,f)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fillStyle=f;g.fill()};
 function panel(g,x,y,z,on){ // a small load center with its door off
   g.save();g.translate(x,y);g.scale(z,z);const m=(a,b,h)=>{const q=g.createLinearGradient(0,-h,0,h);q.addColorStop(0,a);q.addColorStop(1,b);return q};
   box(g,-56,-122,120,252,6,"rgba(0,0,0,.4)");box(g,-60,-130,120,252,6,m("#c6d0d4","#87949a",130));box(g,-50,-120,100,232,3,m("#58646a","#363f44",120));

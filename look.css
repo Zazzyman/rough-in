@@ -221,7 +221,7 @@ details.mini>summary>span:not(.t){font-weight:450;font-size:15px;color:var(--sof
 .player{position:relative;background:#0b1012;overflow:hidden;container-type:inline-size;display:grid;grid-template-rows:auto auto;align-content:start}
 .player video{width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background:#0b1012}
 .player .hit{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;border:0;background:none;padding:0;display:grid;place-items:center}
-.player .hit span{width:clamp(54px,12cqw,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--jacket2),var(--jacket));color:#171204;box-shadow:0 12px 40px -6px rgba(0,0,0,.6),0 0 0 8px rgba(255,200,50,.18);transition:transform .2s,opacity .2s}
+.player .hit span{width:72px;width:clamp(54px,12cqw,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--jacket2),var(--jacket));color:#171204;box-shadow:0 12px 40px -6px rgba(0,0,0,.6),0 0 0 8px rgba(255,200,50,.18);transition:transform .2s,opacity .2s}
 .player .hit .ic{width:42%;height:42%;fill:currentColor;stroke-width:1.5}
 .player .hit:hover span{transform:scale(1.06)}
 .player.used:not(.done) .hit span{opacity:0}
@@ -672,3 +672,9 @@ a.chip{text-decoration:none}
 .prints li+li{margin:0;border-top:1px solid var(--seam)}
 .prints .item{border-radius:0}
 @media (max-width:760px){.printing{columns:1}}
+/* iPads on iPadOS 15 can't mix colors, so they get plain ones */
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+  .top{background:var(--steel);border-bottom-color:var(--seam)}
+  .tag.new,.know,.pill.done,.pill.shaky,.phases .done .min,.opt.right,.fi:hover,.pickrow button[aria-checked=true]{background:var(--door)}
+  input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 0 0 2px var(--work)}
+}

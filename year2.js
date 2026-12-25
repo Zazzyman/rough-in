@@ -628,18 +628,18 @@ LESSONS.push(
 Object.assign(CHECKS,{
 "y2-jha":[
  ["What are the three columns on a job hazard form?","Steps, hazards, controls","Names, dates, tools","Price, time, material","What you'll do, what could go wrong, and what you'll do about it."],
- ["Which fix for a hazard is the strongest?","Turn the power off and lock it","Wear gloves","Put up a sign","Removing the hazard beats gear and signs."],
+ ["Which fix for a hazard is the strongest?","Turn the power off and lock it","Wear thicker gloves and glasses","Put up a sign and a red light","Removing the hazard beats gear and signs."],
  ["Which one isn't a real fix for a hazard?","\"Be careful\"","A guardrail","Locking out the breaker","It doesn't say what anyone will do."],
  ["The job changes halfway through. What do you do?","Update the plan and talk it over","Finish first, then update it","Nothing, it's already signed","New steps bring new hazards."]],
 "y2-group":[
  ["Who holds the key to your lock?","Only you","Your lead","Whoever's closest","Nobody can turn the power on while you have your key."],
- ["What goes inside a lockout box?","The keys to the crew's locks","Spare fuses","Everyone's phones","Everyone's own lock keeps those keys inside."],
- ["What do you look for before locking out?","Every source of power, not just the breaker","The newest breaker","The main water valve","Generators, solar and a second feed can all bring power back."],
+ ["What goes inside a lockout box?","The keys to the crew's locks","Spare fuses for the machine","The crew's phones and radios","Everyone's own lock keeps those keys inside."],
+ ["What do you look for before locking out?","Every source of power, not just the breaker","The breaker that's marked for that machine","The person who used the machine last","Generators, solar and a second feed can all bring power back."],
  ["Your shift ends and the job isn't done. What do you do?","Take your lock off after the next shift puts theirs on","Leave your lock and go home","Give your key to the next shift","The box is never open in between."]],
 "y2-arc":[
- ["What is an arc flash?","An explosion of heat and light through the air","A small shock from a cord","A bright bulb","You can be hurt without touching anything."],
- ["Without training, how far back do you stay from open live parts at 208 or 480 volts?","At least 3 feet 6 inches, or farther if the label says so","1 foot","As close as you like if you don't touch","That's the limited approach line."],
- ["What makes a person qualified?","Skill and training on that equipment and its hazards","Ten years on the job","Being the oldest on the crew","It's about training, not time or a title."],
+ ["What is an arc flash?","An explosion of heat and light through the air","A shock that goes from one hand to the other","The small spark when you unplug a lamp","You can be hurt without touching anything."],
+ ["Without training, how far back do you stay from open live parts at 208 or 480 volts?","At least 3 feet 6 inches, or farther if the label says so","At least 1 foot, as long as you wear rubber gloves","Any distance, as long as you don't touch anything","That's the limited approach line."],
+ ["What makes a person qualified?","Skill and training on that equipment and its hazards","Ten years in the trade, on any kind of work","Being the oldest person on the crew that day","It's about training, not time or a title."],
  ["What's the best protection from an arc flash?","Turning the power off","A heavier glove","Standing to the side","No power, no arc."]],
 "y2-height":[
  ["On most construction jobs, at what height do you need fall protection?","6 feet","12 feet","20 feet","On a scaffold it's 10 feet."],
@@ -660,57 +660,57 @@ Object.assign(CHECKS,{
  ["What does the voltage follow in a transformer?","The number of turns","The size of the box","The color of the wire","Half the turns, half the volts."],
  ["Volts go down by half. What do the amps do?","They double","They drop by half","They stay the same","VA is the same on both sides."],
  ["A 100 VA transformer makes 24 volts. About how many amps can it give?","4.2","24","2,400","100 ÷ 24."],
- ["What happens if you feed 120 volts into the low side of a 480 to 120 transformer?","The other side makes 480","Nothing","It makes 30","Transformers work both ways, and that can kill you."]],
+ ["What happens if you feed 120 volts into the low side of a 480 to 120 transformer?","The other side makes 480","The other side makes 120","The other side makes 30","Transformers work both ways, and that can kill you."]],
 "y2-phase":[
  ["What do you multiply phase voltage by to get line voltage?","1.732","2","1.414","120 × 1.732 is 208."],
  ["What's the line voltage when each leg reads 277 to neutral?","480","554","240","277 × 1.732."],
- ["How do you find three-phase amps?","VA ÷ (volts × 1.732)","VA × volts","VA ÷ 120","For 208 volts, divide by 360."],
+ ["How do you find three-phase amps?","VA ÷ (volts × 1.732)","VA × volts ÷ 1.732","VA ÷ volts × 1.732","For 208 volts, divide by 360."],
  ["30 kVA at 480 volts, three-phase. About how many amps?","36","63","144","30,000 ÷ 831."]],
 "y2-calc":[
  ["How many watts a square foot do you use for a house's general lighting?","3","10","1","Then add the kitchen and laundry circuits."],
  ["In the optional method, how much do you count after the first 10,000?","40 percent","100 percent","10 percent","Nobody runs everything at once."],
- ["Do you add the heat and the air conditioning together?","No, just the one that comes out bigger","Yes, both in full","Yes, half of each","They don't run at the same time."],
+ ["Do you add the heat and the air conditioning together?","No, just the one that comes out bigger","Yes, both of them in full","Yes, but only half of each","They don't run at the same time."],
  ["The answer comes to 102.5 amps. Is a 100 amp service big enough?","No","Yes, it's close","Only in summer","Go up to at least the next size."]],
 "y2-service":[
  ["The main breaker is off. What's still live?","Everything ahead of it","Nothing","Only the lights","The drop, the meter and the wires to the main."],
  ["What copper size does a 200 amp house service use?","2/0","6","1/0","Or 4/0 aluminum."],
- ["What is a drip loop for?","To keep water out of the pipe","To look neat","To hold the wire up","Water drips off the low point."],
+ ["What is a drip loop for?","To keep water out of the pipe","To take up the slack in the wire","To hold up the weight of the wire","Water drips off the low point."],
  ["Where do you bond the neutral to the box?","At the service disconnect, and nowhere after it","At every panel","At the meter and every panel","A second bond puts current on the grounds."]],
 "y2-gec":[
  ["A house has rebar in the footing and a metal water pipe in the ground. Which do you use?","Both, tied together","Only the rebar","Only the pipe","If it's there, you use it."],
- ["How far apart must two ground rods be?","At least 6 feet","1 foot","20 feet","Closer than that, they act like one."],
+ ["How far apart must two ground rods be?","At least 6 feet","At least 1 foot","At least 20 feet","Closer than that, they act like one."],
  ["What's the biggest copper you ever need to a ground rod?","6 gauge","2/0","2 gauge","A rod can't use more than that."],
- ["Will a ground rod trip the breaker if a wire touches a metal box?","No, that's the ground wire's job","Yes, right away","Only when it's wet","Dirt is a poor path. Rods are for lightning and surges."]],
+ ["Will a ground rod trip the breaker if a wire touches a metal box?","No, that's the ground wire's job","Yes, as soon as the wire touches","Yes, but only when it rains","Dirt is a poor path. Rods are for lightning and surges."]],
 "y2-sub":[
  ["How many wires feed a 120/240 subpanel?","Four","Three","Two","Two hots, a neutral and a ground."],
  ["What do you do with the green bonding screw in a subpanel?","Leave it out","Tighten it","Move it to a breaker","The neutral must not touch the box."],
  ["What should your meter read from the neutral bar to the box before the feeder is connected?","Open","Zero ohms","120 volts","If it beeps, something's touching."],
- ["What happens if neutrals and grounds touch in a subpanel?","Neutral current runs on the grounds and metal boxes","The lights get brighter","Nothing at all","Someone could get a shock from a metal box."]],
+ ["What happens if neutrals and grounds touch in a subpanel?","Neutral current runs on the grounds and metal boxes","The breakers trip as soon as you turn on a light","Nothing. They're joined in every panel anyway","Someone could get a shock from a metal box."]],
 "y2-kick":[
- ["What is a four-point saddle made of?","Two offsets facing each other","Two 90s","One long bend","It goes up, across and back down."],
+ ["What is a four-point saddle made of?","Two offsets facing each other","Two 90s, one after the other","One long bend with two kicks","It goes up, across and back down."],
  ["A pipe has to rise 4 inches with 30 degree bends. How far apart are the marks?","8 inches","4 inches","12 inches","Multiply by 2 for 30 degrees."],
  ["In pipe bending, what's a dog?","Bends that don't line up","A short pipe","A type of strap","Keep the bends in one line, or use a no-dog."],
  ["How many degrees of bend can you have between pull points?","360","180","540","That's four 90s, counting every bend."]],
 "y2-parallel":[
- ["Three pipes have the same offset with marks in the same place. What goes wrong?","The gap closes in the slanted part","They come out too long","Nothing","Each one has to shift a little."],
+ ["Three pipes have the same offset with marks in the same place. What goes wrong?","The gap closes in the slanted part","The pipes come out too long","The bends come out past 90°","Each one has to shift a little."],
  ["Pipes are 3 inches apart with 30 degree bends. About how far do you shift each one?","13/16 inch","3 inches","1/8 inch","3 × 0.27."],
  ["How do you measure the space between pipes in a rack?","Center to center","Edge to center","By eye","Do it the same way every time."],
  ["You're bending pipes to run side by side. When do you check the gap?","On the floor, before you hang it","After it's all strapped","Only if someone complains","It's easy to fix on the floor."]],
 "y2-rigid":[
- ["Why ream a pipe?","To take off the sharp edge that cuts wire","To make it longer","To make it shiny","Do it after cutting and again after threading."],
- ["When do you stop threading a pipe?","When the pipe is flush with the die","When you're tired","After ten turns","Too many threads weakens the joint."],
+ ["Why ream a pipe?","To take off the sharp edge that cuts wire","To make the threads a little bit longer","To make room for one more wire inside","Do it after cutting and again after threading."],
+ ["When do you stop threading a pipe?","When the pipe is flush with the die","When the pipe gets hard to turn","After you've made ten full turns","Too many threads weakens the joint."],
  ["What do you add while you thread a pipe?","Cutting oil","Water","Wire lube","A dry die tears the threads."],
  ["Why wrench rigid pipe tight?","It's part of the ground path","So it can't be taken apart","To save on straps","Loose joints can't carry a fault."]],
 "y2-pullbox":[
  ["How long is a straight pull box?","8 times the biggest pipe","6 times the biggest pipe","2 times the biggest pipe","A 3 inch pipe needs 24 inches."],
  ["A corner box has a 3 inch and two 2 inch pipes on one wall. How big is that side?","22 inches","42 inches","18 inches","6 × 3, plus 2, plus 2."],
  ["What wire size do the pull box rules start at?","4 gauge","14 gauge","4/0","Smaller wire uses box fill."],
- ["Why does big wire need a big box?","It needs room to bend without damage","To look right","To keep it cool","Force it and the insulation can split."]],
+ ["Why does big wire need a big box?","It needs room to bend without damage","It needs air on all sides to stay cool","It has to be spliced in every box","Force it and the insulation can split."]],
 "y2-derate":[
  ["Which column do you start in for THHN?","90 degree","60 degree","Any one","The terminals set the final limit."],
  ["Nine current-carrying wires in a pipe. What do you count each one at?","70 percent","100 percent","50 percent","7 to 9 is 70 percent."],
  ["Do ground wires count when you're crowding a pipe?","No","Yes, always","Only the green ones","They don't carry current in normal use."],
- ["Twelve current-carrying 12 gauge THHN in one pipe. Good for 20 amp breakers?","No, it's down to 15 amps","Yes","Only in winter","30 × 0.5 is 15. Use 10 gauge."]],
+ ["Twelve current-carrying 12 gauge THHN in one pipe. Good for 20 amp breakers?","No, it's down to 15 amps","Yes, 12 gauge is always good for 20","No, it's down to 10 amps","30 × 0.5 is 15. Use 10 gauge."]],
 "y2-lugs":[
  ["Where do you find the right torque?","On the label","By feel","In the pipe chart","Too loose burns, too tight breaks things."],
  ["The label says 240 inch-pounds. What's that in foot-pounds?","20","240","2,880","Divide by 12."],
@@ -725,32 +725,32 @@ Object.assign(CHECKS,{
  ["How full can a wireway be?","20 percent","75 percent","100 percent","75 percent is only for a spot with splices."],
  ["How much wire fits in a 4 × 4 inch wireway?","3.2 square inches","16 square inches","8 square inches","16 × 20 percent."],
  ["What do you do at every joint in cable tray?","Bond it","Paint it","Oil it","It can be part of the ground path."],
- ["When would you choose tray over pipe?","For lots of cables going the same way","For one switch","Inside a house wall","You can add more later."]],
+ ["When would you choose tray over pipe?","For lots of cables going the same way","For one switch in a finished office","For wiring inside the wall of a house","You can add more later."]],
 "y2-277":[
  ["Where does 277 volts come from?","One leg to neutral on a 480 volt system","Two legs of a 240 panel","A transformer in the light","480 ÷ 1.732."],
  ["Why light a big store with 277?","Fewer amps, so more lights on a circuit","It's safer to touch","The lights look better","Same watts, higher volts."],
  ["Which switch do you use on 277 volts?","One marked 277","Any switch that fits","One marked 120 only","Every part must be rated for it."],
- ["You see brown and gray wires in a ceiling box. What do you do?","Lock it out and test it","Assume it's 120","Assume it's off","It could be 277. Never trust a color."]],
+ ["You see brown and gray wires in a ceiling box. What do you do?","Lock it out and test it","Assume it's 120 and carry on","Assume it's off if it's dark","It could be 277. Never trust a color."]],
 "y2-controls":[
- ["What does a power pack do?","Feeds the sensor and switches the lights","Stores power for later","Dims the bulbs","It's a relay with a small transformer."],
+ ["What does a power pack do?","Feeds the sensor and switches the lights","Keeps the lights on when the power fails","Raises the voltage for bigger lamps","It's a relay with a small transformer."],
  ["On a 0 to 10 volt dimmer, what does 10 volts mean?","Full bright","Off","Half","Lower volts, dimmer light."],
  ["What color are the newer dimming wires?","Purple and pink","Black and white","Green and bare","Older jobs used purple and gray."],
  ["A vacancy sensor is different because you…","turn the lights on yourself","can't turn the lights on","have to change its battery","It only turns them off."]],
 "y2-exit":[
- ["Where do you connect an emergency light?","Ahead of the switch on that room's lighting circuit","After the switch","To any spare breaker","It has to notice when that room goes dark."],
+ ["Where do you connect an emergency light?","Ahead of the switch on that room's lighting circuit","After the switch, so it goes off with the lights","On any spare breaker, so it has its own circuit","It has to notice when that room goes dark."],
  ["How long must an emergency light run on its battery?","90 minutes","10 minutes","24 hours","Long enough for everyone to get out."],
  ["How often does an emergency light get the quick test?","Every month","Every ten years","Never","And a full 90 minute test every year."],
- ["The breaker is off. Is an emergency light safe to open?","No, the battery is still live","Yes","Only at night","Unplug the battery first."]],
+ ["The breaker is off. Is an emergency light safe to open?","No, the battery is still live","Yes, the breaker feeds all of it","Yes, once the lamps go out","Unplug the battery first."]],
 "y2-commrec":[
  ["How many watts do you count for a commercial receptacle?","180","1,500","20","That's 13 on a 20 amp circuit."],
  ["How close must a receptacle be to a rooftop unit?","Within 25 feet","Within 100 feet","None is needed","So the person fixing it doesn't run a long cord."],
  ["Which one needs a GFCI?","A receptacle on the roof","One in a dry office","One behind a desk","Outdoors, roofs, kitchens and bathrooms all do."],
- ["Where are tamper-resistant receptacles required?","Schools and day cares","Rooftops only","Warehouses","So children can't push things in."]],
+ ["Where are tamper-resistant receptacles required?","Schools and day cares","Rooftops and loading docks","Warehouses and repair shops","So children can't push things in."]],
 "y2-set":[
  ["What letter is on the electrical sheets?","E","A","P","A is the architect, P is plumbing."],
  ["Where do you find the ceiling heights?","The A sheets","The E sheets","The cover","The architect draws the ceilings."],
  ["Two sheets don't agree. What do you do?","Send an RFI","Pick the one you like","Split the difference","A guess can get built."],
- ["What does a one-line show?","How power gets from the street to each panel","One wall of a room","The phone list","It's a simple map of the power."]],
+ ["What does a one-line show?","How power gets from the street to each panel","Where each receptacle goes on the wall of a room","How long each wire is from one end to the other","It's a simple map of the power."]],
 "y2-layout":[
  ["What do you measure from on a bare floor?","The grid lines","The last box","The nearest door","They match the columns and never move."],
  ["What does AFF mean?","Above the finished floor","After final fix","All fittings fastened","Ask how thick the floor will be."],
@@ -765,7 +765,7 @@ Object.assign(CHECKS,{
  ["When do you price extra work?","Before you do it","After it's done","Never","After it's done, it's an argument."],
  ["What color are as-built marks?","Red","White","Yellow","So changes stand out."],
  ["When do you mark a change on the drawings?","The same day","At the end of the job","When someone asks","You'll forget by next week."],
- ["What helps most before a wall is closed?","A photo with a tape measure in it","A coat of paint","A louder radio","Now anyone can find what's inside."]],
+ ["What helps most before a wall is closed?","A photo with a tape measure in it","A note that says the work is done","A count of the boxes in the room","Now anyone can find what's inside."]],
 "y2-plate":[
  ["How do you connect a nine-lead motor for high voltage?","4 to 7, 5 to 8, 6 to 9","4, 5 and 6 together","1, 2 and 3 together","The lines go on 1, 2 and 3."],
  ["A plate says 230/460 volts and 14/7 amps. What does it draw on 460?","7 amps","14 amps","21 amps","Twice the volts, half the amps."],
@@ -775,7 +775,7 @@ Object.assign(CHECKS,{
  ["What pulls the contacts over in a relay?","The coil","A spring you wind","The lamp","It turns into a magnet."],
  ["A normally open contact is open when…","the coil has no power","the coil has power","the lamp is on","Normal means at rest."],
  ["Which pins are the coil on an 8-pin relay?","2 and 7","1 and 8","3 and 6","1 and 8 are the commons."],
- ["What's a contactor?","A big relay for heavy loads","A kind of wire nut","A fuse","Same idea, bigger contacts."]],
+ ["What's a contactor?","A big relay for heavy loads","A wire nut for large wire","A fuse that resets itself","Same idea, bigger contacts."]],
 "y2-ladder":[
  ["How is a ladder diagram drawn?","With the power off","With everything running","In any state","A closed contact is drawn closed."],
  ["Two switches in line on a rung mean…","both have to be closed","either one works","one is a spare","In line is AND. Side by side is OR."],
@@ -783,11 +783,11 @@ Object.assign(CHECKS,{
  ["Coil M pulls in. What happens?","Every contact named M changes","Only one M contact changes","Nothing else","Same name, same coil."]],
 "y2-starter":[
  ["What does the seal-in contact go around?","The start button","The stop button","The motor","It keeps the coil on after you let go."],
- ["A motor has start and stop buttons. The power fails and comes back. What does it do?","Stays off until someone presses start","Starts by itself","Runs backward","That keeps people's hands safe."],
+ ["A motor has start and stop buttons. The power fails and comes back. What does it do?","Stays off until someone presses start","Starts by itself as soon as power is back","Starts by itself after the overload cools","That keeps people's hands safe."],
  ["A motor only runs while you hold start. What's wrong?","The seal-in isn't working","The motor is bad","The breaker is too big","Check the contact and its two wires."],
- ["What does the overload open?","The control circuit","The pipe","The neutral","Then the coil drops out and the motor stops."]],
+ ["What does the overload open?","The control circuit","The disconnect switch","The neutral wire","Then the coil drops out and the motor stops."]],
 "p2-control":[
- ["What do you do before you wire a panel?","Lay the parts out and get it approved","Put the cover on","Turn it on","Moving a part later means rewiring it."],
+ ["What do you do before you wire a panel?","Lay the parts out and get it approved","Turn it on to see if the lights work","Put the cover on so nothing falls in","Moving a part later means rewiring it."],
  ["Which end of a wire gets a number?","Both ends","The top end","Neither","So anyone can trace it."],
  ["Why drill with the back plate out?","So no metal chips fall inside","It's lighter","To save drill bits","A chip can short a new part."],
  ["What's the right order of tests on a new control panel?","Dead, control, then load","Load, control, dead","Any order","Find mistakes while they can't hurt anything."]],
@@ -795,26 +795,26 @@ Object.assign(CHECKS,{
  ["One box in a long row is dead. Where do you test first?","The middle","The panel","The last box","Each test cuts the problem in half."],
  ["Eight boxes in a row, one bad spot. How many tests at most?","Three","Eight","Seven","8, 4, 2, 1."],
  ["The middle tests good. Where's the trouble?","Farther on","Back toward the panel","In your meter","Everything up to there works."],
- ["Before you hunt for a fault, what do you check first?","The breaker, plug, switch and bulb","The whole building","The transformer","Easy things first."]],
+ ["Before you hunt for a fault, what do you check first?","The breaker, plug, switch and bulb","Every box, starting at the panel","The transformer out at the street","Easy things first."]],
 "y2-clamp":[
- ["You clamp around a whole cord. What does it read?","Zero, or close to it","Double","The voltage","Out and back cancel each other."],
- ["The hot reads 8 amps and the neutral reads 5. What does it mean?","3 amps are coming back another way","The meter is always wrong","The load is off","Look for a ground touching or a shared neutral."],
+ ["You clamp around a whole cord. What does it read?","Zero, or close to it","Twice the real amps","The voltage on the cord","Out and back cancel each other."],
+ ["The hot reads 8 amps and the neutral reads 5. What does it mean?","3 amps are coming back another way","The meter needs a new battery","The load is using 13 amps","Look for a ground touching or a shared neutral."],
  ["You wrap a wire ten times and read 6 amps. What's the real number?","0.6 amps","60 amps","6 amps","Divide by the number of wraps."],
- ["What's inrush?","The jump when something starts","Water in a pipe","A tripped breaker","Wait a moment for the running amps."]],
+ ["What's inrush?","The jump when something starts","The drop when something stops","The amps at full speed","Wait a moment for the running amps."]],
 "y2-megger":[
- ["What does an insulation tester do?","Pushes high voltage to find weak insulation","Measures heat","Counts wires","A regular meter only uses a few volts."],
- ["What do you do before an insulation test?","Lock it out and take off both ends","Turn on the lights","Wet the wire","Electronics come off too, or they'll burn out."],
+ ["What does an insulation tester do?","Pushes high voltage to find weak insulation","Measures how hot a wire gets under load","Finds which breaker feeds a receptacle","A regular meter only uses a few volts."],
+ ["What do you do before an insulation test?","Lock it out and take off both ends","Turn on every load on the circuit","Wet the wire so it reads better","Electronics come off too, or they'll burn out."],
  ["Which insulation reading is best?","Over 500 megohms","2 megohms","0","High is good."],
- ["The insulation test is over. What's next?","Let it discharge, then check for zero","Grab the wire","Put the power on","Wire can hold a charge."]],
+ ["The insulation test is over. What's next?","Let it discharge, then check for zero","Put the power right back on","Touch the two ends together by hand","Wire can hold a charge."]],
 "y2-nuisance":[
- ["Everything is unplugged and the breaker still trips. Where's the problem?","In the wiring or the breaker","In the toaster","In the lamp","The things you plug in are ruled out."],
+ ["Everything is unplugged and the breaker still trips. Where's the problem?","In the wiring or the breaker","In the last thing you unplugged","In the power company's wires","The things you plug in are ruled out."],
  ["What trips a GFCI besides a shock?","A neutral touching a ground","A bright light","A long cord that's in good shape","It sees current going missing."],
- ["What does an AFCI listen for?","Sparks from bad connections or damaged cable","Loud noise","High water","That's how a lot of fires start."],
- ["A customer wants you to swap an AFCI for a regular breaker. What do you do?","Find out why it trips","Swap it","Tape it on","It may be warning you."]],
+ ["What does an AFCI listen for?","Sparks from bad connections or damaged cable","Current leaking to ground through a person","Low voltage coming in from the street","That's how a lot of fires start."],
+ ["A customer wants you to swap an AFCI for a regular breaker. What do you do?","Find out why it trips","Swap it, since they own it","Tell them to use fewer lights","It may be warning you."]],
 "y2-crew":[
- ["When does the lead talk about safety?","Before anyone picks up a tool","At lunch","After the job","Everyone should hear it first."],
+ ["When does the lead talk about safety?","Before anyone picks up a tool","At lunch, when everyone's together","After the first close call","Everyone should hear it first."],
  ["What's the best way to hand out work?","One person, one clear job","\"Everybody help out\"","Let them fight over it","Say what done looks like, too."],
- ["When do you check someone's work?","Early, about ten minutes in","Only at the end","Never","Mistakes are cheap when they're small."],
+ ["When do you check someone's work?","Early, about ten minutes in","Only once they say it's done","At the end of the day, all at once","Mistakes are cheap when they're small."],
  ["Where do you correct someone?","In private","In front of everybody","By text next week","Praise is what you say out loud."]],
 "y2-summer":[
  ["You're 16 in New Jersey. What do you need for each job?","Working papers","A contractor's license","A car","You need the job offer first."],
@@ -823,11 +823,11 @@ Object.assign(CHECKS,{
  ["A neighbor offers cash to add an outlet. What do you say?","I can't without a license","Sure","Only at night","It takes a state license to do electrical work for pay."]],
 "p2-store":[
  ["What comes right after the layout?","Rough-in","Final inspection","Turning on the power","Then it gets inspected before anything covers it."],
- ["When do you make the material list?","Before you ask for any parts","When you run out","After the job","Running back for parts eats the day."],
+ ["When do you make the material list?","Before you ask for any parts","When the first part runs out","After the job, for the bill","Running back for parts eats the day."],
  ["The owner changes something. What do you write?","A change order","A new lease","Nothing","What, how much, how long and who said yes."],
- ["What do you hand over at the end?","As-builts and the panel schedule","Your tools","The spare wire","The next person needs to know what's there."]],
+ ["What do you hand over at the end?","As-builts and the panel schedule","The spare wire and extra boxes","Your daily log and time sheet","The next person needs to know what's there."]],
 "p2-final":[
- ["What do you do first at a station?","Read the whole sheet","Start fast","Ask a friend","A minute of reading saves ten."],
+ ["What do you do first at a station?","Read the whole sheet","Start on the easy part","Watch how others do it","A minute of reading saves ten."],
  ["What matters most at every station?","Working safely","Finishing first","Looking busy","Safe, then right, then fast."],
- ["You run out of time at a station. What do you do?","Step back and say what you'd fix","Keep going","Leave","Knowing what's wrong counts."]]
+ ["You run out of time at a station. What do you do?","Step back and say what you'd fix","Keep going until someone stops you","Hide the part that isn't finished","Knowing what's wrong counts."]]
 });
