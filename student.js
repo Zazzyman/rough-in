@@ -35,7 +35,7 @@ function one(l){
   const practice=(CHECKS[l.id]||[]).length?`<section class="stack" id="practice"><h2>Check yourself</h2>${quiz(qs(l),()=>{one(l);document.getElementById("practice").scrollIntoView()})}</section>`:"";
   $.innerHTML=`<div class="stack" style="margin-bottom:24px">${back()}<h1>${esc(l.title)}</h1><p class="lead">By the end you can: ${esc(low(l.goal))}</p><p class="soft">${YEARS.length>1?"Year "+yrOf(l.unit)+", step":"Step"} ${no}, ${esc(l.unit)}${P.best[l.id]?`. <b class="ok">Best: ${P.best[l.id]} of ${qn(l)}</b>`:""}</p></div>
   ${v?`<div style="margin-bottom:26px">${KIT.theater(v,l.title)}</div>`:""}
-  <div class="detail first"><div class="stack" style="gap:22px">${BENCH.of(l.id)?`<div><a class="btn" href="#bench-${BENCH.of(l.id)}">${ic("bolt")}Wire it on screen</a></div>`:""}${practice}
+  <div class="detail first"><div class="stack" style="gap:22px">${BENCH.of(l.id)||KIT.calcOf(l.id)?`<div class="row">${BENCH.of(l.id)?`<a class="btn" href="#bench-${BENCH.of(l.id)}">${ic("bolt")}Wire it on screen</a>`:""}${KIT.calcOf(l.id)?`<a class="btn" href="#calc-${KIT.calcOf(l.id)}">${ic("calc")}Check your math</a>`:""}</div>`:""}${practice}
     <section class="card stack tight"><h2>In the shop</h2><p>${esc(l.task)}</p>${l.done&&l.done.length?`<p style="margin-top:6px"><b>What your teacher checks</b></p>${ul(l.done)}`:""}<p class="small soft" style="margin-top:8px">Only do electrical work with your teacher there. Never open anything at home.</p></section></div>
   <div class="side">${(l.know||[]).length?`<section class="card know"><h3>Key points</h3>${ul(l.know)}</section>`:""}${(l.words||[]).length?`<section class="card"><h3>Words to know</h3><dl class="words">${l.words.map(x=>`<div><dt>${esc(x.w)}</dt><dd>${esc(x.d||"")}</dd></div>`).join("")}</dl></section>`:""}</div></div>
   <nav class="pager" aria-label="Lessons">${b?`<a class="btn" href="#${b.id}">${ic("back")}${esc(b.title)}</a>`:"<span></span>"}${n?`<a class="btn" href="#${n.id}">${esc(n.title)}${ic("right")}</a>`:""}</nav>`;
@@ -43,11 +43,13 @@ function one(l){
 function mixed(i){ // ten questions from one step, or from everything they've practiced
   const s=STEPS[i-1],a=LIST.filter(l=>s?l.unit===s.name:P.best[l.id]),t=s?"Step "+stepNo(s.name)+": "+s.name:"Everything you've done",pick=mix((a.length?a:LIST.slice(0,5)).flatMap(qs)).slice(0,10);document.title=t+" | Rough-In";
   $.innerHTML=`<div class="narrow"><div class="stack" style="margin-bottom:22px">${back()}<h1>${esc(t)}</h1><p>${pick.length} questions, different every time.</p></div><section class="stack">${quiz(pick,()=>mixed(i))}</section></div>`}
+// the step the word list and flashcards open on: the last lesson's, or the first step of the year on screen
+const nowStep=()=>{const l=byId(P.last),y=year();return stepAt(l&&yrOf(l.unit)===y?l.unit:stepsIn(y)[0].name)};
 const PAGES={
-  words(){document.title="Word list | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:22px">${back()}<h1>Word list</h1><p class="lead">Tap a word to open its lesson.</p><div><a class="btn go" href="#cards">${ic("cards")}Flashcards</a></div><label class="search">${ic("search")}<input type="search" id="wfind" placeholder="Find a word" aria-label="Find a word" autocomplete="off"></label>${KIT.letters()}</div><div class="card" id="gloss">${KIT.glossary("",wordLink)}</div>`},
-  cards(){document.title="Flashcards | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:22px">${back()}<h1>Flashcards</h1><p>Say the meaning out loud, then turn the card over.</p></div>${KIT.cards()}`},
-  bench(){document.title="Wiring bench | Rough-In";$.innerHTML=`<div class="benchtop">${back()}<h1>Wiring bench</h1><p>Tap a wire, then tap where it goes. Then turn on the breaker. You can't break anything here.</p></div>${BENCH.html()}`},
-  calc(){document.title="Calculators | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:24px">${back()}<h1>Calculators</h1><p>Do the math yourself first. Then check your steps against these.</p></div>${KIT.calc()}`},
+  words(){document.title="Word list | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:22px">${back()}<h1>Word list</h1><p class="lead">Tap a word to open its lesson.</p><div><a class="btn go" href="#cards">${ic("cards")}Flashcards</a></div></div>${KIT.wordlist("",wordLink,nowStep())}`},
+  cards(){document.title="Flashcards | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:22px">${back()}<h1>Flashcards</h1><p>Say the meaning out loud, then turn the card over.</p></div>${KIT.cards(nowStep())}`},
+  bench(){document.title="Wiring bench | Rough-In";$.innerHTML=`<div class="benchtop">${back()}<h1>Wiring bench</h1><p>Tap a wire, then tap where it goes. Then turn on the power. You can't break anything here.</p></div>${BENCH.html(year())}`},
+  calc(){document.title="Calculators | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:24px">${back()}<h1>Calculators</h1><p>Do the math yourself first. Then check your steps against these.</p></div>${KIT.calc(year())}`},
   videos(){document.title="Videos | Rough-In";$.innerHTML=`<div class="stack" style="margin-bottom:22px">${back()}<h1>Videos</h1><p class="lead">Under a minute each, with no sound.</p>${yearSeg()}</div>${stepsIn(year()).map((s,k)=>{const a=inStep(stepAt(s.name)).filter(vid),lt=byId(P.last);return a.length?`<details class="step"${lt&&yrOf(lt.unit)===year()?s.name===lt.unit?" open":"":k?"":" open"}><summary><span class="stepno">${k+1}</span><h2>${esc(s.name)}</h2><span class="count"><span class="c">${a.length} videos</span>${ic("chev","chev")}</span></summary><div class="vids">${a.map(l=>`<figure class="vid">${KIT.player(l.vid,l.title)}<figcaption><a href="#${l.id}" aria-label="Open the lesson: ${esc(l.title)}">${esc(l.title)}</a><span>${mmss(VIDEOS[l.vid])}</span></figcaption></figure>`).join("")}</div></details>`:""}).join("")}`}};
 $.addEventListener("click",e=>{
   const y=e.target.closest("[data-year]");if(y){P.yr=+y.dataset.year;keep();const w=location.hash==="#videos";w?PAGES.videos():home();Show.walls();const b=$.querySelector(`[data-year="${P.yr}"]`);if(b)b.focus({preventScroll:true});return}
@@ -61,10 +63,10 @@ $.addEventListener("click",e=>{
     if(i>=0&&!was[i]&&lit(ys[i])===2){const every=ys.every(j=>lit(j)===2);setTimeout(()=>Show.step({i,lit:was,title:every?"All ten lamps on":"Step "+(i+1)+" practiced",text:every?"You've practiced every step in Year "+yrOf(l.unit)+". Now go show your teacher.":"Next, show your teacher you can "+low(STEPS[ys[i]].can)}),900)}}});
 document.addEventListener("input",e=>{if(e.target.id==="wfind")document.getElementById("gloss").innerHTML=KIT.glossary(e.target.value,wordLink)});
 function go(first){
-  const h=decodeURIComponent(location.hash.slice(1)),m=/^mix(?:-(\d+))?$/.exec(h),s=/^step-(\d+)$/.exec(h),yq=/^year-(\d)$/.exec(h),w=/^bench-(\w+)$/.exec(h),l=LIST.find(x=>x.id===h||(h&&x.vid===h));Q=null;
+  const h=decodeURIComponent(location.hash.slice(1)),m=/^mix(?:-(\d+))?$/.exec(h),s=/^step-(\d+)$/.exec(h),yq=/^year-(\d)$/.exec(h),w=/^bench-(\w+)$/.exec(h),cq=/^calc-(\w+)$/.exec(h),l=LIST.find(x=>x.id===h||(h&&x.vid===h));Q=null;
   $.classList.remove("enter");void $.offsetWidth;$.classList.add("enter");
-  if(w)BENCH.pick(w[1]);if(s&&STEPS[s[1]-1])P.yr=STEPS[s[1]-1].yr;if(yq&&YEARS.includes(+yq[1])){P.yr=+yq[1];keep()}
-  m?mixed(+m[1]||0):w?PAGES.bench():l?one(l):Object.hasOwn(PAGES,h)?PAGES[h]():home();Show.walls();
+  if(w)BENCH.pick(w[1]);if(cq)KIT.setCalc(cq[1]);if(s&&STEPS[s[1]-1])P.yr=STEPS[s[1]-1].yr;if(yq&&YEARS.includes(+yq[1])){P.yr=+yq[1];keep()}
+  m?mixed(+m[1]||0):w?PAGES.bench():cq?PAGES.calc():l?one(l):Object.hasOwn(PAGES,h)?PAGES[h]():home();Show.walls();
   if(s){const e=document.getElementById(h);if(e){e.open=true;e.scrollIntoView()}}else if(first!==true){scrollTo(0,0);$.focus({preventScroll:true})}}
 document.querySelectorAll("[data-mark]").forEach(e=>{e.outerHTML=KIT.mark});
 if(location.protocol==="https:"&&window.self===window.top&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

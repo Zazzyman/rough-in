@@ -368,6 +368,7 @@ table.grid{border-collapse:collapse;font-size:15px}
 .months{display:grid}.months>details>summary .t{font:680 18px/1.2 var(--display);font-stretch:108%}
 
 /* word list, flashcards and calculators */
+.wordbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:20px}.deckpick{flex-wrap:nowrap;min-width:0;max-width:100%}.deckpick span{white-space:nowrap}.deckpick select{flex:1 1 auto;min-width:0;width:100%}
 .abc{display:flex;flex-wrap:wrap;gap:4px}
 .abc a{min-width:34px;height:36px;border-radius:9px;display:grid;place-items:center;text-decoration:none;color:var(--ink);font-weight:620;background:var(--door);box-shadow:inset 0 0 0 1px var(--seam)}
 .gloss{columns:2;column-gap:44px;margin:0}
@@ -383,11 +384,12 @@ table.grid{border-collapse:collapse;font-size:15px}
 .flip .f1 b{font:700 clamp(28px,6vw,46px)/1.1 var(--display);font-stretch:112%;letter-spacing:-.02em;color:var(--glow)}
 .flip .f2{background:var(--door);transform:rotateY(180deg);font-size:clamp(18px,3.4vw,25px);line-height:1.4;font-weight:540}
 .calcs{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+.calcside{display:grid;gap:14px;min-width:0}.calcside>.seg{justify-self:start}
 .calcnav{display:grid;gap:4px}
 .calcnav button,.calcnav a{border:0;background:none;text-align:left;border-radius:12px;padding:11px 14px;font-weight:600;color:var(--soft);display:flex;gap:11px;align-items:center;text-decoration:none}
 .calcnav [aria-current]{background:var(--door);color:var(--ink);box-shadow:var(--lift)}
 .calc{display:grid;gap:18px}
-.calc .ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end}
+.calc .ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end}@media (min-width:760px){.calc .ins{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}}
 .calc select{width:100%}
 .out{background:radial-gradient(90% 150% at 85% 0,#2b363a,#0b1012);color:#eef3f4;border-radius:18px;padding:20px 24px;display:grid;gap:8px}
 .out .v{font:700 clamp(30px,4.4vw,44px)/1.1 var(--display);font-stretch:112%;letter-spacing:-.025em;color:var(--glow)}
@@ -535,6 +537,9 @@ table.marks{border-collapse:separate;border-spacing:0;font-size:15.5px}
 .bsvg svg{display:block;width:100%;max-height:max(440px,min(calc(100dvh - 392px),720px));margin:0 auto;overflow:visible;-webkit-user-select:none;user-select:none}
 .bsvg text{font-family:var(--display);fill:#fff}
 .bsvg .cl{font-size:15px;font-weight:600;letter-spacing:-.01em}.bsvg .dv{font-size:12px;font-weight:700;fill:#5d6764}.bsvg .dt{font-size:10.5px;font-weight:800;letter-spacing:.02em}.bsvg .dx{font-size:17px;font-weight:700;fill:#c8d2d5}
+.bsvg .tg{font-size:13px;font-weight:760;fill:#1a1300}.bsvg .sm{font-size:14px;font-weight:650;fill:#dbe5e8}.bsvg .smd{font-size:15px;font-weight:700;fill:#dbe5e8}.bsvg .num{font-size:22px;font-weight:760;fill:#ffd75e}.bsvg .num2{font-size:16px;font-weight:800;fill:#12181b}.bsvg .bt{font-size:15px;font-weight:800;letter-spacing:.03em;fill:#27323a}.bsvg .bt2{font-size:17px;font-weight:800;letter-spacing:.08em}.bsvg .pull{font-size:15px;font-weight:800;letter-spacing:.06em;fill:#a51d14}.bsvg .np{font-size:15px;font-weight:650;fill:#1b2529}
+@media (max-width:559px){.bsvg .cl{font-size:20.500px}.bsvg .tg{font-size:17.500px}.bsvg .sm,.bsvg .smd,.bsvg .np,.bsvg .bt{font-size:19px}.bsvg .dx,.bsvg .num2{font-size:20px}.bsvg .ln{font-size:17px}}
+.fan .blade{transform-box:fill-box;transform-origin:center}.fan.on .blade{animation:spin .7s linear infinite}.fan.on.back .blade{animation-direction:reverse}
 .bsvg .ln{font-size:15px;font-weight:760;letter-spacing:.03em}.bsvg .ln.k{fill:#1a1300}
 .hit{cursor:pointer;outline:0}.hit circle{fill:transparent;stroke:transparent;stroke-width:4}
 .hit.wire{touch-action:none}
@@ -563,7 +568,7 @@ table.marks{border-collapse:separate;border-spacing:0;font-size:15.5px}
 .bmt{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:#c3ced2}
 .bmt span{display:inline-flex;align-items:center;gap:8px}.bmt i{width:11px;height:11px;border-radius:50%;background:#4b565b;flex:none}.bmt b{color:#fff;font-weight:640}
 .bmt .good i{background:#35d07f;box-shadow:0 0 12px #35d07f}.bmt .bad i{background:#ff7a6c;box-shadow:0 0 12px #ff7a6c}
-.bside{display:grid;gap:14px;min-width:0}
+.bside{display:grid;gap:14px;min-width:0}.bside>.yrs{justify-self:start}
 .bjobs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .bjobs button{border:0;background:none;border-radius:13px;padding:9px 10px;display:flex;gap:10px;align-items:center;text-align:left;font-weight:600;font-size:15px;line-height:1.25;color:var(--soft)}
 .bjobs button:hover{color:var(--ink);background:var(--well)}
@@ -581,7 +586,7 @@ table.marks{border-collapse:separate;border-spacing:0;font-size:15.5px}
 @media (max-width:860px){
   body{padding-bottom:104px}
   .today,.detail,.bench{grid-template-columns:minmax(0,1fr)}
-  .bside{display:contents}.bjobs{order:-1;display:flex;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}.bjobs button{white-space:nowrap;flex:none}
+  .bside{display:contents}.bside>.yrs{order:-2}.bjobs{order:-1;display:flex;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}.bjobs button{white-space:nowrap;flex:none}
   .calcs{grid-template-columns:minmax(0,1fr)}.calcnav{display:flex;overflow-x:auto;margin:0 -24px;padding:4px 24px;scrollbar-width:none}.calcnav button,.calcnav a{white-space:nowrap}
   .top .wrap{min-height:60px;justify-content:space-between}
   nav.tabs{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));background:rgba(17,24,27,.93);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:22px;box-shadow:0 18px 50px -12px #000a,inset 0 0 0 1px rgba(255,255,255,.1);z-index:13;padding:7px;gap:2px}
@@ -595,7 +600,7 @@ table.marks{border-collapse:separate;border-spacing:0;font-size:15.5px}
   .lamps span{display:none}.lamps b{display:block;font:680 15px/1 var(--display)}.lamps .spot{width:100%;height:76px}.lamps button,.lamps a{padding:0}
   .lamps .now b{background:rgba(255,205,80,.16);color:var(--glow);border-radius:99px;padding:5px 9px;margin:-5px 0}
   .detail.first>.side{order:-1}
-  .gloss{columns:1}
+  .gloss{columns:1}.wordbar{grid-template-columns:minmax(0,1fr)}
   main{padding-top:18px}
 }
 @media (min-width:700px) and (max-width:860px){.btn.big{padding:12px 15px;font-size:16.5px}.heroes{gap:22px}}

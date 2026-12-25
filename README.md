@@ -6,12 +6,12 @@ Lessons and a class planner for high school electrical shop teachers. It covers 
 - **Today:** a timed plan for each class, attendance, crews and a projector view.
 - **Year:** mark what you've taught and get a dated plan for the rest of the year. Start from the beginning or partway through.
 - **Sign-offs:** safety clearance and shop skills for every student.
-- **Wiring bench:** wire a receptacle, pigtails, a switch, three-ways, a GFCI and a dryer on screen, turn on the breaker and see what happens. It can also hide a fault for students to find.
+- **Wiring bench:** twelve jobs to wire on screen. Year 1 has a receptacle, pigtails, a switch, three-ways, a GFCI and a dryer. Year 2 has a subpanel, a nine-lead motor and a start-stop station. Year 3 has a reversing starter, a transformer ground and a fire alarm loop. Turn on the power and see what happens. It can also hide a fault for students to find.
 - **Students:** notes on each student, scores, attendance, messages home, a catch-up list of what each one missed, and certificates and a skills list to print.
 - **To print:** worksheets and keys, quick checks and step tests in three versions, a safety test and agreement, a check-off sheet for your clipboard, a list of what to have ready, a weekly plan to turn in with New Jersey's career standards on it, and a plan for a substitute that keeps the shop closed.
 - **For the projector:** the plan with a timer, the videos, a warm-up review from past lessons and a team game.
-- **Calculators:** volts, amps, ohms and watts, breaker and wire size, box fill, pipe bends, pipe fill, voltage drop, and what something costs to run. Each one shows its steps.
-- **Word list:** what every word means, with flashcards.
+- **Calculators:** eighteen, sorted by year. Year 1: volts, amps, ohms and watts, breaker and wire size, box fill, pipe bends, pipe fill, voltage drop, and what something costs to run. Year 2: three-phase power, transformer amps, crowded or hot wire, smallest pipe, pull boxes, four-point saddles and house services. Year 3: motor circuits, wire size with every step, fault current and solar strings. Each one shows its steps.
+- **Word list:** what every word means, with flashcards. Both open on the step the class is on.
 - **Find:** one box that finds any lesson, student, word, calculator or paper. Press Ctrl+K, or the magnifying glass.
 
 ## For students
@@ -38,8 +38,8 @@ Follow your school's rules on student records. The lessons, worksheets, answer k
 - `student.html` and `student.js`: the student page
 - `setup.js`: the guided set-up for a first class, and the Find box
 - `records.js`: scores, attendance, certificates and the weekly plan to turn in
-- `bench.js`: the wiring bench, on both pages
-- `kit.js`: the video player, word list, calculators and drawings both pages use
+- `bench.js`: the wiring bench, on both pages, and `bench2.js`: its Year 2 and 3 jobs
+- `kit.js`: the video player, word list, calculators and drawings both pages use, and `calcs.js`: the Year 2 and 3 calculators
 - `look.css`: how everything looks
 - `show.js`: the opening scene and the ones that play when a step is finished
 - `lessons.js`: the Year 1 lessons, and the list of videos
