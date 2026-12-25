@@ -1,8 +1,8 @@
 # Rough-In
 
-Lessons and a class planner for high school electrical shop teachers. The goal is to take students from knowing nothing to being ready for a first job as a helper.
+Lessons and a class planner for high school electrical shop teachers. It covers a three-year course. The goal is to take students from knowing nothing to being ready for a first job right after high school.
 
-- **Lessons:** ten steps, from the first day in the shop to getting hired. Each lesson has what to bring, what to show, the job for students and how to check it. There are 85, each with a short video, and most have a worksheet with an answer key. Find looks through every word in them.
+- **Lessons:** three years of ten steps each, from the first day in the shop to getting hired. Year 1 is the basics, Year 2 is bigger jobs, and Year 3 gets students ready for the trade. Each lesson has what to bring, what to show, the job for students and how to check it. There are 171, each with a short video, and most have a worksheet with an answer key. Find looks through every word in them.
 - **Today:** a timed plan for each class, attendance, crews and a projector view.
 - **Year:** mark what you've taught and get a dated plan for the rest of the year. Start from the beginning or partway through.
 - **Sign-offs:** safety clearance and shop skills for every student.
@@ -42,9 +42,10 @@ Follow your school's rules on student records. The lessons, worksheets, answer k
 - `kit.js`: the video player, word list, calculators and drawings both pages use
 - `look.css`: how everything looks
 - `show.js`: the opening scene and the ones that play when a step is finished
-- `lessons.js`: all the lessons
-- `checks.js`: the practice and test questions
-- `sheets.js`: the worksheets and their answers
+- `lessons.js`: the Year 1 lessons, and the list of videos
+- `year2.js` and `year3.js`: the lessons and questions for Years 2 and 3
+- `checks.js`: the practice and test questions for Year 1
+- `sheets.js`, `sheets2.js` and `sheets3.js`: the worksheets and their answers
 - `paper.js`: everything that prints
 - `quiz.js`: the projector review, the team game and QR codes
 - `videos/` and `captions.js`: the videos, their cover pictures and the words in them

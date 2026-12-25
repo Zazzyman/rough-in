@@ -138,6 +138,8 @@ select{width:auto;max-width:100%}
 .hero{display:grid;gap:14px;max-width:760px}
 
 /* ten lamps on one run of cable: the ten steps. Show.wall draws the lamps, these are the buttons over them */
+.yearhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:34px;position:relative}
+.yearhead p{margin:0;color:#c9d3d6;font-size:15.5px}.yearhead p b{color:#fff}.yearhead+.lamps{margin-top:24px}.stack>.seg.yrs{justify-self:start}
 .lamps{list-style:none;margin:38px 0 0;padding:0;display:grid;grid-template-columns:repeat(10,1fr);position:relative}
 .lamps li{margin:0;position:relative}
 .lamps button,.lamps a{position:relative;width:100%;background:none;border:0;padding:0 4px;display:grid;justify-items:center;gap:9px;color:#cdd8dc;text-align:center;text-decoration:none;font-size:13.5px;line-height:1.25;font-weight:600;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)}

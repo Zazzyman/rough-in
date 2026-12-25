@@ -1,6 +1,9 @@
 /* Parts the planner and the student page share: icons, the ten lamps, the video player,
    the word list, flashcards and calculators. Everything hangs off KIT.
    Buttons inside these parts carry data-p (player) or data-f (cards and calculators). */
+/* ---- the three years: which steps are in each, and a step's number within its own year ---- */
+const YEARS=[1,2,3].filter(y=>STEPS.some(s=>s.yr===y)),stepsIn=y=>STEPS.filter(s=>s.yr===y);
+const stepAt=u=>STEPS.findIndex(s=>s.name===u),yrOf=u=>(STEPS[stepAt(u)]||{}).yr||0,stepNo=u=>stepsIn(yrOf(u)).findIndex(s=>s.name===u)+1;
 const KIT=(()=>{
 "use strict";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -28,7 +31,12 @@ const I={
   probe:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500l5 5M11.300 6.800L8.500 11h4l-2.800 4"/>',badge:'<rect x="4" y="6" width="16" height="15" rx="3"/><path d="M9.500 6V2.800h5V6M8 17.500c.4-2 1.900-3 4-3s3.600 1 4 3"/><circle cx="12" cy="11.500" r="1.900"/>',
   list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.200"/>',flag:'<path d="M5 21V4M5 4.500c5-2.500 8 2.500 14 0v9c-6 2.500-9-2.500-14 0"/>',lock:'<rect x="4.500" y="10.500" width="15" height="10.500" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/>',home:'<path d="M3.500 11L12 3.500l8.500 7.500M6 9v11.500h12V9M10 20.500V14.500h4v6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',cards:'<rect x="3" y="7" width="13" height="14" rx="2.500"/><path d="M8 3.500h10.500A2.500 2.500 0 0 1 21 6v11"/>'};
 const ic=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
-const STEPIC=["shield","tool","bolt","hammer","bulb","panel","pipe","plan","probe","badge"];
+I.wave='<circle cx="12" cy="12" r="9.200"/><path d="M6.500 12c1.800-5 3.700-5 5.500 0s3.700 5 5.500 0"/>';
+I.spool='<ellipse cx="12" cy="5.500" rx="8" ry="2.700"/><ellipse cx="12" cy="18.500" rx="8" ry="2.700"/><path d="M7 8v8M17 8v8M7 11c3 1.400 7 1.400 10 0M7 14.500c3 1.400 7 1.400 10 0"/>';
+I.sun='<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.700M12 18.800v2.700M2.500 12h2.700M18.800 12h2.700M5.300 5.300l1.900 1.900M16.800 16.800l1.900 1.900M18.700 5.300l-1.900 1.900M7.200 16.800l-1.900 1.900"/>';
+const STEPIC=["shield","tool","bolt","hammer","bulb","panel","pipe","plan","probe","badge", // Year 1
+  "shield","wave","panel","pipe","spool","bulb","plan","gear","probe","hammer", // Year 2
+  "shield","bolt","gear","bell","sun","flag","book","probe","cal","badge"]; // Year 3
 const mark=`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a353a"/><stop offset="1" stop-color="#0b1012"/></linearGradient><radialGradient id="mg"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="url(#mk)"/><circle cx="35" cy="38" r="25" fill="url(#mg)"/><path d="M0 15h29a6 6 0 0 1 6 6v3" fill="none" stroke="#ffc21f" stroke-width="5"/><g class="bulb"><path d="M29.500 23.500h11v5h-11z" fill="#d9a94f"/><path d="M30.500 28.500c0 3-6.500 5-6.500 12a11 11 0 0 0 22 0c0-7-6.500-9-6.500-12z" fill="#ffe59c"/><path d="M31.500 41l2-4 2.500 4 2.500-4" fill="none" stroke="#b86b00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 
 /* ---------------- ten lamps ---------------- */
@@ -91,11 +99,13 @@ const letters=()=>`<nav class="abc" aria-label="Jump to a letter">${[...new Set(
 
 /* ---------------- flashcards ---------------- */
 let F=null;
+// every step as choices for a list, under its year. val gives a step's value
+const stepOpts=(val,cur)=>YEARS.map(y=>`<optgroup label="Year ${y}">${stepsIn(y).map((s,i)=>{const v=val(s);return`<option value="${esc(v)}"${String(cur)===String(v)?" selected":""}>Step ${i+1}: ${esc(s.name)}</option>`}).join("")}</optgroup>`).join("");
 const shuffle=a=>{const o=[...a];for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
 function deal(step){const a=shuffle(words().filter(x=>step===""||x.unit===STEPS[step].name));F={step,q:a,n:a.length,over:false}}
 function cardsIn(){
   if(!F)deal("");const x=F.q[0],done=F.n-F.q.length;
-  return`<div class="row between"><label class="row"><span>Words from</span><select data-f="deck" id="deck"><option value="">Every step</option>${STEPS.map((s,i)=>`<option value="${i}"${String(F.step)===String(i)?" selected":""}>Step ${i+1}: ${esc(s.name)}</option>`).join("")}</select></label><span class="soft num" role="status">${x?`${F.q.length} left`:"Finished"}</span></div>
+  return`<div class="row between"><label class="row"><span>Words from</span><select data-f="deck" id="deck"><option value="">Every step</option>${stepOpts(s=>stepAt(s.name),F.step)}</select></label><span class="soft num" role="status">${x?`${F.q.length} left`:"Finished"}</span></div>
   <div class="bar" aria-hidden="true"><i style="width:${Math.round(done/F.n*100)}%"></i></div>
   ${x?`<button class="flip${F.over?" over":""}" data-f="flip" aria-label="${esc(F.over?x.d:x.w)}. Tap to turn it over."><span><span class="f1" aria-hidden="true"><b>${esc(x.w)}</b><span class="soft" style="color:#a9b6bb">What does it mean?</span></span><span class="f2" aria-hidden="true">${esc(x.d.charAt(0).toUpperCase()+x.d.slice(1).replace(/([^.!?])$/,"$1."))}</span></span></button>
   <div class="row" style="justify-content:center">${F.over?`<button class="btn big" data-f="again">Show it again later</button><button class="btn go big" data-f="know">Knew it</button>`:`<button class="btn go big" data-f="flip">Turn it over</button>`}</div>`
@@ -162,4 +172,4 @@ document.addEventListener("input",e=>{const b=e.target;if(!b.dataset||b.dataset.
   if(b.dataset.id==="k"&&cur==="bend"){const v=CV.bend,k=v.k;CV.bend={k};recalc();const n=document.querySelector('[data-f="in"][data-id="k"]');if(n)n.focus()}else document.querySelectorAll('[data-kit="calc"] .out').forEach(o=>{o.innerHTML=outHtml(cur)})});
 document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.f==="deck"){deal(e.target.value===""?"":+e.target.value);recard()}});
 
-return{refresh:p=>{paint(p);run()},ic,mark,lamps,player,lines,theater,play,hop,STEPIC,words,glossary,letters,cards,calc,setCalc:id=>{if(C[id])cur=id},calcs:C,vals,mmss,low,get,set}})();
+return{refresh:p=>{paint(p);run()},ic,mark,lamps,player,lines,theater,play,hop,STEPIC,stepOpts,words,glossary,letters,cards,calc,setCalc:id=>{if(C[id])cur=id},calcs:C,vals,mmss,low,get,set}})();

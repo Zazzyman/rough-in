@@ -20,7 +20,7 @@ function drawQuiz(b){
 function reviewList(n,scope){ // questions from lessons this class has had. Ones marked for review come up more
   const c=S.ready?cls():null,shaky=l=>c&&state(c.id,baseId(l.id))==="shaky";
   let ls=scope&&scope!=="taught"?SEQ.filter(l=>l.unit===scope):c?SEQ.filter(l=>state(c.id,l.id)!=="no"):[];
-  if(!ls.length)ls=SEQ.filter(l=>l.unit===STEPS[0].name);
+  if(!ls.length)ls=SEQ.filter(l=>l.unit===stepsIn(lvl(c))[0].name);
   const per={},all=ls.map(l=>ver(l.id)).flatMap(l=>askAll(l).map(q=>({...q,k:Math.pow(Math.random(),1/(shaky(l)?3:1))*(asked.has(q.q)?.01:1)}))).sort((a,b)=>b.k-a.k),cap=Math.max(1,Math.ceil(n/ls.length));
   const first=all.filter(q=>(per[q.l.id]=(per[q.l.id]||0)+1)<=cap);
   return mix([...first,...all.filter(q=>!first.includes(q))].slice(0,n))}

@@ -25,7 +25,7 @@ const PAPERCSS=`
 .paper .pb{break-before:page;border-top:1pt dashed #aaa;margin:20pt 0 16pt}
 .paper .nr td:first-child,.paper .nr th:first-child{white-space:nowrap}
 @page{margin:.5in}
-@media (max-width:560px){.paper{padding:20px 16px}.paper .cards,.paper .cols,.paper .match{grid-template-columns:1fr}.paper ol.mc{columns:1}}
+@media (max-width:560px){.paper{padding:20px 16px}.paper .tw table:has(th:nth-child(4)){min-width:600px}.paper .cards,.paper .cols,.paper .match{grid-template-columns:1fr}.paper ol.mc{columns:1}}
 @media print{.paper{padding:0;max-width:none;border-radius:0}.paper .pb{border:0;margin:0;height:0}.paper .tw{overflow:visible}.paper ol.mc{columns:2}.paper .cards{grid-template-columns:1fr 1fr}.paper .cols{grid-template-columns:1fr 1fr}.paper .match{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.noprint{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
 document.head.append(Object.assign(document.createElement("style"),{textContent:PAPERCSS}));
 
@@ -37,7 +37,9 @@ function mix(a,rnd=Math.random){const o=[...a];for(let i=o.length-1;i>0;i--){con
 /* ---- parts of a sheet ---- */
 const br=s=>esc(s).replace(/\n/g,"<br>"),rule=n=>`<div class="lns">${'<div class="ln"></div>'.repeat(n)}</div>`,fill=(a,half)=>`<div class="f">${a.map(x=>`<span${half?' style="flex-basis:45%"':""}>${esc(x)}</span>`).join("")}</div>`;
 const table=(h,r,c="")=>`<div class="tw"><table class="${c}"><thead><tr>${h.map(x=>`<th>${br(x)}</th>`).join("")}</tr></thead><tbody>${r.map(x=>`<tr>${x.join("")}</tr>`).join("")}</tbody></table></div>`;
-const td=(x,key)=>x&&x[0]==="="?`<td>${key?`<span class="a">${br(x.slice(1))}</span>`:""}</td>`:`<td>${br(x||"")}</td>`;
+// on a student's copy, columns are as wide as what goes in them, so there's room to write
+const td=(x,key,h="")=>{const a=!!x&&x[0]==="=",t=a?x.slice(1):x||"",n=a||!t?Math.min(30,Math.max(9,t?t.length*1.2:12,h.length*.6)):Math.min(34,t.length);
+  return a&&key?`<td><span class="a">${br(t)}</span></td>`:`<td${key?"":` style="width:${Math.round(n)}ch"`}>${a?"":br(t)}</td>`};
 const boxes=a=>`<ul class="box">${a.map(x=>`<li><span>${br(x)}</span></li>`).join("")}</ul>`;
 function part(x,key){
   if(typeof x==="string")return`<p>${br(x)}</p>`;
@@ -45,7 +47,7 @@ function part(x,key){
   if(x.h)return`<h2>${esc(x.h)}</h2>`;
   if(x.key)return key?`<p class="a">${br(x.key)}</p>`:"";
   if(x.q)return`<ol class="q">${x.q.map(([q,a])=>`<li><p>${br(q)}</p>${key?(a?`<p class="a">${br(a)}</p>`:""):(x.box?`<div class="draw" style="height:1.15in"></div>`+rule(1):x.n===0?"":rule(x.n||1))}</li>`).join("")}</ol>`;
-  if(x.t)return table(x.t,x.r.map(r=>x.t.map((_,i)=>td(r[i],key))));
+  if(x.t)return table(x.t,x.r.map(r=>x.t.map((h,i)=>td(r[i],key,h))));
   if(x.cards)return`<div class="cards">${x.cards.map(([t,b,a])=>`<div><b>${esc(t)}</b>${br(b)}${key&&a?`<p class="a" style="margin-top:6pt">${br(a)}</p>`:""}</div>`).join("")}</div>`;
   if(x.c)return boxes(x.c);
   if(x.l)return`<div class="keep">${x.s?`<p style="margin:9pt 0 0"><b>${esc(x.s)}</b></p>`:""}${rule(x.l)}</div>`;
@@ -77,13 +79,13 @@ const PAPER={
       h:head(s.t,(key?"<b>Answer key</b><br>":"")+esc(l.title))+(own&&!named&&!key?fill([own[1]==="student"?"Name":"Names","Date"]):"")+parts(s.p,key)}},
   check(p,key){const l=lesson(p.id),v=VER[p.ver||0];return{t:"Quick check: "+l.title,use:"One for each student. They can practice the same questions on the student page.",key:true,ver:true,
     h:head(l.title,(key?"<b>Answer key</b><br>":"")+"Quick check, version "+v)+(key?"":fill(["Name","Date"]))+mc(mix(askAll(l),seeded("order"+v+l.id)),v,key)}},
-  test(p,key){const i=+p.id,st=STEPS[i],v=VER[p.ver||0],all=SEQ.filter(l=>l.unit===st.name),c=S.ready&&!isEx()?cls():null,had=c?all.filter(l=>state(c.id,l.id)!=="no"):[],some=had.length>1&&had.length<all.length,ls=some&&!p.whole?had:all,rnd=seeded("test"+i+v);
+  test(p,key){const g=+p.id,st=STEPS[g],i=stepNo(st.name)-1,yy=YEARS.length>1?"Year "+st.yr+", ":"",v=VER[p.ver||0],all=SEQ.filter(l=>l.unit===st.name),c=S.ready&&!isEx()?cls():null,had=c?all.filter(l=>state(c.id,l.id)!=="no"):[],some=had.length>1&&had.length<all.length,ls=some&&!p.whole?had:all,rnd=seeded("test"+g+v);
     const per=i?Math.max(2,Math.min(4,Math.floor(18/ls.length))):4,qs=mix(ls.flatMap(l=>mix(askAll(l),rnd).slice(0,per)),rnd);
     const words=i?mix(ls.flatMap(l=>(l.words||[]).filter(w=>w.d)).filter((w,j,a)=>a.findIndex(z=>z.w.toLowerCase()===w.w.toLowerCase())===j),rnd).slice(0,8):[],defs=mix(words,rnd);
     const sh=i?mix(ls.filter(l=>l.core&&!l.project&&l.exit.q),rnd).slice(0,3):[],pts=qs.length+words.length+sh.length*2;
-    return{t:i?"Step "+(i+1)+" test: "+st.name:"Safety test",key:true,ver:true,part:some,
+    return{t:i?yy+(yy?"step ":"Step ")+(i+1)+" test: "+st.name:st.yr>1?yy+"safety test":"Safety test",key:true,ver:true,part:some,
       use:i?`${some&&!p.whole?"Only covers lessons this class has had. ":""}One for each student.`:"Every student needs to pass this before working in the shop. Go over each miss with them, then let them take another version. Your school or district may have its own test, so ask.",
-      h:head(i?st.name+" test":"Safety test",(key?"<b>Answer key</b><br>":"")+"Version "+v)+(key?"":fill(["Name","Date","Score, out of "+pts]))+(words.length?`<h2>Circle the best answer</h2>`:`<p>Circle the best answer.</p>`)+mc(qs,v,key)
+      h:head(i?st.name+" test":"Safety test",(key?"<b>Answer key</b><br>":"")+yy+"version "+v)+(key?"":fill(["Name","Date","Score, out of "+pts]))+(words.length?`<h2>Circle the best answer</h2>`:`<p>Circle the best answer.</p>`)+mc(qs,v,key)
         +(words.length?`<h2>Match each word to its meaning</h2><div class="match"><div>${words.map((w,j)=>`<p>${key?`<span class="a">${"ABCDEFGH"[defs.indexOf(w)]}</span>`:"____"} ${j+1}. ${esc(w.w)}</p>`).join("")}</div><div>${defs.map((w,j)=>`<p>${"ABCDEFGH"[j]}. ${esc(w.d)}</p>`).join("")}</div></div>`:"")
         +(sh.length?`<h2>Answer in your own words. 2 points each</h2>`+part({q:sh.map(l=>[l.exit.q,l.exit.a]),n:3},key):"")}},
   agree(){return{t:"Safety agreement",use:"One for each student, to sign and take home. Change it to match your school's rules, and ask your school whether it already has its own form.",h:head("Shop safety agreement")+parts(AGREE)}},
@@ -113,11 +115,11 @@ const PAPER={
       +sec("Sign off when",list(l.done))+sec("Words to know",(l.words||[]).length?`<ul>${l.words.map(w=>`<li><b>${esc(w.w)}</b>${w.d?": "+esc(w.d):""}</li>`).join("")}</ul>`:"")+sec("Watch for",list(l.watch))+sec("If someone's stuck",l.help?`<p>${esc(l.help)}</p>`:"")+sec("Done early",l.early?`<p>${esc(l.early)}</p>`:"")+sec("For older or returning students",l.up?`<p>${esc(l.up)}</p>`:"")+sec("Code",l.code?`<p>${esc(l.code)}</p>`:"")}},
   plan(){const c=cls(),y=yr(c.id),left=classDays(c.id),rows=planRows(c.id,left);return{t:"Plan for the rest of the year",use:"This is the plan as it stands today. It changes as you teach.",h:head("Plan for the rest of the year",isEx()?"":esc(c.name))+(y.end?`<p>${plural(left.length,"class day")} left. The last day is ${fmt(y.end)}.</p>`:"")
     +table(["When","Lesson","Days"],rows.map(x=>[`<td>${x.a?span(x.a,x.b):"No room"}</td>`,`<td>${esc(x.title)}${x.review?" (review)":""}</td>`,`<td>${x.n}</td>`]),"nr")}},
-  guide(){return{t:"The lesson list",use:"All ten steps, for your binder, your principal or an advisory board.",h:head("From zero to a first job","Electrical shop")+STEPS.map((s,i)=>`<h2>${i+1}. ${esc(s.name)}</h2><p>After this they can: ${esc(low(s.can))}</p><ul>${SEQ.filter(l=>l.unit===s.name).map(l=>`<li><b>${esc(l.title)}</b>${extra(l)?" (extra)":""}. ${esc(dot(l.goal))}</li>`).join("")}</ul>`).join("")}}
+  guide(p){const cur=p.what||String(seen(S.ready&&!isEx()?cls():null)),ys=cur==="all"?YEARS:[+cur];return{t:"The lesson list",use:"For your binder, your principal or an advisory board.",pick:YEARS.length>1?[...YEARS.map(y=>[String(y),"Year "+y]),["all","All of it"]]:null,cur,h:ys.map(y=>head("Year "+y+": "+COURSE[y].t,"Electrical shop")+`<p>${esc(COURSE[y].d)}</p>`+stepsIn(y).map((s,i)=>`<h2>${i+1}. ${esc(s.name)}</h2><p>After this they can: ${esc(low(s.can))}</p><ul>${SEQ.filter(l=>l.unit===s.name).map(l=>`<li><b>${esc(l.title)}</b>${extra(l)?" (extra)":""}. ${esc(dot(l.goal))}</li>`).join("")}</ul>`).join("")).join("")}}
 };
 function skillsPage(s){
   const on=k=>s.skills&&s.skills[k.id]&&s.skills[k.id].s===2,when=k=>s.skills[k.id].d?`, ${pd(s.skills[k.id].d).toLocaleDateString("en-US",{month:"short",year:"numeric"})}`:"",wip=SKILLS.filter(k=>s.skills&&s.skills[k.id]&&s.skills[k.id].s===1);
-  const groups=[["Safety",SAFETY],...STEPS.map(u=>[u.name,SKILLS.filter(k=>stepOf(k)===u.name)])].map(([n,a])=>[n,a.filter(on)]).filter(g=>g[1].length);
+  const groups=[["Safety",SAFETY],...STEPS.map(u=>[YEARS.length>1?"Year "+u.yr+": "+u.name:u.name,SKILLS.filter(k=>stepOf(k)===u.name)])].map(([n,a])=>[n,a.filter(on)]).filter(g=>g[1].length);
   return head(s.name,"Shop skills list")+`<p>These are electrical skills this student has shown in the shop, checked by the teacher.</p>`+(groups.length?`<div class="cols">${groups.map(([n,a])=>`<div style="break-inside:avoid"><h3>${esc(n)}</h3><ul>${a.map(k=>`<li>${esc(k.name)}${when(k)}</li>`).join("")}</ul></div>`).join("")}</div>`:`<p>Nothing signed off yet.</p>`)
     +(wip.length?`<h3>Still practicing</h3><p>${esc(wip.map(k=>k.name).join(", "))}</p>`:"")+`<div style="margin-top:22pt">${fill(["Teacher","Date"])}</div>`}
 const stepOf=k=>(LESSONS.find(l=>l.skill===k.id)||{}).unit;
@@ -128,7 +130,7 @@ function vPaper(){
   return`<div class="stack noprint" style="margin-bottom:24px"><div><button class="btn bare back" data-a="unpaper" data-k="unpaper">${ic("back")}Back</button></div><h1>${esc(x.t)}</h1><p>${esc(x.use||"")}</p>
   <div class="row">${pr?`<button class="btn go" data-a="print" data-k="print">Print</button>`:sv?`<button class="btn go" data-a="saveprint" data-k="print">Save to print</button>`:""}${x.key?`<button class="btn" data-a="pkey" data-k="pkey" aria-pressed="${!!p.key}">${p.key?"Hide the answers":"Show the answers"}</button>`:""}<button class="btn" data-a="pcopy" data-k="pcopy">Copy</button>${x.also?`<button class="btn" data-a="paper" data-p="${x.also[0]}" data-id="${esc(p.id)}">${x.also[1]}</button>`:""}
     ${x.ver?seg("ver",VER.map((v,i)=>[i,"Version "+v]),p.ver||0):""}${x.part?seg("whole",[[0,"Taught so far"],[1,"Whole step"]],p.whole||0):""}${x.week?`<button class="btn" data-a="pset" data-n="wk" data-v="${x.week[0]-1}" data-k="wk0">${ic("back")}Week before</button><button class="btn" data-a="pset" data-n="wk" data-v="${x.week[0]+1}" data-k="wk1">Week after${ic("right")}</button>`:""}</div>
-  ${x.pick&&x.pick.length>1?`<div class="chips" role="group" aria-label="Which one">${x.pick.map(([v,t])=>`<button class="chip cls" data-a="pset" data-n="what" data-v="${v}" data-k="pw${v}" aria-pressed="${v===x.cur}">${esc(t)}</button>`).join("")}</div>`:""}
+  ${x.pick&&x.pick.length>6?`<label class="field" style="max-width:420px"><span>Which one</span><select data-c="what" data-k="pwhat" style="width:100%">${[...new Set(x.pick.map(z=>z[2]||""))].map(g=>`<optgroup label="${esc(g)}">${x.pick.filter(z=>(z[2]||"")===g).map(([v,t])=>`<option value="${v}"${v===x.cur?" selected":""}>${esc(t)}</option>`).join("")}</optgroup>`).join("")}</select></label>`:x.pick&&x.pick.length>1?`<div class="chips" role="group" aria-label="Which one">${x.pick.map(([v,t])=>`<button class="chip cls" data-a="pset" data-n="what" data-v="${v}" data-k="pw${v}" aria-pressed="${v===x.cur}">${esc(t)}</button>`).join("")}</div>`:""}
   ${sv?`<p class="small soft">Saves a page you can open in any browser and print.</p>`:""}</div>
   <article class="paper" id="paper" aria-label="${esc(x.t)}">${x.h}</article>`}
 async function savePrint(){

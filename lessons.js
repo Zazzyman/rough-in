@@ -45,7 +45,12 @@ const STEPS=[
   {name:"Plans and the code book",can:"Read a floor plan, write the material list, and look up a rule."},
   {name:"Troubleshooting",can:"Track down a simple fault in order and explain what they found."},
   {name:"Ready for work",can:"Walk onto a first job with a résumé, a safety card, and a plan for what comes after graduation."}];
-const UNITS=["Your lessons",...STEPS.map(s=>s.name),"Starting mid-year","Any day"];
+/* The course runs three years, ten steps a year. Everything in this file is Year 1.
+   year2.js and year3.js add their own steps, skills, lessons and questions, marked yr:2 and yr:3. */
+STEPS.forEach(s=>{s.yr=1});
+const COURSE={1:{t:"From zero to a first job",d:"Safety, tools, house wiring, pipe and a first job."},
+  2:{t:"Bigger jobs",d:"Services, commercial work, big wire and motors."},
+  3:{t:"Ready for the trade",d:"Power, controls, running a job, and what comes after graduation."}};
 
 const LESSONS=[
 {id:"l-back",unit:"Starting mid-year",skill:"",title:"First day back",goal:"Get back into shop habits after a break.",
@@ -1366,4 +1371,4 @@ const LESSONS=[
 
 const JOBS=["Count tools back into the crib","Sweep the floor","Scrap wire to the copper bin","Clear and wipe the benches","Stack benders, ladders and material","Walk the room and report to the teacher"];
 /* Length of each video in seconds. */
-const VIDEOS={shock:53,dead:52,ladder:54,tape:48,volts:43,circuit:49,series:43,meter:48,watts:44,split:48,wire:47,boxes:53,nm:47,makeup:45,fill:48,recep:45,switch:50,threeway:50,gfci:47,service:52,breaker:48,ground:50,stub:47,offset:49,pull:45,print:45,fault:50,first:46,emerg:54,belt:53,math:53,parts:54,power:57,anchor:49,mc:45,light:45,panel:56,three:46,pvc:46,outlet:55,walk:31,ppe:39,lift:35,level:41,cords:43,magnet:36,drop:43,spacing:41,inspect:41,oldwork:43,half:42,dimmer:42,fan:42,ev:36,backup:38,solar:38,strut:42,flex:42,grid:39,trip:39,trace:36,comm:35,fourway:38,v240:32,low:38,room:33,shared:40,load:32,saddle:37,cfill:39,runpipe:35,motor:38,count:31,code:36,sched:37,open:35,customer:25,osha:29,resume:25,talk:28,paths:39,etest:31,pay:26,mock:26,final:24};
+const VIDEOS={shock:53,dead:52,ladder:54,tape:48,volts:43,circuit:49,series:43,meter:48,watts:44,split:48,wire:47,boxes:53,nm:47,makeup:45,fill:48,recep:45,switch:50,threeway:50,gfci:47,service:52,breaker:48,ground:50,stub:47,offset:49,pull:45,print:45,fault:50,first:46,emerg:54,belt:53,math:53,parts:54,power:57,anchor:49,mc:45,light:45,panel:56,three:46,pvc:46,outlet:55,walk:31,ppe:39,lift:35,level:41,cords:43,magnet:36,drop:43,spacing:41,inspect:41,oldwork:43,half:42,dimmer:42,fan:42,ev:36,backup:38,solar:38,strut:42,flex:42,grid:39,trip:39,trace:36,comm:35,fourway:38,v240:32,low:38,room:33,shared:40,load:32,saddle:37,cfill:39,runpipe:35,motor:38,count:31,code:36,sched:37,open:35,customer:25,osha:29,resume:25,talk:28,paths:39,etest:31,pay:26,mock:26,final:24,jha:26,grouplock:33,arc:30,heights:28,sine:29,combo:33,kva:27,three2:27,svcload:29,svcbuild:32,electrode:31,subpanel:27,fourpoint:30,parallel:29,rigid:25,pullbox:29,derate:31,torque:32,bigpull:28,tray:28,v277:26,controls:25,exit:25,commrec:27,drawset:27,layout:28,trades:24,asbuilt:25,plate:33,relay:24,ladderd:28,starter:28,cpanel:28,halfsplit:28,clamp:24,megger:23,nuisance:30,crew:23,summer:34,store:29,test2:21,toolbox:21,permit:22,trench:26,rubber:25,pf:28,wyedelta:27,aic:26,sds:26,fuse:24,motorsize:27,reverse:22,timers:24,vfd:25,plc:24,firealarm:25,data:25,fiber:24,access:23,pvstring:23,battery:24,ats:24,fleet:22,pool:24,hazloc:27,health:22,nema:27,index:23,wiresize:28,commload:24,exam:22,lostphase:25,controlfault:21,thermal:26,report:22,permitnj:23,bid:22,schedule:21,closeout:21,portfolio:21,apply:23,license:26,money:24,teach:24,capstone:22,final3:23};
