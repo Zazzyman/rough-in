@@ -3,7 +3,7 @@
    With a connection, the newest page is used. Without one, or on a very slow one, the kept page opens. Either way, code of this version comes from the kept set,
    because the site only has the newest code, whatever number is asked for.
    Videos are too big to keep, so they always need internet. */
-const V=17,BOX="rough-in-v"+V,MORE="rough-in-more",WAIT=4000;
+const V=18,BOX="rough-in-v"+V,MORE="rough-in-more",WAIT=4000;
 const PAGES=["index.html","student.html"],CODE=["look.css","show.js","lessons.js","captions.js","checks.js","year2.js","year3.js","sheets.js","sheets2.js","sheets3.js","kit.js","calcs.js","bench.js","bench2.js","paper.js","quiz.js","app.js","records.js","course.js","shop.js","stations.js","setup.js","student.js"],OTHER=["app.webmanifest","student.webmanifest","icons/icon-192.png","icons/touch-180.png"];
 const FILES=[...PAGES,...CODE.map(f=>f+"?v="+V),...OTHER];
 const FONTS=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;

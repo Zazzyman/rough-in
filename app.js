@@ -115,7 +115,7 @@ function endYear(){const d=new Date();return d.getMonth()>4?d.getFullYear()+1:d.
   [4,5,6,7,8].forEach((n,j)=>{const w=pd(ago(n)).getDay();if(w%6)EX.set("day_"+c+"_"+ago(n),{t:"day",cls:c,date:ago(n),lesson:j<2?"l-recep":"l-makeup",done:true,more:j!==0&&j!==2,absent:j===1?["ex_s4"]:j===3?["ex_s11","ex_s2"]:[],late:j===2?["ex_s8"]:[]})});
   EX.set("ex_o0",{t:"out",cls:c,stu:"ex_s2",item:"Meter 4",date:today(),at:Date.now()-36e5});
   const st={},at=Date.now()-40*864e5;LESSONS.slice(0,LESSONS.findIndex(l=>l.id==="l-switch")).map(l=>l.id).forEach(k=>st[k]={s:k==="l-fill"?"shaky":"done",at});
-  const y=endYear();EX.set("year_"+c,{t:"year",v:2,cls:c,mid:true,st,back:"",end:y+"-06-04",meets:[1,2,3,4,5],off:[{name:"Spring break",from:y+"-04-12",to:y+"-04-16"}],pace:1.5});
+  const y=endYear();EX.set("year_"+c,{t:"year",v:9,cls:c,mid:true,st,back:"",end:y+"-06-04",meets:[1,2,3,4,5],off:[{name:"Spring break",from:y+"-04-12",to:y+"-04-16"}],pace:1.5});
 })();
 
 /* ================= VIEW STATE ================= */
@@ -145,7 +145,9 @@ const taught=d=>!!d.lesson&&(!d.plan||!!d.done);
 function replan(c,from,to){ // days off were added or removed, so look again at what was only picked on those dates
   all("day").filter(d=>d.cls===c&&d.only&&!d.done&&d.date>=from&&d.date<=to&&d.date<=today()).forEach(d=>{const plan=!meetsOn(c,d.date);if(plan!==!!d.plan)put(d.id,{...d,plan})})}
 function settle(){ // versions 15 and 16 worked it out again every time. Decide it once for the days they saved
-  for(const[id,d]of[...S.docs])if(d.t==="day"&&d.plan&&d.only===undefined&&!d.done)put(id,{...d,plan:!meetsOn(d.cls,d.date),only:true},true)}
+  for(const[id,d]of[...S.docs])if(d.t==="day"&&d.plan&&d.only===undefined&&!d.done)put(id,{...d,plan:!meetsOn(d.cls,d.date),only:true},true);
+  // a class that hasn't started yet gets every lesson, and that shouldn't change once it does start
+  for(const[id,d]of[...S.docs])if(d.t==="year"&&d.v>=2&&d.v<BATCH&&!begun(d.cls))put(id,{...d,v:BATCH},true)}
 /* since: a student's first day in the class they're in now. sinceBy: the same for classes they were in before, and away: the days they were out of them */
 function moveTo(s,to){const by={...s.sinceBy,[s.cls]:s.since||""},T=today();
   return{since:to in by?by[to]:T,sinceBy:by,away:[...(s.away||[]).map(a=>a.cls===to&&!a.to?{...a,to:T}:a),{cls:s.cls,from:T,to:""}].filter(a=>a.from!==a.to)}}
@@ -162,14 +164,15 @@ const extra=l=>!!l&&!l.core&&!!stepNo(l.unit);
 const GAP=45*864e5; // a longer break than this is a summer, so a half-finished lesson starts over
 const YR={mid:false,st:{},skip:[],days:{},extra:[],off:[],meets:[1,2,3,4,5],alt:false,pace:1.5,back:"",end:"",order:null};
 const yr=c=>({...YR,...(get("year_"+c)||{})});
-const setYr=(c,o)=>put("year_"+c,{...yr(c),...(oldPlan(c)?{}:{v:2}),...o,t:"year",cls:c});
-/* Lessons added after the app first went out are marked since:2. A class that was already under way keeps its plan
-   as it was, and the teacher picks which of the new ones to add. A year with v:2 has been through that. */
-const ADDED=SEQ.filter(l=>l.since);
-function oldPlan(c){const y=get("year_"+c);if(y&&y.v>=2)return false;if(HC["p"+c]!==undefined)return HC["p"+c];
-  return HC["p"+c]=!!(y&&(Object.keys(y.st||{}).length||y.order||(y.skip||[]).length||Object.keys(y.days||{}).length))||all("day").some(d=>d.cls===c&&d.lesson)}
-const isNew=(c,l)=>!!(l&&l.since)&&oldPlan(c)&&state(c,l.id)==="no";
-const newFor=c=>lvl(c)===1&&oldPlan(c)?ADDED.filter(l=>state(c,l.id)==="no").length:0;
+const setYr=(c,o)=>put("year_"+c,{...yr(c),...(oldPlan(c)?{}:{v:BATCH}),...o,t:"year",cls:c});
+/* Lessons added after the app first went out are marked since:2 or since:3, one number for each batch. A class that was already under way
+   keeps its plan as it was, and the teacher picks which of the new ones to add. The v in a year says which batches it has been through. */
+const BATCH=3;
+const begun=c=>{const y=get("year_"+c);return!!(y&&(Object.keys(y.st||{}).length||y.order||(y.skip||[]).length||Object.keys(y.days||{}).length))||all("day").some(d=>d.cls===c&&d.lesson)};
+function batch(c){const y=get("year_"+c),v=y&&y.v>=2?y.v:1;if(v>=BATCH)return v;const k="p"+c;if(HC[k]===undefined)HC[k]=begun(c);return HC[k]?v:BATCH}
+const oldPlan=c=>batch(c)<BATCH;
+const isNew=(c,l)=>!!(l&&l.since)&&l.since>batch(c)&&state(c,l.id)==="no";
+const newOnes=c=>oldPlan(c)?seqOf(c).filter(l=>isNew(c,l)):[],newFor=c=>newOnes(c).length;
 /* a step's lamp: 0 not started, 1 partway, 2 every first-job lesson in it is taught or left out */
 function stepLit(c,i){const y=yr(c),a=SEQ.filter(l=>l.unit===STEPS[i].name&&!isNew(c,l)),x=a.map(l=>state(c,l.id));if(x.every(z=>z==="no"))return 0;
   return a.every((l,j)=>!l.core||x[j]==="done"||y.skip.includes(l.id))&&x.includes("done")?2:1}
@@ -561,7 +564,7 @@ const DLG={
     extra:c?`<button type="button" class="btn bare danger" data-a="delcls" data-id="${esc(c.id)}">Delete class</button>`:"",
     save(f){const name=f.name.trim();if(!name)return"Give the class a name.";if((f.start||f.end)&&!(hm(f.end)-hm(f.start)>=20))return"Fill in both times, with the end at least 20 minutes after the start. Or leave both blank.";
       const id=c?c.id:uid("c");const lv=+f.level||1;put(id,{...(c&&get(c.id)||c||{}),t:"class",name,start:f.start,end:f.end,...(c?{}:{level:lv})},true);if(c&&(lv!==lvl(c)||!c.level))setLevel(id,lv,true);V.yr=0;
-      if(!c){lines(f.names).forEach(n=>put(uid("s"),{t:"stu",cls:id,name:n,goal:"",helps:"",skills:{}},true));put("year_"+id,{t:"year",cls:id,mid:f.when==="mid",v:2},true);R=null;saveRun();if(f.when==="mid"){V.tab="year";hash();top0()}}
+      if(!c){lines(f.names).forEach(n=>put(uid("s"),{t:"stu",cls:id,name:n,goal:"",helps:"",skills:{}},true));put("year_"+id,{t:"year",cls:id,mid:f.when==="mid",v:BATCH},true);R=null;saveRun();if(f.when==="mid"){V.tab="year";hash();top0()}}
       V.cls=id;V.stu="";saveView();toast(c?"Class saved":f.when==="mid"?"Class created. Now mark what you've taught.":"Class created")}}},
   addstu(){return{title:"Add students",go:"Add",body:inp("names","Names, one per line","",{area:1,rows:8,ph:"Maria G.\nDevon T.",hint:"Paste from your roster. First name and last initial is enough."}),
     save(f){const a=lines(f.names);if(!a.length)return"Type at least one name.";const c=cls(),late=metDays(c.id).some(d=>d.date<today())?{since:today()}:{};a.forEach(n=>put(uid("s"),{t:"stu",cls:c.id,name:n,goal:"",helps:"",skills:{},...late}));toast(plural(a.length,"student")+" added")}}},
@@ -612,8 +615,8 @@ const DLG={
     save(f){restore(f.how==="swap")}}},
   checkout(){const c=cls(),ss=studs(c.id),d=day(c.id),had=[...new Set([...all("out").map(o=>o.item),"Meter","Fish tape","Hand bender","Drill","Hole saw kit","Impact driver","Level","Cable stripper","Non-contact tester","Ladder"])];return{title:"Sign out a tool",go:"Sign it out",body:`<label class="field"><span>Who has it</span><select name="stu" id="f-stu" style="width:100%">${ss.filter(s=>!d.absent.includes(s.id)).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("")}</select></label><label class="field"><span>Tool</span><input type="text" name="item" id="f-item" list="toolnames" placeholder="Meter 4" autocomplete="off"><datalist id="toolnames">${had.map(x=>`<option value="${esc(x)}">`).join("")}</datalist><small>If your tools are numbered, add the number.</small></label>`,
     save(f){if(!f.item.trim())return"Say which tool.";if(!f.stu)return"Nobody is marked here today.";put(uid("o"),{t:"out",cls:c.id,stu:f.stu,item:f.item.trim(),date:today(),at:Date.now()});toast(f.item.trim()+" is signed out to "+first(get(f.stu).name))}}},
-  newones(){const c=cls().id,a=ADDED.filter(l=>state(c,l.id)==="no");return{title:plural(a.length,"new lesson"),wide:1,go:"Update my plan",body:`<p>The checked ones go into your plan, each in its own step. The main ones are checked already. You can add the rest later from the Year page.</p>${STEPS.map((s,i)=>{const b=a.filter(l=>l.unit===s.name);return b.length?`<div><h3>${i+1}. ${esc(s.name)}</h3>${b.map(l=>`<label class="check"><input type="checkbox" name="n_${l.id}" id="f-n_${l.id}"${l.core?" checked":""}><span><b>${esc(l.title)}</b>${l.core?` <span class="tag">Main lesson</span>`:""}<br><span class="small soft">${esc(l.goal)}</span></span></label>`).join("")}</div>`:""}).join("")}`,
-    save(f){const y=get("year_"+c)||{t:"year",cls:c},out=a.filter(l=>!f["n_"+l.id]).map(l=>l.id),n=a.length-out.length;put("year_"+c,{...yr(c),t:"year",cls:c,v:2,skip:[...new Set([...yr(c).skip,...out])]});toast(n?plural(n,"lesson")+" added to your plan":"Your plan stays as it was",()=>put("year_"+c,y))}}},
+  newones(){const c=cls().id,a=newOnes(c);return{title:plural(a.length,"new lesson"),wide:1,go:"Update my plan",body:`<p>The checked ones go into your plan, each in its own step. The main ones are checked already. You can add the rest later from the Year page.</p>${STEPS.map(s=>{const b=a.filter(l=>l.unit===s.name);return b.length?`<div><h3>${stepNo(s.name)}. ${esc(s.name)}</h3>${b.map(l=>`<label class="check"><input type="checkbox" name="n_${l.id}" id="f-n_${l.id}"${l.core?" checked":""}><span><b>${esc(l.title)}</b>${l.core?` <span class="tag">Main lesson</span>`:""}<br><span class="small soft">${esc(l.goal)}</span></span></label>`).join("")}</div>`:""}).join("")}`,
+    save(f){const y=get("year_"+c)||{t:"year",cls:c},out=a.filter(l=>!f["n_"+l.id]).map(l=>l.id),n=a.length-out.length;put("year_"+c,{...yr(c),t:"year",cls:c,v:BATCH,skip:[...new Set([...yr(c).skip,...out])]});toast(n?plural(n,"lesson")+" added to your plan":"Your plan stays as it was",()=>put("year_"+c,y))}}},
   dates(){const c=cls(),y=yr(c.id);return{title:"Dates for "+c.name,go:"Save dates",body:`<div class="two">${inp("back","Next class",y.back||guessBack(),{type:"date"})}${inp("end","Last day of school",y.end,{type:"date"})}</div><div class="stack tight"><b>Days this class meets</b><div class="radio">${[1,2,3,4,5].map(i=>`<label><input type="checkbox" name="m${i}" id="f-m${i}"${y.meets.includes(i)?" checked":""}>${DOW[i]}</label>`).join("")}</div><label class="check"><input type="checkbox" name="alt" id="f-alt"${y.alt?" checked":""}><span>We alternate days (A/B), so I see this class every other school day.</span></label></div>`,
     save(f){const m=[1,2,3,4,5].filter(i=>f["m"+i]);if(!m.length)return"Pick at least one day the class meets.";if(!f.end)return"Add the last day of school. A close guess is fine.";if(f.end<(f.back||today()))return"The last day has to come after the next class.";
       if(f.end>ago(-450))return"That last day is more than a year away. Check the year.";setYr(c.id,{back:f.back,end:f.end,meets:m,alt:f.alt});replan(c.id,today(),today());toast("Dates saved")}}},
@@ -647,10 +650,10 @@ const DLG={
       const at=Date.now();let firstId="";
       const again=(c,o)=>studs(c.id).forEach(s=>{const sk={...s.skills},was={};SAFETY.forEach(k=>{if(sk[k.id]){was[k.id]=sk[k.id];delete sk[k.id]}});put(s.id,{...s,...o(s),skills:sk,before:[...(s.before||[]),{level:slv(s),safety:was}]},true)});
       go.forEach(c=>{if(how(c)==="up"){firstId=firstId||c.id;const y=yr(c.id),n=lvl(c)+1,st={...y.st};seqOf(c).forEach(l=>{const x=state(c.id,l.id);if(x!=="no")st[l.id]={s:x==="shaky"?"shaky":"done",at}});
-          put(c.id,{...c,level:n,from:today()},true);put("year_"+c.id,{t:"year",cls:c.id,v:2,mid:false,st,extra:y.extra.filter(e=>e.past),meets:y.meets,alt:y.alt},true);
+          put(c.id,{...c,level:n,from:today()},true);put("year_"+c.id,{t:"year",cls:c.id,v:BATCH,mid:false,st,extra:y.extra.filter(e=>e.past),meets:y.meets,alt:y.alt},true);
           again(c,s=>s.level?{level:YEARS.includes(s.level+1)?s.level+1:s.level}:{});return}
         if(how(c)==="same"){firstId=firstId||c.id;put(c.id,{...c,from:today()},true);const y=yr(c.id);put("year_"+c.id,{t:"year",cls:c.id,mid:true,st:{...y.st,"l-back":{s:"no",at},"l-check":{s:"no",at}},extra:y.extra.filter(e=>e.past||state(c.id,e.id)==="no"),meets:y.meets,alt:y.alt,pace:y.pace,...(y.v?{v:y.v}:{})},true);again(c,()=>({}));return}
-        const id=uid("c");firstId=firstId||id;put(id,{t:"class",name:c.name,start:c.start,end:c.end,level:lvl(c)},true);put("year_"+id,{t:"year",cls:id,mid:false,v:2},true)});
+        const id=uid("c");firstId=firstId||id;put(id,{t:"class",name:c.name,start:c.start,end:c.end,level:lvl(c)},true);put("year_"+id,{t:"year",cls:id,mid:false,v:BATCH},true)});
       out.forEach(c=>{if(f.old==="del")wipe(c.id);else put(c.id,{...c,archived:true,year:schoolYear(lastDay(c.id))},true)});
       const same=how(go[0])!=="new";R=null;saveRun();V.yr=0;V.cls=firstId;V.stu="";V.tab=same?"year":"students";saveView();hash();top0();toast(same?"New year started. Set your new dates.":"New year started. Add your new students.")}}}
 };

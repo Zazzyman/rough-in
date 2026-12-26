@@ -61,6 +61,11 @@ const CHECKS={
 ["Which cable is made to be buried in a yard?","UF","NM","Data cable","NM is for dry places inside."],
 ["What does a mud ring do?","Brings a metal box flush with the wall","Keeps mud out of the box","Holds pipe to the wall","It fills the space the drywall takes up."],
 ["You're running EMT outside. Which fitting?","Raintight compression","Indoor set-screw","Any fitting, with tape","The label has to say it's for wet places."]],
+"n-label":[
+["What does a UL or ETL mark tell you?","A lab tested that kind of part","The part was made this year","The part works on any voltage","It's the first thing an inspector looks for."],
+["The instructions and your habit don't match. Which wins?","The instructions","Your habit","Whichever is faster","The code says to follow them for a listed part."],
+["A light is marked for dry places only. Where can it go?","A hallway ceiling","A shower ceiling","An open porch","Water gets into it anywhere else."],
+["You find a breaker with no label at all. What do you do?","Leave it out of the job","Use it on a small circuit","Test it once, then use it","You can't tell what it's rated for."]],
 "n-power":[
 ["What do you do before you change a bit?","Take the battery out","Put gloves on","Hold the trigger lightly","A drill can't start with no battery in it."],
 ["Why no gloves near a spinning bit?","The bit can grab the glove and your hand","Gloves make the drill too hot","Gloves slip off","It happens faster than you can let go."],
@@ -216,6 +221,31 @@ const CHECKS={
 ["Can data cable share an open box with 120 volt wiring?","No","Yes","Yes, if you tape it","Keep power and low voltage apart."],
 ["How far do you untwist data pairs?","As little as you can","About 6 inches","All the way to the jacket","The twist is what keeps the signal clean."],
 ["One hardwired smoke alarm goes off. What should the others do?","Sound too","Stay quiet","Turn off","The extra wire ties them together."]],
+"n-bath":[
+["How close to a bathroom sink does a receptacle have to be?","Within 3 feet","Within 6 feet","Within 12 feet","Measured from the edge of the sink."],
+["What size circuit feeds bathroom receptacles?","20 amps","15 amps","30 amps","A hair dryer alone can pull 15."],
+["Can you hang a paddle fan right over a bathtub?","No, it needs 8 feet of height or 3 feet to the side","Yes, if it has a switch by the door","Yes, once it's on a GFCI circuit","Someone standing in the tub could reach it."],
+["The bathroom circuit also feeds a second bathroom. What can be on it?","Receptacles only","The lights and fan in both","A heater in one of them","Only a circuit for one bathroom can do more."]],
+"n-kitchen":[
+["How many 20 amp circuits does a kitchen need for its counters?","At least two","One","At least five","Toasters and coffee makers pull a lot."],
+["What can't go on a kitchen counter circuit?","The ceiling lights","The dining room receptacles","The pantry receptacle","Keep the lights on a different one."],
+["You're wiring an island and the owner wants a receptacle. Where can it go?","On or above the counter","On the side, a foot below the top","Inside a drawer by the sink","A cord hanging off the side can pull a hot pot onto a child."],
+["Which kitchen receptacles need GFCI protection?","All of them","Only the ones by the sink","None if there's AFCI","That's new in the 2023 code."]],
+"n-outside":[
+["What does WR on a receptacle mean?","It's made for sun, cold and rain","It's made for a workroom","It's wired in reverse","Outside receptacles have to be marked WR."],
+["Which cover does an outside receptacle need where rain can hit it?","One that keeps rain out with a cord plugged in","A flat metal plate with a gasket","A flap that shuts once the cord is out","Cords stay plugged in outside for days."],
+["Where do you leave a gap in the sealant around an outside box?","At the bottom","At the top","Nowhere","Water needs a way out."],
+["How many outside receptacles does a house need at ground level?","One in front and one in back","One anywhere","One on each corner","Decks and porches need their own too."]],
+"n-bell":[
+["What does a doorbell transformer do?","Turns 120 volts into about 16","Turns 16 volts into 120","Stores power for the chime","The button and chime run on the low side."],
+["On a thermostat, what is R?","The 24 volt power","The return air fan","The ground wire","W is heat, Y is cooling, G is the fan."],
+["Where can doorbell wire never go?","In a box with power wires","Through a stud","Near the front door","If they touch, the button could be live at 120."],
+["A smart thermostat keeps losing power. What's often missing?","The C wire","A bigger breaker","A ground rod","C gives it power all the time."]],
+"n-finish":[
+["When is a plate on right?","Flush, straight and snug","As tight as it will go","Once the paint is dry","Too tight and it cracks."],
+["How do you check a GFCI when the room is finished?","Press TEST and see what goes dead","Look for the green light","Plug in a lamp and leave it","Everything after it should go dead too."],
+["What can a plug tester miss?","A neutral and ground joined in the box","An open hot wire","A hot and neutral swapped","Use a meter and look in the box."],
+["The hole in the drywall is 1/2 inch bigger than the box. What now?","Fill the gap","Use a bigger plate and leave it","Nothing, the plate hides it","1/8 inch is the most the code allows."]],
 "p-room":[
 ["What has to happen before devices go in?","The rough-in inspection","The power gets turned on","The final test","Once it's covered, nobody can see the mistakes."],
 ["What comes right after layout?","Setting boxes","Putting in devices","Testing","Layout, boxes, cable, make-up, inspection, devices, test."],
@@ -245,6 +275,11 @@ const CHECKS={
 ["Both hots are on the same leg by mistake, at 10 and 6 amps. What does the neutral carry?","16 amps","4 amps","0 amps","Same leg: it carries the total and can overheat."],
 ["Two circuits share one neutral. How should their breakers open?","Together","One at a time","It doesn't matter","Otherwise one hot is still live in the box."],
 ["How do you connect a shared neutral at a receptacle?","With a pigtail","Through the two silver screws","On the green screw","Taking out the receptacle must not open the neutral."]],
+"n-surge":[
+["What does a surge protector do when the voltage jumps?","Sends the extra to ground","Turns off the main breaker","Stores it for later","That's why it needs good grounding."],
+["Where does a whole-house surge protector go?","In the service equipment or next to it","At the last receptacle on a circuit","Behind the TV and computer","It protects everything after it."],
+["How should its wires look?","Short and straight","Long, with a neat coil","Wrapped around the neutral bar","Extra length makes it work worse."],
+["The light on a surge protector is off and its breaker is on. What do you do?","Replace it","Press the light to reset it","Wait for the next storm","They wear out."]],
 "n-load":[
 ["1,800 square feet at 3 volt-amps each. How much general lighting load?","5,400 volt-amps","600 volt-amps","1,803 volt-amps","Square feet × 3."],
 ["The math says 3.1 circuits. How many do you run?","4","3","2","Always round up."],
@@ -364,6 +399,11 @@ const CHECKS={
 ["Three receptacles are dead and the breaker is on. What do you check first?","A tripped GFCI that feeds them","The meter outside","The wire in the walls","It could be around the corner or in another room."],
 ["Which two boxes are the likely spots for the fault?","The last one that works and the first dead one","The two closest to the panel","The two farthest apart","The break is somewhere between them."],
 ["What do you do before you leave a service call?","Test it, clean up and explain what you did","Turn the breaker off so nothing else happens","Ask for payment and leave the trash in a bag","And check the rest of the circuit."]],
+"n-oldhouse":[
+["What's missing from knob and tube wiring?","A ground wire","A neutral wire","Any insulation","It's just a hot and a neutral."],
+["Why can't you bury knob and tube in insulation?","It needs air to stay cool","Insulation carries current","Mice would eat it","It was made to hang in open air."],
+["There's no ground in the box. Which one can you put in?","A GFCI marked \"No Equipment Ground\"","A regular three-prong receptacle","A three-prong with neutral tied to ground","The GFCI still trips and protects people."],
+["Why is small aluminum wire a problem?","It loosens and overheats at the screws","It carries too much current","It rusts through in a year","It takes connectors made for aluminum."]],
 "n-trace":[
 ["Which breaker label is best?","Kitchen, counter left of the sink","Baby's room and the old office","Some plugs on the first floor","Say where it is and what it feeds."],
 ["What do you write next to a breaker that feeds nothing?","Spare","Nothing","Unknown","Then nobody wonders about it later."],

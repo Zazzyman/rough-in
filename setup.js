@@ -45,7 +45,7 @@ function wizSave(){ // make the class, its students and its year
   put(id,{t:"class",name:W.name.trim(),start:W.start,end:W.end,level:+W.level||1},true);V.yr=0;
   const skills=W.mid&&W.safe?Object.fromEntries(SAFETY.map(k=>[k.id,{s:2,d:""}])):{};
   lines(W.names).forEach(x=>put(uid("s"),{t:"stu",cls:id,name:x,goal:"",helps:"",skills},true));
-  put("year_"+id,{...YR,t:"year",cls:id,v:2,mid:!!W.mid,st,back:W.back,end:W.last,meets:W.meets,alt:W.alt},true);
+  put("year_"+id,{...YR,t:"year",cls:id,v:BATCH,mid:!!W.mid,st,back:W.back,end:W.last,meets:W.meets,alt:W.alt},true);
   R=null;saveRun();V.cls=id;V.stu="";V.les="";V.paper=null;saveView();lsSet("roughin.setup",null);W.cls=id;
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch{}
   if(!lsGet("roughin.backup"))lsSet("roughin.backup",today())}

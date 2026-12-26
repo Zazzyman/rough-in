@@ -257,3 +257,64 @@ Object.assign(SHEETS,{
   {t:["Station","What gets checked","Points","Pass?"],r:[["1. Toolbox talk","One hazard □ a real story □ showed it □ asked two questions □ one thing to do today","",""],["2. Gloves and meter","Class and date □ air test □ leather on top □ right CAT for the job □ live, dead, live","",""],["3. Size a motor","Table amps □ wire □ breaker □ overload from the plate □ disconnect","",""],["4. Forward and reverse","Starts and holds both ways □ closed contact from each side □ bar between them □ stop works □ overload drops it","",""],["5. Transformer","Dead and tested □ jumper in one place □ bonding wire □ electrode wire □ torqued","",""],["6. Fire alarm loop","In line □ resistor at the end □ trouble shows □ alarm shows □ back to normal","",""],["7. Size a wire","Time on □ breaker □ 75 degree column □ crowding □ length","",""],["8. Control fault","Read the drawing first □ control power checked □ five readings or fewer □ found it □ said why","",""]]},
   {l:2,s:"What I'd fix with five more minutes:"},{f:["Retry date","Signed"]}]}
 });
+
+/* ---- more lessons, third batch ---- */
+/* Two made-up trip curves on one chart. Both scales jump by tens: 10 to 10,000 amps, 0.01 to 1,000 seconds. */
+function TRIP(){
+  const X=a=>90+(Math.log10(a)-1)*180,Y=t=>30+(3-Math.log10(t))*76,o=[],P=a=>a.map(([x,y])=>X(x).toFixed(1)+","+Y(y).toFixed(1)).join(" "),
+    tx=(t,x,y,z=14,a="middle",r="")=>o.push(`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" dominant-baseline="middle"${r}>${t}</text>`);
+  for(let d=1;d<5;d++)for(let i=1;i<(d<4?10:2);i++)o.push(`<path d="M${X(i*10**d).toFixed(1)} 30V410" stroke="${i===1?"#666":"#ccc"}" stroke-width="1"/>`);
+  for(let d=-2;d<4;d++)for(let i=1;i<(d<3?10:2);i++)o.push(`<path d="M90 ${Y(i*10**d).toFixed(1)}H630" stroke="${i===1?"#666":"#ccc"}" stroke-width="1"/>`);
+  [["20 A",1,"#bbb"],["100 A",5,"#eee"]].forEach(([n,k,f])=>{
+    const lo=[[24,1000],[30,100],[40,20],[60,7],[100,2],[160,.8],[160,.01]],hi=[[1e4/k,.01],[1e4/k,.02],[200,.02],[200,2.2],[100,9],[60,30],[40,100],[32,1000]];
+    o.push(`<polygon points="${P([...lo,...hi].map(([a,t])=>[a*k,t]))}" fill="${f}" fill-opacity=".75" stroke="#111" stroke-width="2"/>`)});
+  o.push(`<rect x="90" y="30" width="540" height="380" fill="none" stroke="#111" stroke-width="2.500"/>`);
+  [[10,"10"],[100,"100"],[1e3,"1,000"],[1e4,"10,000"]].forEach(([a,t])=>tx(t,X(a),428));[[1e3,"1,000"],[100,"100"],[10,"10"],[1,"1"],[.1,"0.1"],[.01,"0.01"]].forEach(([s,t])=>tx(t,82,Y(s),14,"end"));
+  for(const[t,x,y]of[["20 A",X(45),Y(.1)],["100 A",X(3200),Y(30)]]){o.push(`<rect x="${x-34}" y="${y-14}" width="68" height="28" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>`);tx(t,x,y+1,17)}
+  o.push(`<path d="M${X(45)+34} ${Y(.1)}H${X(160)}M${X(3200)-34} ${Y(30)}L${X(530)} ${Y(8.5)}" stroke="#111" stroke-width="1.600" fill="none"/>`);
+  tx("Amps",360,452,17);tx("Seconds",22,220,17,"middle",' transform="rotate(-90 22 220)"');
+  return`<svg viewBox="0 0 664 466" style="width:100%;height:auto" role="img" aria-label="Trip curves for a 20 amp and a 100 amp breaker. Amps go across and seconds go up. The two bands run side by side and join at the bottom above 800 amps" font-family="Arial,sans-serif">${o.join("")}</svg>`}
+
+Object.assign(SHEETS,{
+"y3-curve":{t:"Read two trip curves",use:"One for each pair",desk:true,p:[
+  "These curves are made up for practice. Real ones come from the breaker's maker.",{svg:()=>TRIP()},
+  {t:["Breaker","Amps on it","Trips in about"],r:[["20 amp","40","=20 to 100 seconds"],["20 amp","60","=7 to 30 seconds"],["20 amp","300","=0.02 seconds or less"],["100 amp","300","=7 to 30 seconds"],["100 amp","2,000","=0.02 seconds or less"]]},
+  {q:[["A 500 amp short happens on a 20 amp circuit in this panel. Which breaker opens?","Only the 20. It's done in 0.02 seconds, and the 100 needs at least 2."],["What about a 2,000 amp short on the same circuit?","It could be both. Above about 800 amps, the 100 can trip with no wait too."],["Why is each answer a range?","Real breakers vary a little, so the curve is a band."],["Which kinds of systems aren't allowed to have this problem?","Emergency and legally required standby systems. Only the closest breaker can open."]],n:2}]},
+"y3-harm":{t:"What's on the neutral?",use:"One for each pair",p:[
+  {h:"Your readings"},{t:["Load","Watts","Amps with true RMS","Amps with an ordinary meter"],r:[["Heater","","",""],["Electronics","","",""]]},
+  {h:"What do these panels tell you?"},{t:["Hots","Neutral","What's going on"],r:[["60, 61 and 59","2","=Balanced, plain loads. They cancel out."],["60, 20 and 15","43","=Out of balance. Move some circuits."],["60, 62 and 58","85","=Harmonics. They add up on the neutral."]]},
+  {q:[["Three phases carry 20 amps each. The load is all heaters. What's on the neutral?","Zero."],["Now it's the worst case, all electronics: 1.73 times the hot. What's on the neutral?","20 × 1.73 is about 35 amps."],["Nine hots and three neutrals share a pipe, and the neutrals count. That's 12 wires, so each is good for half. What's 12 gauge good for, starting at 30?","15 amps, so a 20 amp breaker is too big. 10 gauge starts at 40, so it's good for 20."],["Why doesn't anything trip?","There's no breaker on the neutral."],["Name two ways to fix it.","Give circuits their own neutrals, use a bigger neutral, or put in a K-rated transformer."]],n:2}]},
+"y3-prog":{t:"PLC program planner",use:"One for each pair",p:[
+  {h:"Name everything"},{t:["Address","Name","Wired open or closed?","On or off when nobody touches it?"],r:[["I:0","Stop","=Closed","=On"],["I:1","Start","=Open","=Off"],["O:0","Motor","",""],["O:1","Light","",""]]},
+  "Draw your rungs. Write a name on every contact and coil.",{box:250},
+  {h:"Test it"},{c:["Press start: the motor runs","Let go: it keeps running","5 seconds later, the light comes on","Press stop: both go off","Pull the stop wire: the motor stops","Saved with the date"]},{br:1},
+  {h:"Find the bug"},{cards:[["1","The motor only runs while you hold start.","The motor contact beside start is missing."],["2","The motor won't start. The stop input is on.","The stop contact is the wrong kind. It has to be true when its input is on."],["3","The light comes on right away.","The light's rung uses the motor, not the timer."],["4","The same light is the output on two rungs. It never turns on from the first one.","The last rung wins. Use each output once."]]},
+  {q:[["Why does the emergency stop need its own wire, outside the program?","A program or an output can freeze. The wire still cuts the power."]],n:2}]},
+"y3-loop":{t:"Milliamps to real numbers",use:"One for each pair",p:[
+  "Less 4, divide by 16, times 100 is the percent. The tank is 10 feet deep.",
+  {t:["Milliamps","Percent","Feet of water","What your meter read"],r:[["4","=0","=0",""],["8","=25","=2.5",""],["12","=50","=5",""],["16","=75","=7.5",""],["20","=100","=10",""],["0","=A broken wire or no power","=You can't tell",""]]},
+  {q:[["A 0 to 200 pound sensor reads 16 milliamps. What's the pressure?","75 percent of 200 is 150 pounds."],["The same sensor is at 60 pounds. How many milliamps should you read?","60 is 30 percent. 16 × 0.3 is 4.8, and 4 more is 8.8 milliamps."],["The loop goes through a 250 ohm resistor. How many volts are across it at 12 milliamps?","0.012 × 250 is 3 volts."],["Where does the meter go, and why?","In line. All the current has to go through it."],["Where do you ground the shield?","At one end only."]],n:2}]},
+"y3-manage":{t:"Is there room for a charger?",use:"One for each pair",desk:true,p:[
+  "Take the load away from the service to get the room. Then divide by 1.25, because charging goes on for hours.",
+  {t:["House","Service","Load","Room","Most the charger can be set to"],r:[["1","100 amps","62 amps","=38","=30 amps"],["2","100 amps","84 amps","=16","=12 amps"],["3","200 amps","118 amps","=82","=65 amps, so a 48 amp charger fits"],["4","100 amps","97 amps","=3","=2 amps. That's too little for any charger."]]},
+  {q:[["What would you tell the owner of house 1?","A 30 amp charger fits with no other changes. It's set to 30 and labeled at the panel."],["What would you tell the owner of house 2?","12 amps fits. For faster charging, use load management that watches the whole house."],["What would you tell the owner of house 4?","Load management that watches the whole house, or a bigger service."],["Work out the miles in 10 hours at 12 amps and 240 volts. Figure 3 miles for each kilowatt-hour.","12 × 240 is 2,880 watts. Over 10 hours that's 28.8 kilowatt-hours, or about 86 miles."],["Now do it at 30 amps.","30 × 240 is 7,200 watts. That's 72 kilowatt-hours, or 216 miles."]],n:2},
+  {l:2,s:"Explain load management to an owner in two sentences:"}]},
+"y3-flood":{t:"Throw out, test, or ask?",use:"One for each crew",desk:true,p:[
+  "All of these were below the high water line. The water was salty.",
+  {t:["Part","Throw out, test, or ask the maker"],r:[["Breakers","=Throw out"],["GFCI and AFCI receptacles","=Throw out"],["Light switches and dimmers","=Throw out"],["Smoke alarms","=Throw out"],["NM cable","=Throw out"],["Wire made for wet places, in pipe, with dry ends","=Test it. It may be saved."],["A dry-type transformer","=Throw out"],["A 100 horsepower motor","=Ask the maker if it can be rebuilt"],["A big switchboard","=Ask the maker"]]},
+  {q:[["You get to the house and there's water in the basement. What's the first thing you do?","Stay out. Get the power cut from outside, by the power company if needed."],["The next-door neighbor is running a generator. Why do you care?","It could feed back into the lines. Test before you touch anything."],["The owner says, \"The receptacles work, so leave them.\" What do you say?","Salt keeps eating the metal inside. They can fail or start a fire months from now."],["Where does the new panel go?","Above the flood height. In a flood zone, the town gives you the number."]],n:2},
+  {h:"What's in your photos?"},{t:["Part","Above or below the line?","What you'd do"],r:GRID(5)}]},
+"y3-dock":{t:"Make a dock safe",use:"One for each crew",desk:true,p:[
+  {svg:()=>MAP(700,330,[["r",0,0,150,330,"","#f1f1f1"],["t",75,300,"Shore",18],["r",150,140,520,50,"","#fff"],["t",420,165,"Dock",18],["r",30,30,90,84,""],["t",75,47,"Panel",15],["l",75,114,75,165,"7 5"],["l",75,165,150,165,"7 5"],["r",240,196,130,44,"Boat"],["r",430,90,130,44,"Boat"],["s",190,165,"A"],["s",305,165,"B"],["s",495,165,"C"],["s",75,84,"D"],["t",590,270,"Water",20],["t",250,60,"Water",20]],"A dock from above. A panel on shore feeds a dock with two boats. A is where people walk on. B and C are the power posts. D is the panel")},
+  {t:["Spot","What goes here"],r:[["A, where you walk on","=The sign: electrical shock hazard, no swimming"],["B and C, the power posts","=Ground-fault protection set at 30 milliamps or less, and a shutoff in plain sight"],["D, the feeder's breaker","=Ground-fault protection set at 100 milliamps or less"]]},
+  {h:"Rescue drill"},"Someone in the water by post B yells that they feel a tingle. Write who does each job.",{t:["Job","Who"],r:[["Shuts off the power",""],["Calls 911",""],["Tells them to swim away from the dock",""],["Throws something that floats",""]]},
+  {q:[["Why does nobody jump in?","The rescuer would be in the same current. Then two people need help."],["Why is fresh water worse than salt?","A body carries current better than fresh water does, so more of it goes through the swimmer."],["One boat keeps tripping its post. The owner wants a bigger breaker. What do you say?","No. The boat is leaking current. It has to be fixed before it plugs in again."]],n:2}]},
+"y3-start":{t:"Startup sheet",use:"One for each crew",p:[
+  {f:["Panel","Date","Crew"]},{h:"While it's dead"},{c:["Tools, scraps and dust are out","Breakers match the schedule","Labels are on","Electronics and surge protectors are off for the test"]},
+  {t:["Lug","Torque on the label","Done and marked?"],r:[["A","",""],["B","",""],["C","",""],["Neutral","",""],["Ground","",""]]},
+  {t:["Insulation test","A to B","B to C","C to A","A to ground","B to ground","C to ground"],r:[["Megohms"]]},{br:1},
+  {h:"Before the power"},{c:["Everyone was told","Nobody is working on anything it feeds","Every breaker is off","The cover is on"]},
+  {h:"With the feed on"},{t:["Volts","A to B","B to C","C to A","A to neutral","B to neutral","C to neutral"],r:[["Reading"]]},{f:["Phase rotation","Signed"]},
+  {h:"One breaker at a time"},{t:["Breaker","What it feeds","Works?","Amps with the load on"],r:GRID(6)},
+  {q:[["A to ground reads 0.2 megohms, and the others read over 500. Do you turn it on?","No. Something on A is damaged or wet. Find it first."],["On a 208/120 panel, A to B reads 208, but B to C and C to A read 120. What do you do?","Turn it off. The C wire may be landed where the neutral goes. All three should read about 208."]],n:2}]}
+});

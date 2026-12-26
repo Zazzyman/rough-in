@@ -362,3 +362,56 @@ const SHEETS={
   {t:["Room","Receptacles","Switches","Lights"],r:[["Living room","=5","=2 three-ways","=1"],["Kitchen","=6, plus the range","=1","=1"],["Bedroom","=4","=1","=1"],["Bath","=1","=1","=1"],["Hall","=0","=1","=1"],["Outside","=2","=1 or 2, for the lights","=A light at each outside door"]]},
   {q:[["Which receptacles need a GFCI, and why?","All of the ones in the kitchen, the bath and outside. In the kitchen, the 2023 code counts every receptacle, even the ones for the fridge and the range."],["Which room took the most boxes, and why?","The kitchen. The counters and the appliances add up."]],n:2},{key:"This is one good layout. Other answers can be right if they follow the 6 foot rule. The plan leaves off the outside lights and their switches. The code calls for them, so count them as right."}]}
 };
+
+/* ---- more lessons, third batch ---- */
+/* A bathroom from above. 40 units to the foot, with a lettered dot at each spot to think about. */
+function BATH(){
+  const X=x=>30+x*40,Y=y=>30+y*40,o=[],r=(x,y,w,h,t)=>o.push(`<rect x="${X(x)}" y="${Y(y)}" width="${w*40}" height="${h*40}" fill="#fff" stroke="#111" stroke-width="2"/><text x="${X(x+w/2)}" y="${Y(y+h/2)}" font-size="15" text-anchor="middle" dominant-baseline="middle">${t}</text>`),
+    s=(x,y,t)=>o.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="14" fill="#fff" stroke="#111" stroke-width="2.500"/><text x="${X(x)}" y="${Y(y)+1}" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="middle">${t}</text>`);
+  o.push(`<rect x="30" y="30" width="400" height="320" fill="none" stroke="#111" stroke-width="7"/><path d="M${X(5)} 350H${X(7.5)}" stroke="#fff" stroke-width="9"/><text x="${X(6.25)}" y="372" font-size="15" text-anchor="middle">door</text>`);
+  r(0,0,2.5,5,"tub");r(3.6,.1,1.4,2.1,"toilet");r(6,.1,2,1.7,"sink");s(8.5,0,"A");s(3,0,"B");s(10,5,"C");s(0,2.5,"D");s(8.2,8,"E");
+  o.push(`<path d="M30 398H70M30 391V405M70 391V405" stroke="#111" stroke-width="2"/><text x="80" y="403" font-size="15">1 foot</text>`);
+  return`<svg viewBox="0 0 480 412" style="width:78%;height:auto" role="img" aria-label="A bathroom from above, 10 feet by 8. The tub is in one corner, then the toilet, then the sink, with five lettered spots on the walls" font-family="Arial,sans-serif">${o.join("")}</svg>`}
+
+Object.assign(SHEETS,{
+"n-label":{t:"What's it rated for?",use:"One for each pair",p:[
+  "Pick six parts from the box. Fill in what each one says about itself.",
+  {t:["Part","Mark","Volts","Amps","Wire sizes","Where it can go"],r:[[],[],[],[],[],[]]},
+  {h:"Right part or wrong part?"},
+  {t:["The job","The part","Right or wrong, and why"],r:[["A light inside a shower","Marked for damp places","=Wrong. Spray hits it, so it has to be marked for wet places."],["A light on a covered porch","Marked for damp places","=Right. Rain can't reach it."],["Aluminum wire on a receptacle","Marked for copper only","=Wrong. The receptacle has to be made for aluminum."],["A 240 volt heater","A switch marked 120 volts","=Wrong. The switch has to be good for 240 volts."],["Five 12 gauge wires in one wire nut","The box says two to four","=Wrong. Use a bigger one that lists five."]]},
+  {q:[["The instructions call for a 20 amp circuit. All you have on the truck is a 15 amp breaker. What do you do?","Get the 20 amp breaker, and check that the wire is 12 gauge. The instructions count like code."]],n:2}]},
+"n-bath":{t:"Where can it go?",use:"One for each student",desk:true,p:[
+  "Look at the five spots on the walls. Which ones can have a receptacle?",{svg:()=>BATH()},
+  {t:["Spot","Receptacle here?","Why"],r:[["A","=Yes","=It's within 3 feet of the sink and far from the tub."],["B","=No","=It's only half a foot from the tub."],["C","=Yes","=It's far from the tub. It's too far from the sink to be the one the code asks for."],["D","=No","=It's right over the tub."],["E","=Yes","=It's far from the tub, but it doesn't count for the sink."]]},
+  {q:[["Which spot has to have one? What does the code say about it?","A. Every sink needs a receptacle within 3 feet of its edge."],["What size is the circuit, and what protects it?","20 amps, with GFCI protection."],["The owner wants a paddle fan over the tub. The ceiling is 8 feet high. What do you say?","No. The fan would be less than 8 feet above the rim. It has to go somewhere else."],["This circuit feeds only this bathroom. Can the light and the exhaust fan be on it?","Yes. If it fed a second bathroom too, it could only have receptacles."]],n:2}]},
+"n-kitchen":{t:"Plan a kitchen",use:"One for each pair",desk:true,p:[
+  {h:"How many receptacles?"},"Each piece of counter runs along a wall. No spot can be more than 2 feet from a receptacle.",
+  {t:["Counter","Fewest receptacles"],r:[["10 inches","=None. It's under 12 inches."],["3 feet","=1"],["5 feet","=2"],["9 feet","=3"],["14 feet","=4"]]},
+  {h:"List the circuits"},
+  {t:["What it feeds","Amps","GFCI?","AFCI?"],r:[["Counter receptacles, left side","=20","=Yes","=Yes"],["Counter receptacles, right side","=20","=Yes","=Yes"],["Dishwasher","=15 or 20, from its instructions","=Yes","=Yes"],["Microwave","=20","=Yes","=Yes"],["Refrigerator","=15 or 20","=Yes","=Yes"],["Electric range","=40 or 50, from its nameplate","=Yes","=No. AFCI is for 120 volt circuits up to 20 amps."],["Ceiling lights","=15","=No","=Yes"]]},
+  {q:[["Can the ceiling lights go on one of the counter circuits?","No. Counter circuits feed receptacles in the kitchen, dining room and pantry, and no lights."],["The owner doesn't want a receptacle on the island. What do you do?","That's allowed. Run what's needed so one can be added later."],["A toaster is 1,000 watts, a microwave is 1,500 and a coffee maker is 1,200. How many amps is that in all, at 120 volts?","3,700 ÷ 120 is about 31 amps. That's why one circuit isn't enough."]],n:2}]},
+"n-outside":{t:"Will it stay dry?",use:"One for each pair",p:[
+  {h:"Right or wrong?"},
+  {t:["What you see","Right or wrong, and why"],r:[["A flat cover on an open wall","=Wrong. Rain gets in when a cord is plugged in. It needs a bubble cover."],["A GFCI with no WR on it","=Wrong. Outside takes weather resistant."],["Sealant on the top and sides, open at the bottom","=Right. Water has a way out."],["The only one in back is 8 feet above the ground","=Wrong. The one the code asks for can't be higher than 6 feet 6 inches."],["An open hole in the side of the box","=Wrong. Plug it."]]},
+  {h:"Water test"},{f:["Cover type","How long you sprayed"]},{t:["Check after the spray","Dry?","What you'd fix"],r:[["Inside the cover","",""],["Around the gasket","",""],["Inside the box, at the top","",""],["Inside the box, at the bottom","",""]]},
+  {q:[["Why does a pipe that runs from a warm room to a cold wall need duct seal in it?","Warm, damp air turns to water when it gets cold. The seal stops the air from moving."]],n:2}]},
+"n-bell":{t:"Doorbells and thermostats",use:"One for each pair",p:[
+  {h:"Your readings"},{t:["Where","Button up","Button pressed"],r:[["Across the low side of the transformer","",""],["Across the chime","",""]]},
+  {h:"Name the thermostat wires"},{t:["Letter","What it does"],r:[["R","=24 volt power"],["W","=Turns on the heat"],["Y","=Turns on the cooling"],["G","=Turns on the fan"],["C","=Common. It keeps the thermostat powered."]]},
+  {h:"What's wrong?"},{t:["What you find","Likely trouble"],r:[["120 volts in, 0 out of the transformer","=The transformer is bad."],["16 volts at the transformer, 0 at the chime with the button pressed","=The button or the wire."],["16 volts at the chime, and no sound","=The chime is bad."],["It rings and won't stop","=The button is stuck, or its two wires are touching."]]},
+  {q:[["A box has room in it. Can you run the thermostat wire through it, next to the 120 volt wires?","No. Thin low-voltage wire stays out of boxes and pipes with power wires."]],n:1}]},
+"n-finish":{t:"Room test sheet",use:"One for each pair",p:[
+  {f:["Room","Date"]},"A good receptacle reads about 120 volts hot to neutral, about 120 hot to ground, and 0 neutral to ground.",
+  {t:["Box","Hot to neutral","Hot to ground","Neutral to ground","Straight and snug?"],r:[[],[],[],[],[],[]]},
+  {c:["Every GFCI and AFCI trips when you press TEST","No gap around a box bigger than 1/8 inch","Every light works from every switch","The panel is labeled","The floor is clean"]},
+  {h:"Read the numbers"},{t:["Hot to neutral","Hot to ground","Neutral to ground","What's wrong"],r:[["120","0","0","=The ground is open."],["0","120","0","=The neutral is open."],["120","0","120","=Hot and neutral are swapped."],["0","0","0","=No power. The hot is open or the breaker is off."]]},{l:2,s:"What the next crew should fix:"}]},
+"n-surge":{t:"Read a surge protector",use:"One for each pair",p:[
+  {t:["What to find","Yours"],r:[["Mark (UL or ETL)",""],["Type 1, 2 or 3",""],["Volts and phase",""],["Breaker size the instructions ask for",""],["Longest wire the instructions allow",""],["What the light means",""]]},
+  {f:["Length of your hot wires","Length of your neutral","Length of your ground"]},
+  {q:[["Why cut the wires short?","A surge is so fast that every extra inch of wire makes the protector work worse."],["Its light is off. What do you check first?","Its breaker. If that's on, the protector is used up, so replace it."],["A customer says, \"I have a power strip, so I'm covered.\" What do you tell them?","Some strips only add receptacles. One that protects lists joules or says surge protection. The one at the panel covers the whole house."],["You're changing the service panel in a house from 1970. Does it need surge protection?","Yes. Changing the service equipment means adding it."]],n:2}]},
+"n-oldhouse":{t:"What did you find?",use:"One for each pair",p:[
+  "Go around the stations and fill in a line for each one.",
+  {t:["Station","What it is","About when","One risk","What you'd tell your lead"],r:[["1","","","",""],["2","","","",""],["3","","","",""],["4","","","",""]]},
+  {h:"What would you do?"},{cards:[["The attic","The owner wants to blow insulation over knob and tube wiring.","Stop and tell your lead. It needs air around it. The circuit gets replaced first."],["The bedroom","A three-prong receptacle, and the tester shows no ground.","Put in a GFCI with the \"No Equipment Ground\" sticker, or run a new circuit with a ground."],["The kitchen","A small jumper goes from the neutral screw to the ground screw.","Turn it off and take out the jumper. With a loose neutral, the metal on the toaster goes live."],["The hall","Silver-colored wire on a warm receptacle in a house from 1970.","It may be aluminum. Turn the circuit off and tell your lead. It takes special connectors and training."]]},
+  {q:[["Why do you take photos before you touch anything?","Old wire can crack when it moves. The photo shows how it was, and helps the lead decide."]],n:2}]}
+});
